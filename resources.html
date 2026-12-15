@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分時教材與資源下載中心｜AI 助教：中學數學教師工作坊 V1.0</title>
+  <style>
+:root {
+  --bg: #F4F7F8;
+  --bg2: #E8EFF2;
+  --surface: #FFFFFF;
+  --surface-strong: #E6F4F3;
+  --line: #C8D6DC;
+  --text: #102533;
+  --muted: #4A606D;
+  --inverse-text: #FFFFFF;
+  --key: #007F83;
+  --hi: #C26C27;
+  --brand: #153344;
+  --tech: #1D6FA5;
+  --success: #18754B;
+  --warning: #B85D19;
+  --danger: #B42318;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--key);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--brand);
+}
+
+/* Sticky Top Single-Row Scrollable Navigation (Section 33.1) */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--brand);
+  border-bottom: 2px solid var(--key);
+  box-shadow: 0 2px 10px rgba(16, 37, 51, 0.12);
+}
+
+.nav-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-inline: 18px;
+  scroll-padding-inline: 18px;
+}
+
+.nav-container::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-brand {
+  flex-shrink: 0;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--inverse-text);
+  text-decoration: none;
+  padding: 10px 12px 10px 0;
+  margin-right: 6px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+}
+
+.nav-brand:hover {
+  color: #8FDECF;
+}
+
+.nav-link {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--inverse-text);
+}
+
+.nav-link.active {
+  background: var(--key);
+  color: var(--inverse-text);
+}
+
+/* Layout Wrappers */
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.wrap-wide {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+header.hero {
+  background: linear-gradient(135deg, var(--brand) 0%, #1B4257 100%);
+  color: var(--inverse-text);
+  padding: 44px 0 36px;
+  border-bottom: 4px solid var(--key);
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  background: rgba(0, 127, 131, 0.35);
+  border: 1px solid rgba(143, 222, 207, 0.5);
+  color: #C7F5EC;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+header.hero h1 {
+  margin: 0 0 12px;
+  font-size: 2.1rem;
+  line-height: 1.3;
+  color: var(--inverse-text);
+}
+
+header.hero .lead {
+  margin: 0 0 20px;
+  font-size: 1.08rem;
+  color: #E2EEF3;
+  max-width: 780px;
+}
+
+.meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--inverse-text);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+  font-family: inherit;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--key);
+  color: var(--inverse-text);
+}
+
+.btn-primary:hover {
+  background: #006669;
+  color: var(--inverse-text);
+}
+
+.btn-accent {
+  background: var(--hi);
+  color: var(--inverse-text);
+}
+
+.btn-accent:hover {
+  background: #A6581B;
+  color: var(--inverse-text);
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--inverse-text);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--inverse-text);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--brand);
+  border-color: var(--line);
+}
+
+.btn-secondary:hover {
+  background: var(--bg2);
+  color: var(--brand);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.86rem;
+}
+
+/* Sections & Headings */
+main {
+  padding: 32px 0 56px;
+}
+
+section.block {
+  margin-bottom: 36px;
+}
+
+.section-head {
+  margin-bottom: 16px;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--key);
+  margin-bottom: 4px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  line-height: 1.35;
+  color: var(--brand);
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 1.16rem;
+  line-height: 1.4;
+  color: var(--brand);
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Reusable Scaffold Components (Section 20) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(16, 37, 51, 0.04);
+}
+
+.card-strong {
+  background: var(--surface-strong);
+  border: 1px solid #A8D5D1;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--brand);
+  color: var(--inverse-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.role-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  letter-spacing: 0.03em;
+}
+
+.role-facilitator {
+  background: #E3EEF5;
+  color: var(--tech);
+}
+
+.role-participant {
+  background: #E6F4F3;
+  color: var(--key);
+}
+
+.role-restricted {
+  background: #FCE8E6;
+  color: var(--danger);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 14px 0;
+}
+
+.facilitator-box {
+  background: #F3F8FB;
+  border: 1px solid #C5D9E8;
+  border-left: 4px solid var(--tech);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.participant-box {
+  background: #F2FAF9;
+  border: 1px solid #B9DFDC;
+  border-left: 4px solid var(--key);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.out {
+  background: #EFFAF5;
+  border: 1px solid #B7E1CD;
+  border-left: 4px solid var(--success);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.warn {
+  background: #FFF6ED;
+  border: 1px solid #F2D0B0;
+  border-left: 4px solid var(--warning);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.danger-box {
+  background: #FDF2F2;
+  border: 1px solid #F3C3C0;
+  border-left: 4px solid var(--danger);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.check {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--hi);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.prompt {
+  background: #102533;
+  color: #F4F8FB;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 12px 0;
+  position: relative;
+}
+
+.prompt pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: "Noto Sans TC", "Consolas", monospace;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #F4F8FB;
+}
+
+.prompt-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.85rem;
+  color: #A8C5D6;
+}
+
+.copy-btn {
+  background: var(--key);
+  color: var(--inverse-text);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+  font-family: inherit;
+}
+
+.copy-btn:hover {
+  background: #00999E;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.tool-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg2);
+  color: var(--brand);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.tool-tag:hover {
+  background: var(--surface-strong);
+  border-color: var(--key);
+  color: var(--key);
+}
+
+/* Training Flow Map (Section 9C & 33.4) */
+.flow-map {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.flow-step {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--key);
+  border-radius: 10px;
+  padding: 14px 12px;
+  position: relative;
+}
+
+.flow-step .step-num {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--key);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.flow-step .step-title {
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+
+.flow-step .step-desc {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Individually Scannable Checklist (Section 33.5) */
+.checklist {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.check-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  accent-color: var(--key);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.check-mark {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  color: var(--key);
+  font-weight: 800;
+  font-size: 0.82rem;
+  margin-top: 2px;
+}
+
+.check-body strong {
+  display: block;
+  color: var(--brand);
+  font-size: 0.98rem;
+  margin-bottom: 2px;
+}
+
+.check-body span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Tables (Section 21) */
+.tw {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  margin: 12px 0;
+}
+
+table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+th, td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--bg2);
+  color: var(--brand);
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Collapsible Anti-Spoiler / Facilitator Gate Drawers */
+details.gate {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+
+details.gate.restricted {
+  border-color: #E5B9B5;
+}
+
+details.gate summary {
+  padding: 13px 16px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--bg2);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+}
+
+details.gate.restricted summary {
+  background: #FDF2F2;
+  color: #8C1D13;
+}
+
+details.gate summary::-webkit-details-marker {
+  display: none;
+}
+
+details.gate summary::after {
+  content: "展開 ▾";
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--key);
+  flex-shrink: 0;
+}
+
+details.gate.restricted summary::after {
+  color: var(--danger);
+}
+
+details.gate[open] summary::after {
+  content: "收合 ▴";
+}
+
+details.gate .gate-body {
+  padding: 16px;
+  border-top: 1px solid var(--line);
+}
+
+ul.clean-list, ol.clean-list {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+ul.clean-list li, ol.clean-list li {
+  margin-bottom: 6px;
+}
+
+/* Footer (Section 33.7) */
+footer.site-footer {
+  background: var(--brand);
+  color: rgba(255, 255, 255, 0.88);
+  padding: 28px 0;
+  border-top: 3px solid var(--key);
+  font-size: 0.9rem;
+}
+
+footer.site-footer a {
+  color: #8FDECF;
+}
+
+footer.site-footer .footer-meta {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 8px;
+}
+
+/* Tablet & Mobile Responsive Rules (Section 33) */
+@media (max-width: 900px) {
+  .flow-map {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap, .wrap-wide {
+    padding-inline: 18px;
+  }
+  header.hero {
+    padding: 32px 0 26px;
+  }
+  header.hero h1 {
+    font-size: 1.65rem;
+  }
+  h2 {
+    font-size: 1.32rem;
+  }
+  .grid, .grid-2, .grid-3, .two-col, .flow-map {
+    grid-template-columns: 1fr !important;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  /* Mobile Nested Card Flattening Rule (Section 33.10) */
+  .card .facilitator-box,
+  .card .participant-box,
+  .card .out,
+  .card .warn,
+  .card .check,
+  .card .danger-box,
+  .gate-body .card,
+  .gate-body .facilitator-box,
+  .gate-body .participant-box {
+    border-top: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 0;
+    padding: 10px 0 10px 12px;
+    box-shadow: none;
+  }
+}
+
+@media print {
+  .site-nav, .hero-actions, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF;
+  }
+  .card, details.gate {
+    break-inside: avoid;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="主導覽列">
+    <div class="nav-container">
+      <a class="nav-brand" href="index.html">📐 AI 助教・中學數學工作坊</a>
+      <a class="nav-link" href="index.html">總覽首頁</a>
+      <a class="nav-link" href="deck.html">41頁授課簡報</a>
+      <a class="nav-link" href="workshop-flow.html">240分教學流程</a>
+      <a class="nav-link" href="prompts.html">提示詞工具包</a>
+      <a class="nav-link" href="cases.html">六組案例與診所</a>
+      <a class="nav-link" href="assessment.html">評估與離堂</a>
+      <a class="nav-link" href="facilitator.html">導師主控台</a>
+      <a class="nav-link active" href="resources.html" aria-current="page">分時教材下載</a>
+      <a class="nav-link" href="troubleshooting.html">離線應急與勘誤</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap-wide">
+      
+      <span class="hero-eyebrow">RESOURCE CENTER · 全套 V1.0 正式發行包線上資源庫</span>
+      <h1>分時教材與可編輯模板下載中心</h1>
+      <p class="lead">按工作坊實際使用階段與教學目的分組整理（全套原件均通過 SHA-256 完整性驗證）。學員可直接下載當下模組所需檔案；導師受限答案與評估冊置於底部防劇透摺疊區。</p>
+    
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap-wide">
+      
+        <section class="block">
+          <div class="section-head">
+            <h2>01｜報到前與開場常備材料（00:00 前派發）</h2>
+            <p class="muted">學員入座即可開啟使用；注意 02:29 解密前只使用 A01 開場版手冊，不提前翻閱解密頁。</p>
+          </div>
+          <div class="tw">
+            <table>
+              <thead><tr><th>資源名稱</th><th>教學用途</th><th>使用時點</th><th>性質</th><th style="width:135px;">開啟／下載</th></tr></thead>
+              <tbody>
+              <tr>
+                <td><strong>A20 個人前評（1頁 PDF）</strong></td>
+                <td>培訓前 3 分鐘 AI 能力基線自評（印 30 份單面）</td>
+                <td>報到前完成並收齊</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A20_%E5%80%8B%E4%BA%BA%E5%89%8D%E8%A9%95.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A01 學員培訓手冊_開場版（14頁 PDF）</strong></td>
+                <td>學員全程同步操作與紀錄手冊（已抽除 p.11, 16 解密頁）</td>
+                <td>報到時派發（00:00–04:00）</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A01_%E5%AD%B8%E5%93%A1%E6%89%8B%E5%86%8A_%E9%96%8B%E5%A0%B4.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>03 AI數學教學提示詞工具包 V1.0（14頁 DOCX）</strong></td>
+                <td>可編輯重用的 P01–P18 完整提示詞母檔與六要素情境卡</td>
+                <td>P01–P06 及課後重用</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/02_participant/03_AI%E6%95%B8%E5%AD%B8%E6%95%99%E5%AD%B8%E6%8F%90%E7%A4%BA%E8%A9%9E%E5%B7%A5%E5%85%B7%E5%8C%85_V1.0.docx" download>⬇ 下載 DOCX</a></td>
+              </tr>
+            </tbody>
+            </table>
+          </div>
+        </section>
+        
+
+        <section class="block">
+          <div class="section-head">
+            <h2>02｜六組數學教材案例包（00:50 模組二派發，貫穿全程）</h2>
+            <p class="muted">每組 5 人選定對應課題貫穿 P02–P06；可下載單組雙頁抽印檔或全冊。</p>
+          </div>
+          <div class="tw">
+            <table>
+              <thead><tr><th>資源名稱</th><th>教學用途</th><th>使用時點</th><th>性質</th><th style="width:135px;">開啟／下載</th></tr></thead>
+              <tbody>
+              <tr>
+                <td><strong>A03 六組共用操作指引（2頁 PDF）</strong></td>
+                <td>P01–P06 六項任務串連索引與品質底線（每組 1 份）</td>
+                <td>00:50 分組時</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A03_%E5%85%AD%E7%B5%84%E5%85%B1%E7%94%A8%E6%8C%87%E5%BC%95.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A04 G01 專屬教材｜一元一次方程（2頁 PDF）</strong></td>
+                <td>初一：文具套裝的未知價格 2(x+3)=14</td>
+                <td>00:50 第1組（印5份雙面）</td>
+                <td><span class="role-tag role-participant">分組必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A04_G01_%E5%B0%88%E5%B1%AC%E6%95%99%E6%9D%90.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A05 G02 專屬教材｜一次函數（2頁 PDF）</strong></td>
+                <td>初二：單車租借方案 y=20+10x 與 y=15x</td>
+                <td>00:50 第2組（印5份雙面）</td>
+                <td><span class="role-tag role-participant">分組必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A05_G02_%E5%B0%88%E5%B1%AC%E6%95%99%E6%9D%90.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A06 G03 專屬教材｜二次函數（2頁 PDF）</strong></td>
+                <td>初三：20米圍欄長方形花圃最大面積</td>
+                <td>00:50 第3組（印5份雙面）</td>
+                <td><span class="role-tag role-participant">分組必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A06_G03_%E5%B0%88%E5%B1%AC%E6%95%99%E6%9D%90.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A07 G04 專屬教材｜三角形全等（2頁 PDF）</strong></td>
+                <td>初二：利用 SAS 全等推算不便直接測量的距離</td>
+                <td>00:50 第4組（印5份雙面）</td>
+                <td><span class="role-tag role-participant">分組必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A07_G04_%E5%B0%88%E5%B1%AC%E6%95%99%E6%9D%90.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A08 G05 專屬教材｜統計與概率（2頁 PDF）</strong></td>
+                <td>初二：攤位五區公平轉盤頻率與理論概率</td>
+                <td>00:50 第5組（印5份雙面）</td>
+                <td><span class="role-tag role-participant">分組必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A08_G05_%E5%B0%88%E5%B1%AC%E6%95%99%E6%9D%90.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A09 G06 專屬教材｜數列（2頁 PDF）</strong></td>
+                <td>初三／高一：單行共邊火柴棒正方形通項 3n+1</td>
+                <td>00:50 第6組（印5份雙面）</td>
+                <td><span class="role-tag role-participant">分組必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A09_G06_%E5%B0%88%E5%B1%AC%E6%95%99%E6%9D%90.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>04 六組數學教材案例_學員版全冊（14頁 PDF）</strong></td>
+                <td>含共用指引及 G01–G06 全部六組學員版合訂本</td>
+                <td>課後跨組參考重用</td>
+                <td><span class="role-tag role-participant">選用參考</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/02_participant/04_%E5%85%AD%E7%B5%84%E6%95%B8%E5%AD%B8%E6%95%99%E6%9D%90%E6%A1%88%E4%BE%8B_%E5%AD%B8%E5%93%A1%E7%89%88_V1.0.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            </tbody>
+            </table>
+          </div>
+        </section>
+        
+
+        <section class="block">
+          <div class="section-head">
+            <h2>03｜小組實作可編輯模板與紙本備援（模組 02 · 03 · 06）</h2>
+            <p class="muted">數碼操作順暢時直接下載 DOCX / PPTX 編輯（內含 G02 一次函數完整填寫示範）；無電腦時使用 E01–E03 空白紙本。</p>
+          </div>
+          <div class="tw">
+            <table>
+              <thead><tr><th>資源名稱</th><th>教學用途</th><th>使用時點</th><th>性質</th><th style="width:135px;">開啟／下載</th></tr></thead>
+              <tbody>
+              <tr>
+                <td><strong>05 數學探究活動設計模板 V1.0（9頁 DOCX）</strong></td>
+                <td>五層探究空白模板（p.1–4）＋ G02 單車租借 18 分鐘完整示範（p.5–9）</td>
+                <td>00:53 實作 02</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/02_participant/05_%E6%95%B8%E5%AD%B8%E6%8E%A2%E7%A9%B6%E6%B4%BB%E5%8B%95%E8%A8%AD%E8%A8%88%E6%A8%A1%E6%9D%BF_V1.0.docx" download>⬇ 下載 DOCX</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>06 微型教案及分層工作紙模板 V1.0（11頁 DOCX）</strong></td>
+                <td>40分鐘教案與 A/B/C 工作紙空白版（p.1–5）＋ G02 八題 30 分完整示範（p.6–11）</td>
+                <td>01:30 實作 03</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/02_participant/06_%E5%BE%AE%E5%9E%8B%E6%95%99%E6%A1%88%E5%8F%8A%E5%88%86%E5%B1%A4%E5%B7%A5%E4%BD%9C%E7%B4%99%E6%A8%A1%E6%9D%BF_V1.0.docx" download>⬇ 下載 DOCX</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>09 小組成果展示模板_三分鐘匯報 V1.0（11頁 PPTX）</strong></td>
+                <td>五頁空白匯報簡報（p.2–6，對應 30/60/45/30/15 秒）＋ G02 示範（p.7–11）</td>
+                <td>03:20 實作 06 ＆ 03:30 匯報</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/02_participant/09_%E5%B0%8F%E7%B5%84%E6%88%90%E6%9E%9C%E5%B1%95%E7%A4%BA%E6%A8%A1%E6%9D%BF_%E4%B8%89%E5%88%86%E9%90%98%E5%8C%AF%E5%A0%B1_V1.0.pptx" download>⬇ 下載 PPTX</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>09 小組成果展示模板_資源包整合指引 V1.0（11頁 DOCX）</strong></td>
+                <td>六部分資源包總索引空白表（p.2–5）＋ G02 六部分完整示範與逐段講稿（p.6–11）</td>
+                <td>03:20 實作 06</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/02_participant/09_%E5%B0%8F%E7%B5%84%E6%88%90%E6%9E%9C%E5%B1%95%E7%A4%BA%E6%A8%A1%E6%9D%BF_%E8%B3%87%E6%BA%90%E5%8C%85%E6%95%B4%E5%90%88%E5%8F%8A%E5%8C%AF%E5%A0%B1%E6%8C%87%E5%BC%95_V1.0.docx" download>⬇ 下載 DOCX</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>E01 探究空白模板（4頁 PDF）</strong></td>
+                <td>紙本備援（數碼順利時可免印）</td>
+                <td>00:53 紙本備援</td>
+                <td><span class="role-tag role-participant">備援選用</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/E_paper_backup/E01_%E6%8E%A2%E7%A9%B6%E7%A9%BA%E7%99%BD%E6%A8%A1%E6%9D%BF.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>E02 微型教案工作紙空白模板（5頁 PDF）</strong></td>
+                <td>紙本備援（數碼順利時可免印）</td>
+                <td>01:30 紙本備援</td>
+                <td><span class="role-tag role-participant">備援選用</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/E_paper_backup/E02_%E5%BE%AE%E5%9E%8B%E6%95%99%E6%A1%88%E5%B7%A5%E4%BD%9C%E7%B4%99%E7%A9%BA%E7%99%BD.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>E03 整合匯報空白模板（4頁 PDF）</strong></td>
+                <td>紙本備援（數碼順利時可免印）</td>
+                <td>03:20 紙本備援</td>
+                <td><span class="role-tag role-participant">備援選用</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/E_paper_backup/E03_%E6%95%B4%E5%90%88%E5%8C%AF%E5%A0%B1%E7%A9%BA%E7%99%BD%E6%A8%A1%E6%9D%BF.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            </tbody>
+            </table>
+          </div>
+        </section>
+        
+
+        <section class="block">
+          <div class="section-head">
+            <h2>04｜AI 錯誤診所競賽卡與 02:29 後解密附錄（模組 04）</h2>
+            <p class="muted">02:17 先派發 A10 與 A11 進行三題競賽；02:29 解密後才開啟 A02 解密頁與 02 完整版手冊。</p>
+          </div>
+          <div class="tw">
+            <table>
+              <thead><tr><th>資源名稱</th><th>教學用途</th><th>使用時點</th><th>性質</th><th style="width:135px;">開啟／下載</th></tr></thead>
+              <tbody>
+              <tr>
+                <td><strong>A10 遊戲規則及小組競賽計分表（2頁 PDF）</strong></td>
+                <td>1+2+2+1 計分表與 P04 本組延伸紀錄表（每組 1 份）</td>
+                <td>02:17 競賽開始</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A10_%E9%81%8A%E6%88%B2%E8%A6%8F%E5%89%87%E5%8F%8A%E8%A8%88%E5%88%86.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A11 共同挑戰 C01–C03 及自編空白卡（2頁 PDF）</strong></td>
+                <td>代數、幾何、概率三張挑戰卡與 P04 空白卡（每組 1 份）</td>
+                <td>02:17 競賽開始</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A11_%E5%85%B1%E5%90%8C%E6%8C%91%E6%88%B0%E5%8F%8A%E7%A9%BA%E7%99%BD%E5%8D%A1.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A12 六組專屬延伸錯誤卡（3頁 PDF）</strong></td>
+                <td>G01–G06 各組專屬模擬錯誤裁剪卡</td>
+                <td>02:35 實作 04 參照</td>
+                <td><span class="role-tag role-participant">選用參照</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A12_%E5%85%AD%E7%B5%84%E5%BB%B6%E4%BC%B8%E5%8D%A1.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>07 AI錯誤診所遊戲卡_學員競賽版全冊（7頁 PDF）</strong></td>
+                <td>A10–A12 完整合訂本</td>
+                <td>模組 04 及課後重用</td>
+                <td><span class="role-tag role-participant">選用參考</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/02_participant/07_AI%E9%8C%AF%E8%AA%A4%E8%A8%BA%E6%89%80%E9%81%8A%E6%88%B2%E5%8D%A1_%E5%AD%B8%E5%93%A1%E7%AB%B6%E8%B3%BD%E7%89%88_V1.0.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A02 手冊解密及附錄（2頁 PDF · 原手冊 p.11, 16）</strong></td>
+                <td>C01–C03 參考分析與一次函數示範完整解答附錄</td>
+                <td>02:29 競賽解密後派發</td>
+                <td><span class="role-tag role-participant">分時管制</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A02_%E6%89%8B%E5%86%8A%E8%A7%A3%E5%AF%86%E5%8F%8A%E9%99%84%E9%8C%84.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>02 學員培訓手冊完整原件（16頁 PDF）</strong></td>
+                <td>含開場版與解密附錄完整合訂本</td>
+                <td>02:29 後或課後歸檔</td>
+                <td><span class="role-tag role-participant">課後歸檔</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/02_participant/02_AI%E5%8A%A9%E6%95%99_%E4%B8%AD%E5%AD%B8%E6%95%B8%E5%AD%B8%E6%95%99%E5%B8%AB%E5%B7%A5%E4%BD%9C%E5%9D%8A_%E5%AD%B8%E5%93%A1%E5%9F%B9%E8%A8%93%E6%89%8B%E5%86%8A.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            </tbody>
+            </table>
+          </div>
+        </section>
+        
+
+        <section class="block">
+          <div class="section-head">
+            <h2>05｜模擬學生作答與學習診斷模板（模組 05 · 02:52–03:18）</h2>
+            <p class="muted">全部為原創教學模擬作答，不含任何真實學生資料。</p>
+          </div>
+          <div class="tw">
+            <table>
+              <thead><tr><th>資源名稱</th><th>教學用途</th><th>使用時點</th><th>性質</th><th style="width:135px;">開啟／下載</th></tr></thead>
+              <tbody>
+              <tr>
+                <td><strong>A13 共同 S01 至 S05 模擬作答（1頁 PDF）</strong></td>
+                <td>單車租借交點題五份典型作答（每組 1 份）</td>
+                <td>02:52 共同示範</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A13_%E5%85%B1%E5%90%8CS01%E8%87%B3S05%E4%BD%9C%E7%AD%94.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A14 六組專屬模擬作答_逐組派發（6頁 PDF）</strong></td>
+                <td>G01–G06 各組五份備用模擬作答（每組取對應 1 頁）</td>
+                <td>03:06 實作 05 備用</td>
+                <td><span class="role-tag role-participant">分組備用</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A14_%E5%85%AD%E7%B5%84%E5%B0%88%E5%B1%AC%E4%BD%9C%E7%AD%94_%E9%80%90%E7%B5%84%E6%B4%BE%E7%99%BC.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A15 三列學習診斷與補救再評量空白表（2頁 PDF）</strong></td>
+                <td>P05 三列診斷與支援新題填寫表（每組 1 份雙面）</td>
+                <td>03:06 實作 05</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A15_%E5%AD%B8%E7%BF%92%E8%A8%BA%E6%96%B7%E7%A9%BA%E7%99%BD%E8%A1%A8.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>08 模擬學生作答資料_學員版全冊（10頁 DOCX）</strong></td>
+                <td>可編輯 Word 版共同＋六組作答與三列診斷空白模板</td>
+                <td>02:52–03:18 數碼填寫</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/02_participant/08_%E6%A8%A1%E6%93%AC%E5%AD%B8%E7%94%9F%E4%BD%9C%E7%AD%94%E8%B3%87%E6%96%99_%E5%AD%B8%E5%93%A1%E7%89%88_V1.0.docx" download>⬇ 下載 DOCX</a></td>
+              </tr>
+            </tbody>
+            </table>
+          </div>
+        </section>
+        
+
+        <section class="block">
+          <div class="section-head">
+            <h2>06｜成果評估規準、強制數學核查與個人離堂遷移（03:20–課後 14 日）</h2>
+            <p class="muted">支援模組六強制數學核查、小組自評互評、最後 5 分鐘個人獨立離堂與 D+14 課堂追蹤。</p>
+          </div>
+          <div class="tw">
+            <table>
+              <thead><tr><th>資源名稱</th><th>教學用途</th><th>使用時點</th><th>性質</th><th style="width:135px;">開啟／下載</th></tr></thead>
+              <tbody>
+              <tr>
+                <td><strong>A19 數學準確性強制放行檢核表（1頁 PDF）</strong></td>
+                <td>七項強制數學核查（通過／待核／未通過，每組 1 份）</td>
+                <td>03:20 實作 06 必檢</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A19_%E6%95%B8%E5%AD%B8%E6%A0%B8%E6%9F%A5.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A16 六維度 100 分表現規準（2頁 PDF）</strong></td>
+                <td>五級分析式評估規準說明（每組 1 份雙面）</td>
+                <td>03:30 匯報評議參照</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A16_%E5%85%AD%E7%B6%AD%E8%A9%95%E4%BC%B0%E8%A6%8F%E6%BA%96.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A17 指定觀察組同儕互評表（1頁 PDF）</strong></td>
+                <td>G01→G02→…→G06→G01 循環觀察評議（每組 1 份）</td>
+                <td>03:30–03:52</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A17_%E5%90%8C%E5%84%95%E4%BA%92%E8%A9%95.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A18 本組形成性小組自評表（1頁 PDF）</strong></td>
+                <td>本組資源包六維自評與優先修訂紀錄（每組 1 份）</td>
+                <td>03:48–03:50</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A18_%E5%B0%8F%E7%B5%84%E8%87%AA%E8%A9%95.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A21 5分鐘個人獨立離堂任務表（1頁 PDF）</strong></td>
+                <td>E01–E04 獨立六要素提示詞與兩週實施計劃（每人 1 份收齊）</td>
+                <td>03:55–04:00 必交</td>
+                <td><span class="role-tag role-participant">必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A21_%E5%80%8B%E4%BA%BA%E9%9B%A2%E5%A0%82.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>A23 兩星期教學遷移紀錄表（1頁 PDF）</strong></td>
+                <td>課後 14 日內真實課堂實施與反思提交表（每人 1 份）</td>
+                <td>課後 D+14 追蹤</td>
+                <td><span class="role-tag role-participant">課後必備</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A23_%E5%85%A9%E6%98%9F%E6%9C%9F%E9%81%B7%E7%A7%BB.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            </tbody>
+            </table>
+          </div>
+        </section>
+        
+
+        <section class="block">
+          <div class="section-head">
+            <h2>07｜離線應急學員包（網絡中斷約 2 分鐘或平台限額時啟動）</h2>
+            <p class="muted">內含刻意設計缺陷的「預置 AI 模擬初稿」，供學員在無網絡下照常完成人工驗算、試做與修訂。</p>
+          </div>
+          <div class="tw">
+            <table>
+              <thead><tr><th>資源名稱</th><th>教學用途</th><th>使用時點</th><th>性質</th><th style="width:135px;">開啟／下載</th></tr></thead>
+              <tbody>
+              <tr>
+                <td><strong>C01 離線共同指引與 P01–P06 六模組初稿（7頁 PDF）</strong></td>
+                <td>每組 1 套共同示範預置初稿</td>
+                <td>應急啟動時</td>
+                <td><span class="role-tag role-participant">應急備用</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/C_emergency_participant/C01_%E9%9B%A2%E7%B7%9A%E5%85%B1%E5%90%8C%E6%8C%87%E5%BC%95%E8%88%87%E5%85%AD%E6%A8%A1%E7%B5%84.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>C02–C07 六組離線專屬案例（各 2 頁 PDF）</strong></td>
+                <td>G01–G06 各組離線預置初稿（可點此下載全冊 12A 19頁 PDF）</td>
+                <td>00:50 或斷網切換時</td>
+                <td><span class="role-tag role-participant">應急備用</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/05_emergency/participant/12_%E9%9B%A2%E7%B7%9AAI%E7%94%9F%E6%88%90%E6%A1%88%E4%BE%8B_%E5%AD%B8%E5%93%A1%E7%89%88_V1.0.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>C02 G01 離線案例 PDF</strong></td>
+                <td>第1組一元一次方程離線雙頁</td>
+                <td>應急分組</td>
+                <td><span class="role-tag role-participant">應急備用</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/C_emergency_participant/C02_G01_%E9%9B%A2%E7%B7%9A%E6%A1%88%E4%BE%8B.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>C03 G02 離線案例 PDF</strong></td>
+                <td>第2組一次函數離線雙頁</td>
+                <td>應急分組</td>
+                <td><span class="role-tag role-participant">應急備用</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/C_emergency_participant/C03_G02_%E9%9B%A2%E7%B7%9A%E6%A1%88%E4%BE%8B.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>C04 G03 離線案例 PDF</strong></td>
+                <td>第3組二次函數離線雙頁</td>
+                <td>應急分組</td>
+                <td><span class="role-tag role-participant">應急備用</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/C_emergency_participant/C04_G03_%E9%9B%A2%E7%B7%9A%E6%A1%88%E4%BE%8B.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>C05 G04 離線案例 PDF</strong></td>
+                <td>第4組三角形全等離線雙頁</td>
+                <td>應急分組</td>
+                <td><span class="role-tag role-participant">應急備用</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/C_emergency_participant/C05_G04_%E9%9B%A2%E7%B7%9A%E6%A1%88%E4%BE%8B.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>C06 G05 離線案例 PDF</strong></td>
+                <td>第5組統計與概率離線雙頁</td>
+                <td>應急分組</td>
+                <td><span class="role-tag role-participant">應急備用</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/C_emergency_participant/C06_G05_%E9%9B%A2%E7%B7%9A%E6%A1%88%E4%BE%8B.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            
+              <tr>
+                <td><strong>C07 G06 離線案例 PDF</strong></td>
+                <td>第6組數列離線雙頁</td>
+                <td>應急分組</td>
+                <td><span class="role-tag role-participant">應急備用</span></td>
+                <td><a class="btn btn-sm btn-secondary" href="resources/03_print/C_emergency_participant/C07_G06_%E9%9B%A2%E7%B7%9A%E6%A1%88%E4%BE%8B.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+              </tr>
+            </tbody>
+            </table>
+          </div>
+        </section>
+        
+
+      <section class="block" id="facilitator-files">
+        <details class="gate restricted">
+          <summary>🔒 導師與主辦管理專區｜展開發行管理文件、導師參考答案與受限評估冊（學員實作前請勿展開）</summary>
+          <div class="gate-body">
+            <div class="tw">
+              <table>
+                <thead><tr><th>受限／管理檔案名稱</th><th>用途說明</th><th>使用時點</th><th style="width:135px;">開啟／下載</th></tr></thead>
+                <tbody>
+          <tr>
+            <td><strong>04 版本驗收報告及勘誤（4頁 PDF）</strong></td>
+            <td>跨文件勘誤 E01–E06 與 16 項核心數學核查紀錄</td>
+            <td>導師開課前先讀</td>
+            <td><a class="btn btn-sm btn-secondary" href="resources/00_admin/04_%E7%89%88%E6%9C%AC%E9%A9%97%E6%94%B6%E5%A0%B1%E5%91%8A%E5%8F%8A%E5%8B%98%E8%AA%A4.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+          </tr>
+        
+          <tr>
+            <td><strong>01 240分鐘導師操作總指引（7頁 PDF）</strong></td>
+            <td>41 頁簡報逐頁時標、導師操作與核查執行表</td>
+            <td>導師全程控場</td>
+            <td><a class="btn btn-sm btn-secondary" href="resources/00_admin/01_240%E5%88%86%E9%90%98%E5%B0%8E%E5%B8%AB%E6%93%8D%E4%BD%9C%E7%B8%BD%E6%8C%87%E5%BC%95.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+          </tr>
+        
+          <tr>
+            <td><strong>02 培訓前七天準備清單（2頁 PDF）</strong></td>
+            <td>D−7 至 D+14 準備、演練放行簽核表</td>
+            <td>課前籌備</td>
+            <td><a class="btn btn-sm btn-secondary" href="resources/00_admin/02_%E5%9F%B9%E8%A8%93%E5%89%8D%E4%B8%83%E5%A4%A9%E6%BA%96%E5%82%99%E6%B8%85%E5%96%AE.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+          </tr>
+        
+          <tr>
+            <td><strong>03 印刷派發總表（5頁 PDF）</strong></td>
+            <td>全套 628 張 A4 印刷規格、裝袋與派發管制表</td>
+            <td>助教印製分裝</td>
+            <td><a class="btn btn-sm btn-secondary" href="resources/00_admin/03_%E5%8D%B0%E5%88%B7%E6%B4%BE%E7%99%BC%E7%B8%BD%E8%A1%A8.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+          </tr>
+        
+          <tr>
+            <td><strong>manifest.csv ／ 印刷批次.csv ／ SHA256SUMS.txt</strong></td>
+            <td>19 份原件清單與雜湊校驗檔（點此下載 manifest.csv）</td>
+            <td>版本管理</td>
+            <td><a class="btn btn-sm btn-secondary" href="resources/00_admin/manifest.csv" download>⬇ 下載 CSV</a></td>
+          </tr>
+        
+          <tr>
+            <td><strong>01 導師授課簡報（41頁 PPTX）</strong></td>
+            <td>工作坊主投影簡報原檔（含完整備忘講稿）</td>
+            <td>導師授課投影</td>
+            <td><a class="btn btn-sm btn-secondary" href="resources/01_facilitator/01_AI%E5%8A%A9%E6%95%99_%E4%B8%AD%E5%AD%B8%E6%95%B8%E5%AD%B8%E6%95%99%E5%B8%AB%E5%B7%A5%E4%BD%9C%E5%9D%8A_%E5%B0%8E%E5%B8%AB%E6%8E%88%E8%AA%B2%E7%B0%A1%E5%A0%B1.pptx" download>⬇ 下載 PPTX</a></td>
+          </tr>
+        
+          <tr>
+            <td><strong>04B 六組數學教材案例_導師參考答案（8頁 PDF）</strong></td>
+            <td>G01–G06 探究、分層與錯誤核查答案（同 B06）</td>
+            <td>導師巡組核查</td>
+            <td><a class="btn btn-sm btn-secondary" href="resources/01_facilitator/04_%E5%85%AD%E7%B5%84%E6%95%B8%E5%AD%B8%E6%95%99%E6%9D%90%E6%A1%88%E4%BE%8B_%E5%B0%8E%E5%B8%AB%E5%8F%83%E8%80%83%E7%AD%94%E6%A1%88%E5%8F%8A%E6%A0%B8%E6%9F%A5%E6%8C%87%E5%BC%95_V1.0.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+          </tr>
+        
+          <tr>
+            <td><strong>07B AI錯誤診所遊戲卡_導師解密版（6頁 PDF）</strong></td>
+            <td>C01–C03 與 G01–G06 延伸卡完整解密（同 B07）</td>
+            <td>02:29 後導師解密</td>
+            <td><a class="btn btn-sm btn-secondary" href="resources/01_facilitator/07_AI%E9%8C%AF%E8%AA%A4%E8%A8%BA%E6%89%80%E9%81%8A%E6%88%B2%E5%8D%A1_%E5%B0%8E%E5%B8%AB%E8%A7%A3%E5%AF%86%E7%89%88_V1.0.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+          </tr>
+        
+          <tr>
+            <td><strong>08B 模擬學生作答資料_導師參考答案（15頁 DOCX）</strong></td>
+            <td>35 份模擬作答診斷與 70 道 3 分規準支援題解答（PDF版見 B08）</td>
+            <td>模組 05 導師巡組</td>
+            <td><a class="btn btn-sm btn-secondary" href="resources/01_facilitator/08_%E6%A8%A1%E6%93%AC%E5%AD%B8%E7%94%9F%E4%BD%9C%E7%AD%94%E8%B3%87%E6%96%99_%E5%B0%8E%E5%B8%AB%E5%8F%83%E8%80%83%E7%AD%94%E6%A1%88_V1.0.docx" download>⬇ 下載 DOCX</a></td>
+          </tr>
+        
+          <tr>
+            <td><strong>10 教學成果評估量表全冊（11頁 PDF · 同 B01）</strong></td>
+            <td>含 B02 導師評分、B03 六組總表、G02 82分評分示範、個人規準與成效追蹤</td>
+            <td>模組 06 及課後評閱</td>
+            <td><a class="btn btn-sm btn-secondary" href="resources/04_assessment/10_%E6%95%99%E5%AD%B8%E6%88%90%E6%9E%9C%E8%A9%95%E4%BC%B0%E9%87%8F%E8%A1%A8_V1.0.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+          </tr>
+        
+          <tr>
+            <td><strong>11 個人學習反思表完整冊（8頁 DOCX / PDF）</strong></td>
+            <td>含 p.5 個人評閱表（B04）及 p.6–8 三十人統計表（B05）</td>
+            <td>收卷後導師評閱</td>
+            <td><a class="btn btn-sm btn-secondary" href="resources/04_assessment/11_%E5%80%8B%E4%BA%BA%E5%AD%B8%E7%BF%92%E5%8F%8D%E6%80%9D%E8%A1%A8_V1.0.docx" download>⬇ 下載 DOCX</a></td>
+          </tr>
+        
+          <tr>
+            <td><strong>11 電子表單題目配置（3頁 DOCX）</strong></td>
+            <td>Google / Microsoft Forms 四份表單建表規格與後台邏輯</td>
+            <td>D−3 建立電子表單</td>
+            <td><a class="btn btn-sm btn-secondary" href="resources/04_assessment/11_%E9%9B%BB%E5%AD%90%E8%A1%A8%E5%96%AE%E9%A1%8C%E7%9B%AE%E9%85%8D%E7%BD%AE_V1.0.docx" download>⬇ 下載 DOCX</a></td>
+          </tr>
+        
+          <tr>
+            <td><strong>A22 個人數學短題_裁剪（1頁 PDF · M01）</strong></td>
+            <td>未曝光獨立數學錯誤辨識短題（印8張裁32卡，收卷前勿公開）</td>
+            <td>02:33 或另測收卷</td>
+            <td><a class="btn btn-sm btn-secondary" href="resources/03_print/A_regular/A22_%E5%80%8B%E4%BA%BA%E6%95%B8%E5%AD%B8%E7%9F%AD%E9%A1%8C_%E8%A3%81%E5%89%AA.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+          </tr>
+        
+          <tr>
+            <td><strong>12B 離線AI生成案例_導師應急指引（13頁 PDF · 同 D01）</strong></td>
+            <td>240分鐘離線授課時表與全部預置初稿缺陷解密</td>
+            <td>離線應急導師專用</td>
+            <td><a class="btn btn-sm btn-secondary" href="resources/05_emergency/facilitator/12_%E9%9B%A2%E7%B7%9AAI%E7%94%9F%E6%88%90%E6%A1%88%E4%BE%8B_%E5%B0%8E%E5%B8%AB%E6%87%89%E6%80%A5%E6%8C%87%E5%BC%95_V1.0.pdf" target="_blank" rel="noopener">📄 開啟 PDF</a></td>
+          </tr>
+        </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+    
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap-wide">
+      <div><strong>AI 助教：中學數學課程設計與教學實踐（V1.0 線上工作坊版）</strong></div>
+      <div>配套 41 頁導師授課簡報 · 240 分鐘（225 分鐘教學＋15 分鐘休息） · 30 位教師／6 組協作 · 免費 AI 平台適用</div>
+      <div class="footer-meta">權威來源：AI助教_中學數學教師工作坊_V1.0_正式發行包（已整合 04 版本驗收報告及跨文件勘誤 E01–E06 口徑；所有模擬作答與初稿僅供教學演練，不含真實學生個資；未經人工數學核查之內容不得直接投入課堂）。</div>
+    </div>
+  </footer>
+
+  <script>
+function copyTextFromId(elId, btn) {
+  var el = document.getElementById(elId);
+  if (!el) return;
+  var txt = el.innerText || el.textContent;
+  navigator.clipboard.writeText(txt).then(function() {
+    var old = btn.innerText;
+    btn.innerText = "✓ 已複製";
+    setTimeout(function() { btn.innerText = old; }, 1800);
+  });
+}
+
+
+  </script>
+</body>
+</html>

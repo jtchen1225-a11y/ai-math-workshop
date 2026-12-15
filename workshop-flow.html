@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>240分鐘教學流程｜AI 助教：中學數學教師工作坊 V1.0</title>
+  <style>
+:root {
+  --bg: #F4F7F8;
+  --bg2: #E8EFF2;
+  --surface: #FFFFFF;
+  --surface-strong: #E6F4F3;
+  --line: #C8D6DC;
+  --text: #102533;
+  --muted: #4A606D;
+  --inverse-text: #FFFFFF;
+  --key: #007F83;
+  --hi: #C26C27;
+  --brand: #153344;
+  --tech: #1D6FA5;
+  --success: #18754B;
+  --warning: #B85D19;
+  --danger: #B42318;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--key);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--brand);
+}
+
+/* Sticky Top Single-Row Scrollable Navigation (Section 33.1) */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--brand);
+  border-bottom: 2px solid var(--key);
+  box-shadow: 0 2px 10px rgba(16, 37, 51, 0.12);
+}
+
+.nav-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-inline: 18px;
+  scroll-padding-inline: 18px;
+}
+
+.nav-container::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-brand {
+  flex-shrink: 0;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--inverse-text);
+  text-decoration: none;
+  padding: 10px 12px 10px 0;
+  margin-right: 6px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+}
+
+.nav-brand:hover {
+  color: #8FDECF;
+}
+
+.nav-link {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--inverse-text);
+}
+
+.nav-link.active {
+  background: var(--key);
+  color: var(--inverse-text);
+}
+
+/* Layout Wrappers */
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.wrap-wide {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+header.hero {
+  background: linear-gradient(135deg, var(--brand) 0%, #1B4257 100%);
+  color: var(--inverse-text);
+  padding: 44px 0 36px;
+  border-bottom: 4px solid var(--key);
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  background: rgba(0, 127, 131, 0.35);
+  border: 1px solid rgba(143, 222, 207, 0.5);
+  color: #C7F5EC;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+header.hero h1 {
+  margin: 0 0 12px;
+  font-size: 2.1rem;
+  line-height: 1.3;
+  color: var(--inverse-text);
+}
+
+header.hero .lead {
+  margin: 0 0 20px;
+  font-size: 1.08rem;
+  color: #E2EEF3;
+  max-width: 780px;
+}
+
+.meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--inverse-text);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+  font-family: inherit;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--key);
+  color: var(--inverse-text);
+}
+
+.btn-primary:hover {
+  background: #006669;
+  color: var(--inverse-text);
+}
+
+.btn-accent {
+  background: var(--hi);
+  color: var(--inverse-text);
+}
+
+.btn-accent:hover {
+  background: #A6581B;
+  color: var(--inverse-text);
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--inverse-text);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--inverse-text);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--brand);
+  border-color: var(--line);
+}
+
+.btn-secondary:hover {
+  background: var(--bg2);
+  color: var(--brand);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.86rem;
+}
+
+/* Sections & Headings */
+main {
+  padding: 32px 0 56px;
+}
+
+section.block {
+  margin-bottom: 36px;
+}
+
+.section-head {
+  margin-bottom: 16px;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--key);
+  margin-bottom: 4px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  line-height: 1.35;
+  color: var(--brand);
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 1.16rem;
+  line-height: 1.4;
+  color: var(--brand);
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Reusable Scaffold Components (Section 20) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(16, 37, 51, 0.04);
+}
+
+.card-strong {
+  background: var(--surface-strong);
+  border: 1px solid #A8D5D1;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--brand);
+  color: var(--inverse-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.role-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  letter-spacing: 0.03em;
+}
+
+.role-facilitator {
+  background: #E3EEF5;
+  color: var(--tech);
+}
+
+.role-participant {
+  background: #E6F4F3;
+  color: var(--key);
+}
+
+.role-restricted {
+  background: #FCE8E6;
+  color: var(--danger);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 14px 0;
+}
+
+.facilitator-box {
+  background: #F3F8FB;
+  border: 1px solid #C5D9E8;
+  border-left: 4px solid var(--tech);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.participant-box {
+  background: #F2FAF9;
+  border: 1px solid #B9DFDC;
+  border-left: 4px solid var(--key);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.out {
+  background: #EFFAF5;
+  border: 1px solid #B7E1CD;
+  border-left: 4px solid var(--success);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.warn {
+  background: #FFF6ED;
+  border: 1px solid #F2D0B0;
+  border-left: 4px solid var(--warning);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.danger-box {
+  background: #FDF2F2;
+  border: 1px solid #F3C3C0;
+  border-left: 4px solid var(--danger);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.check {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--hi);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.prompt {
+  background: #102533;
+  color: #F4F8FB;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 12px 0;
+  position: relative;
+}
+
+.prompt pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: "Noto Sans TC", "Consolas", monospace;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #F4F8FB;
+}
+
+.prompt-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.85rem;
+  color: #A8C5D6;
+}
+
+.copy-btn {
+  background: var(--key);
+  color: var(--inverse-text);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+  font-family: inherit;
+}
+
+.copy-btn:hover {
+  background: #00999E;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.tool-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg2);
+  color: var(--brand);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.tool-tag:hover {
+  background: var(--surface-strong);
+  border-color: var(--key);
+  color: var(--key);
+}
+
+/* Training Flow Map (Section 9C & 33.4) */
+.flow-map {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.flow-step {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--key);
+  border-radius: 10px;
+  padding: 14px 12px;
+  position: relative;
+}
+
+.flow-step .step-num {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--key);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.flow-step .step-title {
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+
+.flow-step .step-desc {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Individually Scannable Checklist (Section 33.5) */
+.checklist {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.check-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  accent-color: var(--key);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.check-mark {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  color: var(--key);
+  font-weight: 800;
+  font-size: 0.82rem;
+  margin-top: 2px;
+}
+
+.check-body strong {
+  display: block;
+  color: var(--brand);
+  font-size: 0.98rem;
+  margin-bottom: 2px;
+}
+
+.check-body span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Tables (Section 21) */
+.tw {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  margin: 12px 0;
+}
+
+table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+th, td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--bg2);
+  color: var(--brand);
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Collapsible Anti-Spoiler / Facilitator Gate Drawers */
+details.gate {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+
+details.gate.restricted {
+  border-color: #E5B9B5;
+}
+
+details.gate summary {
+  padding: 13px 16px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--bg2);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+}
+
+details.gate.restricted summary {
+  background: #FDF2F2;
+  color: #8C1D13;
+}
+
+details.gate summary::-webkit-details-marker {
+  display: none;
+}
+
+details.gate summary::after {
+  content: "展開 ▾";
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--key);
+  flex-shrink: 0;
+}
+
+details.gate.restricted summary::after {
+  color: var(--danger);
+}
+
+details.gate[open] summary::after {
+  content: "收合 ▴";
+}
+
+details.gate .gate-body {
+  padding: 16px;
+  border-top: 1px solid var(--line);
+}
+
+ul.clean-list, ol.clean-list {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+ul.clean-list li, ol.clean-list li {
+  margin-bottom: 6px;
+}
+
+/* Footer (Section 33.7) */
+footer.site-footer {
+  background: var(--brand);
+  color: rgba(255, 255, 255, 0.88);
+  padding: 28px 0;
+  border-top: 3px solid var(--key);
+  font-size: 0.9rem;
+}
+
+footer.site-footer a {
+  color: #8FDECF;
+}
+
+footer.site-footer .footer-meta {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 8px;
+}
+
+/* Tablet & Mobile Responsive Rules (Section 33) */
+@media (max-width: 900px) {
+  .flow-map {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap, .wrap-wide {
+    padding-inline: 18px;
+  }
+  header.hero {
+    padding: 32px 0 26px;
+  }
+  header.hero h1 {
+    font-size: 1.65rem;
+  }
+  h2 {
+    font-size: 1.32rem;
+  }
+  .grid, .grid-2, .grid-3, .two-col, .flow-map {
+    grid-template-columns: 1fr !important;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  /* Mobile Nested Card Flattening Rule (Section 33.10) */
+  .card .facilitator-box,
+  .card .participant-box,
+  .card .out,
+  .card .warn,
+  .card .check,
+  .card .danger-box,
+  .gate-body .card,
+  .gate-body .facilitator-box,
+  .gate-body .participant-box {
+    border-top: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 0;
+    padding: 10px 0 10px 12px;
+    box-shadow: none;
+  }
+}
+
+@media print {
+  .site-nav, .hero-actions, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF;
+  }
+  .card, details.gate {
+    break-inside: avoid;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="主導覽列">
+    <div class="nav-container">
+      <a class="nav-brand" href="index.html">📐 AI 助教・中學數學工作坊</a>
+      <a class="nav-link" href="index.html">總覽首頁</a>
+      <a class="nav-link" href="deck.html">41頁授課簡報</a>
+      <a class="nav-link active" href="workshop-flow.html" aria-current="page">240分教學流程</a>
+      <a class="nav-link" href="prompts.html">提示詞工具包</a>
+      <a class="nav-link" href="cases.html">六組案例與診所</a>
+      <a class="nav-link" href="assessment.html">評估與離堂</a>
+      <a class="nav-link" href="facilitator.html">導師主控台</a>
+      <a class="nav-link" href="resources.html">分時教材下載</a>
+      <a class="nav-link" href="troubleshooting.html">離線應急與勘誤</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap-wide">
+      
+      <span class="hero-eyebrow">240-MINUTE WORKSHOP FLOW · 導師與學員同步操作手冊</span>
+      <h1>240 分鐘逐模組教學流程（P01–P06）</h1>
+      <p class="lead">完全對齊《01 導師授課簡報》41 頁時標與《02 學員培訓手冊》16 頁路線。每個模組清楚區分導師示範與學員實作、所需材料、可直接複製的提示詞、最低交付成果與檢核點。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#phase-1">01 AI協作 (00:00)</a>
+        <a class="btn btn-outline-light" href="#phase-2">02 探究活動 (00:25)</a>
+        <a class="btn btn-outline-light" href="#phase-3">03 備課分層 (01:15)</a>
+        <a class="btn btn-outline-light" href="#phase-break">中場休息 (01:50)</a>
+        <a class="btn btn-outline-light" href="#phase-4">04 錯誤診所 (02:05)</a>
+        <a class="btn btn-outline-light" href="#phase-5">05 課後診斷 (02:45)</a>
+        <a class="btn btn-outline-light" href="#phase-6">06 整合匯報 (03:20)</a>
+      </div>
+    
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap-wide">
+      
+      <section class="block" id="phase-1">
+        <div class="card">
+          <div class="time-badge">00:00–00:25 ｜ 25 分鐘 ｜ 簡報 01–07 ｜ 手冊 p.3–4</div>
+          <h2>模組 01｜AI 協作與六要素提示詞（實作 01）</h2>
+          <p><strong>階段目的：</strong>建立「AI 是助教、教師保有數學核查與最後決策權」的專業定位，透過一般提問與結構化六要素（R·C·G·T·C·O）提問的現場對照，讓每位教師親手完成首次生成與第二輪局部修訂。</p>
+
+          <div class="two-col">
+            <div class="facilitator-box">
+              <span class="role-tag role-facilitator">導師操作（Facilitator）</span>
+              <ul class="clean-list">
+                <li><strong>00:00–00:11（簡報 01–04）：</strong>開場說明只用免費文字平台與模擬資料；展示課前／課中／課後主線；舉手調查使用痛點；闡述五類助教角色與數學錯誤、私隱風險。</li>
+                <li><strong>00:11–00:19（簡報 05–06）：</strong>現場貼入 A 一般提問與 B 結構化提問對照結果，拆解 Role、Context、Goal、Task、Constraints、Output 六要素。</li>
+                <li><strong>00:19–00:25（簡報 07）：</strong>啟動 6 分鐘計時（2分寫提示詞、2分輸入AI、2分追問修訂），巡視提醒目標須「可觀察、可評量」。</li>
+              </ul>
+            </div>
+            <div class="participant-box">
+              <span class="role-tag role-participant">學員任務（Participant · 個人操作 6 分鐘）</span>
+              <ol class="clean-list">
+                <li>建立本地 Word 工作文件，選一個正在任教的數學課題填寫六要素。</li>
+                <li>貼入免費 AI 平台取得初步教學方案。</li>
+                <li>貼入第二輪修訂提示詞：要求指出目標、時間、數學準確性、獨立思考三項最需改善處並局部修訂。</li>
+                <li>保存<strong>原提示詞、修訂提示詞及至少一項具體改進</strong>。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="tools">
+            <a class="tool-tag" href="deck.html#1">🖥 投影簡報 P.01–07</a>
+            <a class="tool-tag" href="resources/03_print/A_regular/A01_%E5%AD%B8%E5%93%A1%E6%89%8B%E5%86%8A_%E9%96%8B%E5%A0%B4.pdf" target="_blank" rel="noopener">📘 A01 學員手冊 p.3–4</a>
+            <a class="tool-tag" href="prompts.html#P01">⚡ 開啟 P01 完整提示詞</a>
+          </div>
+
+          <div class="prompt">
+            <div class="prompt-header">
+              <span>P01 第二輪追問修訂提示詞（個人實作必用）</span>
+              <button type="button" class="copy-btn" onclick="copyTextFromId('flow-p01-r2', this)">複製提示詞</button>
+            </div>
+            <pre id="flow-p01-r2">請根據原先的教學目標，檢視上文方案的課程適切性、數學準確性、課時及學生獨立思考機會。指出最需改善的三處，說明原因，只修訂有問題的部分。保留已核實的內容，並以「原內容／修訂內容／理由／待教師核實事項」列出差異。</pre>
+          </div>
+
+          <div class="out"><strong>最低交付成果：</strong>每位教師（30人）均保存個人原提示詞、修訂提示詞及一項差異說明。</div>
+          <div class="check"><strong>檢核點：</strong>教師能說清年級、可觀察學習目標與課堂限制（無學生手機），而非只複製 AI 輸出；若遇平台限額，改用 12A p.2 紙本完成並與同桌互評。</div>
+        </div>
+      </section>
+
+      <section class="block" id="phase-2">
+        <div class="card">
+          <div class="time-badge">00:25–01:15 ｜ 50 分鐘 ｜ 簡報 08–15 ｜ 手冊 p.5–6</div>
+          <h2>模組 02｜從計算走向五層數學探究（實作 02）</h2>
+          <p><strong>階段目的：</strong>區分「單純代入計算換故事」與真正的數學探究；以單車租借方案示範「觀察→猜想→建模→驗證→遷移」五層問題鏈與數形結合，再由六組針對各自課題完成 15–20 分鐘探究活動設計並由組員親自模擬試做。</p>
+
+          <div class="two-col">
+            <div class="facilitator-box">
+              <span class="role-tag role-facilitator">導師操作（Facilitator）</span>
+              <ul class="clean-list">
+                <li><strong>00:25–00:50（簡報 08–12）：</strong>對比 <code>y=2x+3</code> 代入題與單車租借方案（A: <code>y=20+10x</code>，B: <code>y=15x</code>，<code>0≤x≤8</code>）；推導交點 <code>(4,60)</code> 與分段選擇，展示基本費改 30 元後新交點 <code>(6,90)</code>；現場示範 P02。</li>
+                <li><strong>00:50–00:53（簡報 13）：</strong><strong>準時派發 A03 共用指引與 A04–A09 六組專屬教材</strong>；確認每組 5 角色分工，提醒同一課題貫穿全程。</li>
+                <li><strong>00:53–01:08（簡報 14）：</strong>啟動 15 分鐘計時，巡組優先檢查數學定義域、條件完整性及是否安排兩位組員試做。</li>
+                <li><strong>01:08–01:15（簡報 15）：</strong>主持 3 分鐘組內自查、2 分鐘典型組分享試做卡點、2 分鐘導師點評。</li>
+              </ul>
+            </div>
+            <div class="participant-box">
+              <span class="role-tag role-participant">學員任務（Participant · 小組實作 15 分鐘＋評議 7 分鐘）</span>
+              <ol class="clean-list">
+                <li><strong>2 分鐘：</strong>閱讀本組案例（G01–G06），確認年級、先備知識與可觀察目標 O1–O3。</li>
+                <li><strong>4 分鐘：</strong>貼入 P02 生成 15–20 分鐘五層探究活動紙（學生版）與教師指引。</li>
+                <li><strong>5 分鐘：</strong><strong>組內兩位教師模擬學生實際解題計時</strong>，找出題意不清或跳步卡點。</li>
+                <li><strong>4 分鐘：</strong>局部修訂問題、支架與答案，同時保存初稿與修訂稿。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="tools">
+            <a class="tool-tag" href="deck.html#8">🖥 投影簡報 P.08–15</a>
+            <a class="tool-tag" href="cases.html">📐 六組教材案例 G01–G06</a>
+            <a class="tool-tag" href="resources/02_participant/05_%E6%95%B8%E5%AD%B8%E6%8E%A2%E7%A9%B6%E6%B4%BB%E5%8B%95%E8%A8%AD%E8%A8%88%E6%A8%A1%E6%9D%BF_V1.0.docx" download>⬇ 05 探究設計模板 DOCX</a>
+            <a class="tool-tag" href="prompts.html#P02">⚡ 開啟 P02 完整提示詞</a>
+          </div>
+
+          <div class="out"><strong>最低交付成果：</strong>每組 1 份 15–20 分鐘五層探究活動紙（不含答案）＋ 教師指引（含完整答案與引導）＋ 兩人試做與人工修訂紀錄。</div>
+          <div class="warn"><strong>常見錯誤與提醒：</strong>切勿讓 AI 在學生活動紙直接印出公式或答案；未完成試做或未獨立驗算的題目必須標記「待核」（未完成組可先聚焦 3 個核心問題）。</div>
+        </div>
+      </section>
+
+      <section class="block" id="phase-3">
+        <div class="card">
+          <div class="time-badge">01:15–01:50 ｜ 35 分鐘 ｜ 簡報 16–20 ｜ 手冊 p.7–8</div>
+          <h2>模組 03｜40 分鐘微型教案與認知分層工作紙（實作 03）</h2>
+          <p><strong>階段目的：</strong>將已核實的探究活動放進一節完整的 40 分鐘課堂，並為同一學習目標設計 A（基礎支架）、B（自主建模／比較）、C（條件變化／推理解釋）三層不同認知要求的工作紙，透過跨組交換驗算確保數學品質。</p>
+
+          <div class="two-col">
+            <div class="facilitator-box">
+              <span class="role-tag role-facilitator">導師操作（Facilitator）</span>
+              <ul class="clean-list">
+                <li><strong>01:15–01:30（簡報 16–18）：</strong>講解五步備課與 <code>5＋5＋15＋8＋5＋2＝40</code> 分鐘結構（說明勘誤 E03：18分鐘探究＝15分鐘探究＋交流說理首3分鐘）；對照 G02 A1/B1/C1 說明「分層不是只改數字，亦不給學生貼固定能力標籤」。</li>
+                <li><strong>01:30–01:45（簡報 19）：</strong>啟動 15 分鐘計時（2分共同目標、5分教案、5分每人出題、3分整合）。</li>
+                <li><strong>01:45–01:50（簡報 20）：</strong>安排相鄰組交換至少一道題逐步獨立重算，記錄核查人姓名與修訂。</li>
+              </ul>
+            </div>
+            <div class="participant-box">
+              <span class="role-tag role-participant">學員任務（Participant · 小組實作 15 分鐘＋互核 5 分鐘）</span>
+              <ol class="clean-list">
+                <li>沿用 P02 已核實探究活動，以 P03 生成總長恰好 40 分鐘的微型教案。</li>
+                <li><strong>每位組員至少貢獻一道分層題</strong>，小組先確保完成 A1、B1、C1 各至少一題（課堂 5 分鐘僅供學生按證據選做）。</li>
+                <li>確認學生版與教師版（含知識點、完整解法、驗算與分步給分）分開保存。</li>
+                <li>與相鄰組交換至少一題人工驗算，修正或刪除條件不充分的題目。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="tools">
+            <a class="tool-tag" href="deck.html#16">🖥 投影簡報 P.16–20</a>
+            <a class="tool-tag" href="resources/02_participant/06_%E5%BE%AE%E5%9E%8B%E6%95%99%E6%A1%88%E5%8F%8A%E5%88%86%E5%B1%A4%E5%B7%A5%E4%BD%9C%E7%B4%99%E6%A8%A1%E6%9D%BF_V1.0.docx" download>⬇ 06 微型教案及工作紙模板 DOCX</a>
+            <a class="tool-tag" href="prompts.html#P03">⚡ 開啟 P03 完整提示詞</a>
+          </div>
+
+          <div class="out"><strong>最低交付成果：</strong>40 分鐘微型教案 ＋ A/B/C 各至少 1 題之學生工作紙與教師參考答案（含跨組驗算紀錄）。</div>
+          <div class="warn"><strong>勘誤 E02 / E03 提醒：</strong>不要把 18 分鐘探究重複外加變成 45 分鐘；若 B1 評量獨立建模，學生版須遮蓋 A1 題幹已給的函數式；G02 C1 正式規準為 5 分（含平移與交點右移解釋）。</div>
+        </div>
+      </section>
+
+      <section class="block" id="phase-break">
+        <div class="card-strong">
+          <div class="time-badge" style="background:var(--hi);">01:50–02:05 ｜ 15 分鐘 ｜ 簡報 21 ｜ 手冊 p.8</div>
+          <h2>中場休息與本地存檔檢核（15 分鐘，準時復課）</h2>
+          <p style="margin-bottom:8px;"><strong>離座前必做：</strong>將上半場 AI 對話、提示詞、探究活動、40 分鐘教案、分層工作紙與教師答案全部儲存至本地文件。導師同步檢查下半場網絡連線與 07 錯誤診所競賽卡（A10、A11），<strong>02:05 準時復課</strong>。</p>
+        </div>
+      </section>
+
+      <section class="block" id="phase-4">
+        <div class="card">
+          <div class="time-badge">02:05–02:45 ｜ 40 分鐘 ｜ 簡報 22–30 ｜ 手冊 p.9–11</div>
+          <h2>模組 04｜課中概念可視化與 AI 錯誤診所（競賽＋實作 04）</h2>
+          <p><strong>階段目的：</strong>示範「教師課前用 AI 準備、課中學生無須手機仍能深度思考」的四種課中模式；透過 12 分鐘全班「AI 錯誤診所」競賽建立「定位錯誤 → 待驗證錯因假設 → 不給答案的引導 → 數學驗證／反例」四步診斷法，再應用於本組工作紙題目。</p>
+
+          <div class="two-col">
+            <div class="facilitator-box">
+              <span class="role-tag role-facilitator">導師操作（Facilitator）</span>
+              <ul class="clean-list">
+                <li><strong>02:05–02:17（簡報 22–24）：</strong>以一次函數 <code>y=kx+b (k≠0)</code> 兩組控制變量圖像示範觀察→比較→解釋→遷移提問。</li>
+                <li><strong>02:17–02:29（簡報 25–28）：</strong><strong>派發 A10 計分表與 A11 挑戰卡（嚴禁派 A02！）</strong>；主持 C01 代數、C02 幾何、C03 概率三輪各 3 分鐘挑戰（15s獨立／45s討論／60s分享／60s初評）。</li>
+                <li><strong>02:29–02:35（簡報 29）：</strong><strong>現在派發 A02 手冊解密頁（p.11, 16）</strong>，組間互核 /18 分；末 1–2 分鐘可收未曝光獨立短題 A22（M01）或另測。</li>
+                <li><strong>02:35–02:45（簡報 30）：</strong>派發 A12 六組延伸卡作參照，啟動 10 分鐘實作 04 計時。</li>
+              </ul>
+            </div>
+            <div class="participant-box">
+              <span class="role-tag role-participant">學員任務（Participant · 競賽 12 分鐘＋解密 6 分鐘＋實作 10 分鐘）</span>
+              <ol class="clean-list">
+                <li><strong>全班競賽：</strong>完成 C01、C02、C03 診斷與計分（每題定位1＋錯因2＋引導2＋驗證1＝6分，共18分），解密後記錄一項修訂。</li>
+                <li><strong>實作 04（10分鐘）：</strong>從本組分層工作紙選一道已核實正解的題目，貼入 P04 生成三種不同類型的「模擬錯誤」。</li>
+                <li>人工核查每種錯誤的第一個錯誤步驟、待驗證錯因假設、驗證追問與不透露答案的引導問題，保存供模組 05 直接續用。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="tools">
+            <a class="tool-tag" href="deck.html#22">🖥 投影簡報 P.22–30（含診所四段計時器）</a>
+            <a class="tool-tag" href="cases.html#clinic">🏥 錯誤診所挑戰卡與線上計分台</a>
+            <a class="tool-tag" href="prompts.html#P04">⚡ 開啟 P04 完整提示詞</a>
+          </div>
+
+          <div class="out"><strong>最低交付成果：</strong>18 分診所競賽互核紀錄 ＋ 本組一道題的三種模擬錯誤、可能錯因假設、引導提問與正確答案。</div>
+          <div class="warn"><strong>派發與診斷底線：</strong>02:29 前切勿展開解密答案；所有模擬錯誤須明確標示「模擬錯誤」，不可把單一錯誤直接武斷等同於學生能力不足。</div>
+        </div>
+      </section>
+
+      <section class="block" id="phase-5">
+        <div class="card">
+          <div class="time-badge">02:45–03:20 ｜ 35 分鐘 ｜ 簡報 31–36 ｜ 手冊 p.12–13</div>
+          <h2>模組 05｜課後形成性評量、引導回饋與補救再評量（實作 05）</h2>
+          <p><strong>階段目的：</strong>由批改對錯走向「收集作答 → 辨識證據 → 錯因假設 → 引導回饋 → 有支架補救 → 無支架再評量」完整閉環；嚴格區分可觀察證據與推測，並為新題建立獨立驗算的 3 分評分規準。</p>
+
+          <div class="two-col">
+            <div class="facilitator-box">
+              <span class="role-tag role-facilitator">導師操作（Facilitator）</span>
+              <ul class="clean-list">
+                <li><strong>02:45–03:06（簡報 31–34）：</strong>02:52 派發 A13 共同 S01–S05 作答；示範先肯定正確部分（如 S03 <code>x=4</code> 僅表達不完整，不能判不懂），對照一般評語與引導式回饋，並以 S02 示範 <strong>3 分規準補救題與無支架再評量題</strong>。</li>
+                <li><strong>03:06–03:18（簡報 35）：</strong>03:06 派發 A14 六組專屬作答（備用）與 A15 診斷空白表；啟動 12 分鐘計時（2分選三份、4分P05、4分修訂、2分驗算）。</li>
+                <li><strong>03:18–03:20（簡報 36）：</strong>主持相鄰組 2 分鐘快速互換一列，核查回饋與新題答案。</li>
+              </ul>
+            </div>
+            <div class="participant-box">
+              <span class="role-tag role-participant">學員任務（Participant · 小組實作 12 分鐘＋互評 2 分鐘）</span>
+              <ol class="clean-list">
+                <li>優先沿用本組 P04 已核實的三種模擬錯誤（或從材料 08 本組五份模擬作答選三份），絕不輸入真實學生個資。</li>
+                <li>貼入 P05 建立三列學習診斷表：正誤證據、可能錯因（假設）、追問、一句不給答案的引導回饋。</li>
+                <li>為每列設計一道<strong>有支架補救題</strong>與一道<strong>撤去支架的獨立再評量新題</strong>（不可原題直接重做），並人工驗算答案與 3 分規準。</li>
+                <li>與相鄰組交換一列核查並記錄修訂。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="tools">
+            <a class="tool-tag" href="deck.html#31">🖥 投影簡報 P.31–36</a>
+            <a class="tool-tag" href="cases.html#responses">📝 S01–S05 及六組模擬作答庫（一鍵複製）</a>
+            <a class="tool-tag" href="resources/02_participant/08_%E6%A8%A1%E6%93%AC%E5%AD%B8%E7%94%9F%E4%BD%9C%E7%AD%94%E8%B3%87%E6%96%99_%E5%AD%B8%E5%93%A1%E7%89%88_V1.0.docx" download>⬇ 08 模擬作答與診斷模板 DOCX</a>
+            <a class="tool-tag" href="prompts.html#P05">⚡ 開啟 P05 完整提示詞</a>
+          </div>
+
+          <div class="out"><strong>最低交付成果：</strong>三列完整學習診斷表 ＋ 6 道支援新題（補救×3、再評量×3）之完整解法、代入驗算與 3 分評分規準。</div>
+          <div class="warn"><strong>勘誤 E01 強制口徑：</strong>正式 P05 支援題統一採 3 分規準（例如等價變形 1 分、求解 1 分、代入驗算 1 分），題幹須明確要求學生展示步驟與驗算！</div>
+        </div>
+      </section>
+
+      <section class="block" id="phase-6">
+        <div class="card">
+          <div class="time-badge">03:20–04:00 ｜ 40 分鐘 ｜ 簡報 37–41 ｜ 手冊 p.14–15</div>
+          <h2>模組 06｜資源包整合、三分鐘專業匯報、六維評議與個人離堂（實作 06）</h2>
+          <p><strong>階段目的：</strong>將前五模組已核實成果整合成結構完整的六部分教學資源包（不重新生成覆寫），執行強制數學準確性放行檢核，以 3 分鐘五頁結構展示「教師專業判斷與人工修訂」，最後獨立完成 5 分鐘個人離堂能力檢核。</p>
+
+          <div class="two-col">
+            <div class="facilitator-box">
+              <span class="role-tag role-facilitator">導師操作（Facilitator）</span>
+              <ul class="clean-list">
+                <li><strong>03:20–03:30（簡報 37）：</strong>派發 A19 數學核查表與 09 匯報模板；督導 3分整理索引、4分數學核查、3分試讀匯報。</li>
+                <li><strong>03:30–03:48（簡報 38）：</strong>派發 A16 六維規準與 A17 互評表；啟動簡報台<strong>「3分鐘五段匯報計時器（30/60/45/30/15秒）」</strong>主持 G01–G06 依序匯報，導師持 B02 記錄證據。</li>
+                <li><strong>03:48–03:52（簡報 39）：</strong>派發 A18 自評表（2分自評＋2分循環互評），彙整至 B03（有待核項不計正式總分）。</li>
+                <li><strong>03:52–03:55（簡報 40）：</strong>總結「少而精、先保存、必核查、守私隱」與課後 14 日遷移要求。</li>
+                <li><strong>03:55–04:00（簡報 41）：</strong>派發 A21 個人離堂表，啟動 5 分鐘計時，獨立作答收齊 30 份，派發 A23 兩星期遷移表。</li>
+              </ul>
+            </div>
+            <div class="participant-box">
+              <span class="role-tag role-participant">學員任務（Participant · 整合 10 分＋匯報 18 分＋評議 4 分＋離堂 5 分）</span>
+              <ol class="clean-list">
+                <li><strong>整合與核查（10分鐘）：</strong>用 P06 或材料 09 整理 01–06 六部分索引，逐項勾選 A19 數學準確性檢核表（未查完誠實標「待核」），填寫五頁匯報重點。</li>
+                <li><strong>三分鐘匯報（18分鐘）：</strong>每組展示 30秒教學問題、60秒最有價值成果、45秒 AI 問題、30秒人工修訂、15秒下一課落地；聆聽時記錄觀察組可遷移做法。</li>
+                <li><strong>自評與互評（4分鐘）：</strong>依 100 分六維量表完成本組自評與指定觀察組互評。</li>
+                <li><strong>個人獨立離堂（最後5分鐘）：</strong>不用登入 AI、不由組員代答，獨立完成 E01–E04（含為<strong>新課題</strong>撰寫六要素提示詞及兩週實施計劃）。</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="tools">
+            <a class="tool-tag" href="deck.html#37">🖥 投影簡報 P.37–41（含匯報五段計時器）</a>
+            <a class="tool-tag" href="resources/02_participant/09_%E5%B0%8F%E7%B5%84%E6%88%90%E6%9E%9C%E5%B1%95%E7%A4%BA%E6%A8%A1%E6%9D%BF_%E4%B8%89%E5%88%86%E9%90%98%E5%8C%AF%E5%A0%B1_V1.0.pptx" download>⬇ 09 三分鐘五頁匯報模板 PPTX</a>
+            <a class="tool-tag" href="resources/02_participant/09_%E5%B0%8F%E7%B5%84%E6%88%90%E6%9E%9C%E5%B1%95%E7%A4%BA%E6%A8%A1%E6%9D%BF_%E8%B3%87%E6%BA%90%E5%8C%85%E6%95%B4%E5%90%88%E5%8F%8A%E5%8C%AF%E5%A0%B1%E6%8C%87%E5%BC%95_V1.0.docx" download>⬇ 09 資源包整合指引 DOCX</a>
+            <a class="tool-tag" href="assessment.html">📊 線上六維評議試算與個人離堂表單</a>
+            <a class="tool-tag" href="prompts.html#P06">⚡ 開啟 P06 完整提示詞</a>
+          </div>
+
+          <div class="out"><strong>最終交付成果：</strong>每組六部分微型教學資源包（附 A19 數學核查狀態）＋ 五頁三分鐘匯報 ＋ 30 份個人獨立離堂任務卷。</div>
+          <div class="check"><strong>放行門檻檢核（勘誤 E04）：</strong>即使評議達 70 分以上，凡數學核查為「待核」或「未通過」者，必須於課後完成全量獨立重算與修正後方可投入真實學生課堂！</div>
+        </div>
+      </section>
+    
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap-wide">
+      <div><strong>AI 助教：中學數學課程設計與教學實踐（V1.0 線上工作坊版）</strong></div>
+      <div>配套 41 頁導師授課簡報 · 240 分鐘（225 分鐘教學＋15 分鐘休息） · 30 位教師／6 組協作 · 免費 AI 平台適用</div>
+      <div class="footer-meta">權威來源：AI助教_中學數學教師工作坊_V1.0_正式發行包（已整合 04 版本驗收報告及跨文件勘誤 E01–E06 口徑；所有模擬作答與初稿僅供教學演練，不含真實學生個資；未經人工數學核查之內容不得直接投入課堂）。</div>
+    </div>
+  </footer>
+
+  <script>
+function copyTextFromId(elId, btn) {
+  var el = document.getElementById(elId);
+  if (!el) return;
+  var txt = el.innerText || el.textContent;
+  navigator.clipboard.writeText(txt).then(function() {
+    var old = btn.innerText;
+    btn.innerText = "✓ 已複製";
+    setTimeout(function() { btn.innerText = old; }, 1800);
+  });
+}
+
+
+  </script>
+</body>
+</html>

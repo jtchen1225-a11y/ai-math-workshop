@@ -1,0 +1,485 @@
+[
+  {
+    "name": "01_240分鐘導師操作總指引.pdf",
+    "orig_rel": "00_部署管理_先讀/01_240分鐘導師操作總指引.pdf",
+    "web_path": "resources/00_admin/01_240分鐘導師操作總指引.pdf",
+    "bytes": 161817,
+    "sha256": "aba91d98993040d735d12190c189e9f0fb1d2234b80694aea6d1a951c9efb510"
+  },
+  {
+    "name": "02_培訓前七天準備清單.pdf",
+    "orig_rel": "00_部署管理_先讀/02_培訓前七天準備清單.pdf",
+    "web_path": "resources/00_admin/02_培訓前七天準備清單.pdf",
+    "bytes": 120341,
+    "sha256": "78661a35cb536933f5410a653efbac1698b312c644f6dd0c555aae46ea56a1c5"
+  },
+  {
+    "name": "03_印刷派發總表.pdf",
+    "orig_rel": "00_部署管理_先讀/03_印刷派發總表.pdf",
+    "web_path": "resources/00_admin/03_印刷派發總表.pdf",
+    "bytes": 113003,
+    "sha256": "9dc9c3ef8450995789061dc1593d2e81318c7cbdea59ceb97453027e995358aa"
+  },
+  {
+    "name": "04_版本驗收報告及勘誤.pdf",
+    "orig_rel": "00_部署管理_先讀/04_版本驗收報告及勘誤.pdf",
+    "web_path": "resources/00_admin/04_版本驗收報告及勘誤.pdf",
+    "bytes": 170756,
+    "sha256": "6d9a3e3f600a9e78407836acd02c916d1102541d3efedb879c66dadc551faa30"
+  },
+  {
+    "name": "manifest.csv",
+    "orig_rel": "00_部署管理_先讀/manifest.csv",
+    "web_path": "resources/00_admin/manifest.csv",
+    "bytes": 3958,
+    "sha256": "6cf9a880302e8de86e21c6720cd5486dafec83c8d56ab522829e3383641d1aa7"
+  },
+  {
+    "name": "README_先讀.txt",
+    "orig_rel": "00_部署管理_先讀/README_先讀.txt",
+    "web_path": "resources/00_admin/README_先讀.txt",
+    "bytes": 826,
+    "sha256": "90ad76e4aa3e97a9af9cc4872c8c9d376fff9ba17fa77d96e6a91ea14cbfa93a"
+  },
+  {
+    "name": "SHA256SUMS.txt",
+    "orig_rel": "00_部署管理_先讀/SHA256SUMS.txt",
+    "web_path": "resources/00_admin/SHA256SUMS.txt",
+    "bytes": 9258,
+    "sha256": "1b23720f77c0edd0206ef874524f61bc0bd41d8a50acbc98b19016c426b85f49"
+  },
+  {
+    "name": "印刷批次.csv",
+    "orig_rel": "00_部署管理_先讀/印刷批次.csv",
+    "web_path": "resources/00_admin/印刷批次.csv",
+    "bytes": 5797,
+    "sha256": "3819f973e419cee6577e3967598e891345de2e717144dd1ad259c51e239f7d63"
+  },
+  {
+    "name": "01_AI助教_中學數學教師工作坊_導師授課簡報.pptx",
+    "orig_rel": "01_導師專用/01_AI助教_中學數學教師工作坊_導師授課簡報.pptx",
+    "web_path": "resources/01_facilitator/01_AI助教_中學數學教師工作坊_導師授課簡報.pptx",
+    "bytes": 1063153,
+    "sha256": "1f990b392e84ac7e4746ef378b6d82ee530262909e9d6bf707eafded0bfa5333"
+  },
+  {
+    "name": "04_六組數學教材案例_導師參考答案及核查指引_V1.0.pdf",
+    "orig_rel": "01_導師專用/04_六組數學教材案例_導師參考答案及核查指引_V1.0.pdf",
+    "web_path": "resources/01_facilitator/04_六組數學教材案例_導師參考答案及核查指引_V1.0.pdf",
+    "bytes": 585113,
+    "sha256": "b7f2fde2456b21508152fb28c443e45f4a0fb7e4c264ca9f3739dc0a37633dcd"
+  },
+  {
+    "name": "07_AI錯誤診所遊戲卡_導師解密版_V1.0.pdf",
+    "orig_rel": "01_導師專用/07_AI錯誤診所遊戲卡_導師解密版_V1.0.pdf",
+    "web_path": "resources/01_facilitator/07_AI錯誤診所遊戲卡_導師解密版_V1.0.pdf",
+    "bytes": 410352,
+    "sha256": "e2dbef5a4a4b8e93a5b0f14cceeeea9655a3dc85959e4e223a0ef534a1a011f8"
+  },
+  {
+    "name": "08_模擬學生作答資料_導師參考答案_V1.0.docx",
+    "orig_rel": "01_導師專用/08_模擬學生作答資料_導師參考答案_V1.0.docx",
+    "web_path": "resources/01_facilitator/08_模擬學生作答資料_導師參考答案_V1.0.docx",
+    "bytes": 51279,
+    "sha256": "884e73f330fe4bf2e579d1c649399b56df3594a0dbe483795dec8324226b4181"
+  },
+  {
+    "name": "02_AI助教_中學數學教師工作坊_學員培訓手冊.pdf",
+    "orig_rel": "02_學員使用_分時派發/02_AI助教_中學數學教師工作坊_學員培訓手冊.pdf",
+    "web_path": "resources/02_participant/02_AI助教_中學數學教師工作坊_學員培訓手冊.pdf",
+    "bytes": 545850,
+    "sha256": "69c56f99bbca1ee0b222ece7e3f8fab1decbf1a8440bccbbcf8bff0d9c96d9da"
+  },
+  {
+    "name": "03_AI數學教學提示詞工具包_V1.0.docx",
+    "orig_rel": "02_學員使用_分時派發/03_AI數學教學提示詞工具包_V1.0.docx",
+    "web_path": "resources/02_participant/03_AI數學教學提示詞工具包_V1.0.docx",
+    "bytes": 49803,
+    "sha256": "ef177fba4b0da5c8470dfb81059607e56f0e8f9be8c95ca35f0d602a6e0a536e"
+  },
+  {
+    "name": "04_六組數學教材案例_學員版_V1.0.pdf",
+    "orig_rel": "02_學員使用_分時派發/04_六組數學教材案例_學員版_V1.0.pdf",
+    "web_path": "resources/02_participant/04_六組數學教材案例_學員版_V1.0.pdf",
+    "bytes": 622786,
+    "sha256": "c3910b1110d2c4a73792b3f5f7aeaea30e646c81770ea40b9852b7952e442c2f"
+  },
+  {
+    "name": "05_數學探究活動設計模板_V1.0.docx",
+    "orig_rel": "02_學員使用_分時派發/05_數學探究活動設計模板_V1.0.docx",
+    "web_path": "resources/02_participant/05_數學探究活動設計模板_V1.0.docx",
+    "bytes": 116260,
+    "sha256": "4e6a521dc308c05dea5807056dc903840ec3005d1a443a89d2ea9fd8102b5da0"
+  },
+  {
+    "name": "06_微型教案及分層工作紙模板_V1.0.docx",
+    "orig_rel": "02_學員使用_分時派發/06_微型教案及分層工作紙模板_V1.0.docx",
+    "web_path": "resources/02_participant/06_微型教案及分層工作紙模板_V1.0.docx",
+    "bytes": 50552,
+    "sha256": "c2811b5fc478f2a88756ea3bd37af69ea4cf787ef86f58e7eb94e74c0d289c44"
+  },
+  {
+    "name": "07_AI錯誤診所遊戲卡_學員競賽版_V1.0.pdf",
+    "orig_rel": "02_學員使用_分時派發/07_AI錯誤診所遊戲卡_學員競賽版_V1.0.pdf",
+    "web_path": "resources/02_participant/07_AI錯誤診所遊戲卡_學員競賽版_V1.0.pdf",
+    "bytes": 403793,
+    "sha256": "c815e40b5c73b4e743910bd4002767ab8a90aa023075ba6c6f5541af4da25dfb"
+  },
+  {
+    "name": "08_模擬學生作答資料_學員版_V1.0.docx",
+    "orig_rel": "02_學員使用_分時派發/08_模擬學生作答資料_學員版_V1.0.docx",
+    "web_path": "resources/02_participant/08_模擬學生作答資料_學員版_V1.0.docx",
+    "bytes": 45504,
+    "sha256": "7d5f6bd885e713ac868cf222e465ccffe76be6b4ad6b2e1a36a6842b57dc35c4"
+  },
+  {
+    "name": "09_小組成果展示模板_三分鐘匯報_V1.0.pptx",
+    "orig_rel": "02_學員使用_分時派發/09_小組成果展示模板_三分鐘匯報_V1.0.pptx",
+    "web_path": "resources/02_participant/09_小組成果展示模板_三分鐘匯報_V1.0.pptx",
+    "bytes": 71421,
+    "sha256": "7518d464481208f229541506bb702be6af170ac73716867967b027323214c3b4"
+  },
+  {
+    "name": "09_小組成果展示模板_資源包整合及匯報指引_V1.0.docx",
+    "orig_rel": "02_學員使用_分時派發/09_小組成果展示模板_資源包整合及匯報指引_V1.0.docx",
+    "web_path": "resources/02_participant/09_小組成果展示模板_資源包整合及匯報指引_V1.0.docx",
+    "bytes": 103602,
+    "sha256": "5835d3cffb16bf5066524a994082daf87311bb4c7a7f8d6090c3a4792e951a6c"
+  },
+  {
+    "name": "A01_學員手冊_開場.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A01_學員手冊_開場.pdf",
+    "web_path": "resources/03_print/A_regular/A01_學員手冊_開場.pdf",
+    "bytes": 506645,
+    "sha256": "e543989f9d40f7146bfe11bb88aba61044635bbda1434f2fd72f7c64c7452297"
+  },
+  {
+    "name": "A02_手冊解密及附錄.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A02_手冊解密及附錄.pdf",
+    "web_path": "resources/03_print/A_regular/A02_手冊解密及附錄.pdf",
+    "bytes": 473361,
+    "sha256": "14727b426e1e6c915598ea3470a3f5f8f6fd8f77d3fe14427bb1f7896711e085"
+  },
+  {
+    "name": "A03_六組共用指引.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A03_六組共用指引.pdf",
+    "web_path": "resources/03_print/A_regular/A03_六組共用指引.pdf",
+    "bytes": 596069,
+    "sha256": "0883e8246c921bbae9a3afd58207fe2bee958c32c306d721fa8520d02bb588ea"
+  },
+  {
+    "name": "A04_G01_專屬教材.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A04_G01_專屬教材.pdf",
+    "web_path": "resources/03_print/A_regular/A04_G01_專屬教材.pdf",
+    "bytes": 594846,
+    "sha256": "ed1a552a00e047cb6d3429752673e13d273f1f5574a61cf2770989ccda330138"
+  },
+  {
+    "name": "A05_G02_專屬教材.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A05_G02_專屬教材.pdf",
+    "web_path": "resources/03_print/A_regular/A05_G02_專屬教材.pdf",
+    "bytes": 594985,
+    "sha256": "ebad4a8dce0895601604428198839f789557e4f2142deaa0a5f8ecc74e0fd1d7"
+  },
+  {
+    "name": "A06_G03_專屬教材.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A06_G03_專屬教材.pdf",
+    "web_path": "resources/03_print/A_regular/A06_G03_專屬教材.pdf",
+    "bytes": 594902,
+    "sha256": "7d5d27285168395d16c5edefa3ca30fa3cadcc28fb53ccee2eb3d3602bd0fa57"
+  },
+  {
+    "name": "A07_G04_專屬教材.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A07_G04_專屬教材.pdf",
+    "web_path": "resources/03_print/A_regular/A07_G04_專屬教材.pdf",
+    "bytes": 594577,
+    "sha256": "a6128daaf282ba0d13bc0fa1a05ad69eb2b4349b06fb1b2bf543d479e8ce427c"
+  },
+  {
+    "name": "A08_G05_專屬教材.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A08_G05_專屬教材.pdf",
+    "web_path": "resources/03_print/A_regular/A08_G05_專屬教材.pdf",
+    "bytes": 595292,
+    "sha256": "6130e469ed4c56f96f7cdc7a64c7dc83a48aa9933b4d7998015238030eb7b189"
+  },
+  {
+    "name": "A09_G06_專屬教材.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A09_G06_專屬教材.pdf",
+    "web_path": "resources/03_print/A_regular/A09_G06_專屬教材.pdf",
+    "bytes": 594908,
+    "sha256": "4fac5218e33378793009e266f63560e91c88ee1d8becff9a4ec98a02c79856f0"
+  },
+  {
+    "name": "A10_遊戲規則及計分.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A10_遊戲規則及計分.pdf",
+    "web_path": "resources/03_print/A_regular/A10_遊戲規則及計分.pdf",
+    "bytes": 389581,
+    "sha256": "a3b88ac40e822de711e098ba942998ed817e94b8ada27b20bda7bb197fc0c17c"
+  },
+  {
+    "name": "A11_共同挑戰及空白卡.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A11_共同挑戰及空白卡.pdf",
+    "web_path": "resources/03_print/A_regular/A11_共同挑戰及空白卡.pdf",
+    "bytes": 391535,
+    "sha256": "a8887e060de94eae5e212c0783a1cc7c80d0c86275df86a74fd14d0a790c081d"
+  },
+  {
+    "name": "A12_六組延伸卡.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A12_六組延伸卡.pdf",
+    "web_path": "resources/03_print/A_regular/A12_六組延伸卡.pdf",
+    "bytes": 395925,
+    "sha256": "274694054a04e1dc831333a1258fb6929015897f0fae43ceddad3a625be91278"
+  },
+  {
+    "name": "A13_共同S01至S05作答.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A13_共同S01至S05作答.pdf",
+    "web_path": "resources/03_print/A_regular/A13_共同S01至S05作答.pdf",
+    "bytes": 209377,
+    "sha256": "ac4b87a6e0831ddc4cabd8efa548761ae18991bef5201d7e56d74606d3deb236"
+  },
+  {
+    "name": "A14_六組專屬作答_逐組派發.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A14_六組專屬作答_逐組派發.pdf",
+    "web_path": "resources/03_print/A_regular/A14_六組專屬作答_逐組派發.pdf",
+    "bytes": 226767,
+    "sha256": "af8c8a175852c42379e3208d92d657879ead88a1d3473e3bf3387e3759a368fd"
+  },
+  {
+    "name": "A15_學習診斷空白表.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A15_學習診斷空白表.pdf",
+    "web_path": "resources/03_print/A_regular/A15_學習診斷空白表.pdf",
+    "bytes": 212964,
+    "sha256": "f15e009fc3ac9661a683fe8fc62782a6226cb8921e3c00ec26cad3be360f89d2"
+  },
+  {
+    "name": "A16_六維評估規準.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A16_六維評估規準.pdf",
+    "web_path": "resources/03_print/A_regular/A16_六維評估規準.pdf",
+    "bytes": 553619,
+    "sha256": "40d6f6cc66400c11b4a08afa5725646d0740f2b77071e36cc535650327019f1e"
+  },
+  {
+    "name": "A17_同儕互評.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A17_同儕互評.pdf",
+    "web_path": "resources/03_print/A_regular/A17_同儕互評.pdf",
+    "bytes": 548299,
+    "sha256": "3f44b6de5312f16531bbef70712352deca8c1e587a262a64a5975791b4ffb63a"
+  },
+  {
+    "name": "A18_小組自評.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A18_小組自評.pdf",
+    "web_path": "resources/03_print/A_regular/A18_小組自評.pdf",
+    "bytes": 548268,
+    "sha256": "d868fb34cbf93da41be1c3a0a4272167266d95eacf9b0a5f2c0d41fb90fce8a0"
+  },
+  {
+    "name": "A19_數學核查.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A19_數學核查.pdf",
+    "web_path": "resources/03_print/A_regular/A19_數學核查.pdf",
+    "bytes": 548846,
+    "sha256": "87256492321deadd4be973893061004130e30a96d7fc28bd8c13968a22b0312b"
+  },
+  {
+    "name": "A20_個人前評.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A20_個人前評.pdf",
+    "web_path": "resources/03_print/A_regular/A20_個人前評.pdf",
+    "bytes": 217727,
+    "sha256": "190ffee6544f745efc036ec58474fcdc266e717d5c7372d37f36ebbe456ad540"
+  },
+  {
+    "name": "A21_個人離堂.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A21_個人離堂.pdf",
+    "web_path": "resources/03_print/A_regular/A21_個人離堂.pdf",
+    "bytes": 217550,
+    "sha256": "c3f26b270360c01fb20190048d40e966152fbc748ca4fea860e06932cfa717c4"
+  },
+  {
+    "name": "A22_個人數學短題_裁剪.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A22_個人數學短題_裁剪.pdf",
+    "web_path": "resources/03_print/A_regular/A22_個人數學短題_裁剪.pdf",
+    "bytes": 217767,
+    "sha256": "12dfd8895a89f9f433a8b4b84ecedd8f1ebf149d8816acbc0fca033f97268308"
+  },
+  {
+    "name": "A23_兩星期遷移.pdf",
+    "orig_rel": "03_印刷材料_按清單/A_學員常規/A23_兩星期遷移.pdf",
+    "web_path": "resources/03_print/A_regular/A23_兩星期遷移.pdf",
+    "bytes": 217257,
+    "sha256": "0b8439727b8b53c698cb1be1a07d211585d23ed3938a56b604b000697c2f9183"
+  },
+  {
+    "name": "B01_導師評估全冊.pdf",
+    "orig_rel": "03_印刷材料_按清單/B_導師及評估_受限/B01_導師評估全冊.pdf",
+    "web_path": "resources/03_print/B_restricted/B01_導師評估全冊.pdf",
+    "bytes": 583582,
+    "sha256": "93e6df23a03dac2bdb1ca24841d1d44176360cd844d83be3d8ce5ba81339ef41"
+  },
+  {
+    "name": "B02_導師小組評分.pdf",
+    "orig_rel": "03_印刷材料_按清單/B_導師及評估_受限/B02_導師小組評分.pdf",
+    "web_path": "resources/03_print/B_restricted/B02_導師小組評分.pdf",
+    "bytes": 548240,
+    "sha256": "53ad434753d5761b7c5548a991d3a8d1bd06280cbc44ee1213cfb951d5dff07a"
+  },
+  {
+    "name": "B03_六組總表.pdf",
+    "orig_rel": "03_印刷材料_按清單/B_導師及評估_受限/B03_六組總表.pdf",
+    "web_path": "resources/03_print/B_restricted/B03_六組總表.pdf",
+    "bytes": 550130,
+    "sha256": "c2c3aedc9c612ba9b5c197da4b51a6b946f30f611f6b1ad7ab0b1d3ef930210c"
+  },
+  {
+    "name": "B04_個人評閱.pdf",
+    "orig_rel": "03_印刷材料_按清單/B_導師及評估_受限/B04_個人評閱.pdf",
+    "web_path": "resources/03_print/B_restricted/B04_個人評閱.pdf",
+    "bytes": 219333,
+    "sha256": "e35b8185ca1837edc5e19a29ffd60fedcf66c740152738683f17ea4fee0cbd11"
+  },
+  {
+    "name": "B05_三十人統計及成效.pdf",
+    "orig_rel": "03_印刷材料_按清單/B_導師及評估_受限/B05_三十人統計及成效.pdf",
+    "web_path": "resources/03_print/B_restricted/B05_三十人統計及成效.pdf",
+    "bytes": 227266,
+    "sha256": "9adad65d0967c2f076ba49769b7f7bb761ca51ed0abb25390a994870325e2de7"
+  },
+  {
+    "name": "B06_六組案例答案.pdf",
+    "orig_rel": "03_印刷材料_按清單/B_導師及評估_受限/B06_六組案例答案.pdf",
+    "web_path": "resources/03_print/B_restricted/B06_六組案例答案.pdf",
+    "bytes": 593759,
+    "sha256": "24d50f68917a7eeb6cfef0c1e0e84d7e38dcbaffa3585eb59cef85443d574991"
+  },
+  {
+    "name": "B07_遊戲解密.pdf",
+    "orig_rel": "03_印刷材料_按清單/B_導師及評估_受限/B07_遊戲解密.pdf",
+    "web_path": "resources/03_print/B_restricted/B07_遊戲解密.pdf",
+    "bytes": 417857,
+    "sha256": "ef4910105446840666f077740dc6f5eb0f1c55787398e811e7c3705179c7b060"
+  },
+  {
+    "name": "B08_模擬作答參考答案.pdf",
+    "orig_rel": "03_印刷材料_按清單/B_導師及評估_受限/B08_模擬作答參考答案.pdf",
+    "web_path": "resources/03_print/B_restricted/B08_模擬作答參考答案.pdf",
+    "bytes": 355450,
+    "sha256": "5398ecb831820ccc3413b3b44d78cfdd9884309a22b5049d3e4defd5bf7964d1"
+  },
+  {
+    "name": "C01_離線共同指引與六模組.pdf",
+    "orig_rel": "03_印刷材料_按清單/C_應急_學員/C01_離線共同指引與六模組.pdf",
+    "web_path": "resources/03_print/C_emergency_participant/C01_離線共同指引與六模組.pdf",
+    "bytes": 551150,
+    "sha256": "54f1efcccf687b9ed33cb26f370e405f756816933bbe67d5fded37690c41bfdc"
+  },
+  {
+    "name": "C02_G01_離線案例.pdf",
+    "orig_rel": "03_印刷材料_按清單/C_應急_學員/C02_G01_離線案例.pdf",
+    "web_path": "resources/03_print/C_emergency_participant/C02_G01_離線案例.pdf",
+    "bytes": 537835,
+    "sha256": "62baa4e82499b98e882d803586183f2b70c98ee609435f5bededad5dcbb64a8f"
+  },
+  {
+    "name": "C03_G02_離線案例.pdf",
+    "orig_rel": "03_印刷材料_按清單/C_應急_學員/C03_G02_離線案例.pdf",
+    "web_path": "resources/03_print/C_emergency_participant/C03_G02_離線案例.pdf",
+    "bytes": 537961,
+    "sha256": "ee7acefdcb699729b8b531eb4d36c9d6da59d3af06f3f7322ec7e6a4d1b18b3f"
+  },
+  {
+    "name": "C04_G03_離線案例.pdf",
+    "orig_rel": "03_印刷材料_按清單/C_應急_學員/C04_G03_離線案例.pdf",
+    "web_path": "resources/03_print/C_emergency_participant/C04_G03_離線案例.pdf",
+    "bytes": 537918,
+    "sha256": "66a4067e7f16191e58880fd3ad30dfea4bd06337c43adbabaa9fc67d5ec82cfe"
+  },
+  {
+    "name": "C05_G04_離線案例.pdf",
+    "orig_rel": "03_印刷材料_按清單/C_應急_學員/C05_G04_離線案例.pdf",
+    "web_path": "resources/03_print/C_emergency_participant/C05_G04_離線案例.pdf",
+    "bytes": 538008,
+    "sha256": "425b6a5c088b5c2ce67766c0bbc900ed14cdaf594f0575d76318add3414d11e7"
+  },
+  {
+    "name": "C06_G05_離線案例.pdf",
+    "orig_rel": "03_印刷材料_按清單/C_應急_學員/C06_G05_離線案例.pdf",
+    "web_path": "resources/03_print/C_emergency_participant/C06_G05_離線案例.pdf",
+    "bytes": 537972,
+    "sha256": "6eb03df31c1a1fc71689a3f19385555cae951b8100839846dfd1db9c75d1ccf8"
+  },
+  {
+    "name": "C07_G06_離線案例.pdf",
+    "orig_rel": "03_印刷材料_按清單/C_應急_學員/C07_G06_離線案例.pdf",
+    "web_path": "resources/03_print/C_emergency_participant/C07_G06_離線案例.pdf",
+    "bytes": 538019,
+    "sha256": "86aa9d18e24430767e3488e97fb576d027403c3af355d73dedbd47e7915a0124"
+  },
+  {
+    "name": "D01_離線導師應急全冊.pdf",
+    "orig_rel": "03_印刷材料_按清單/D_應急_導師_受限/D01_離線導師應急全冊.pdf",
+    "web_path": "resources/03_print/D_emergency_facilitator/D01_離線導師應急全冊.pdf",
+    "bytes": 566119,
+    "sha256": "f0f2b1c790ea896cea12861fe53b6fdd693ac9ed3b18644789f391c232b42020"
+  },
+  {
+    "name": "E01_探究空白模板.pdf",
+    "orig_rel": "03_印刷材料_按清單/E_紙本模板備援/E01_探究空白模板.pdf",
+    "web_path": "resources/03_print/E_paper_backup/E01_探究空白模板.pdf",
+    "bytes": 335578,
+    "sha256": "73356eaa0e6c0eb29ace627f733a7349b547a08e3f5a1eeecf117376d6056ca7"
+  },
+  {
+    "name": "E02_微型教案工作紙空白.pdf",
+    "orig_rel": "03_印刷材料_按清單/E_紙本模板備援/E02_微型教案工作紙空白.pdf",
+    "web_path": "resources/03_print/E_paper_backup/E02_微型教案工作紙空白.pdf",
+    "bytes": 324453,
+    "sha256": "93e6c8133d09e85faac4890c7ad528aa376ab0a5201ad6505f6187bd9abfd42c"
+  },
+  {
+    "name": "E03_整合匯報空白模板.pdf",
+    "orig_rel": "03_印刷材料_按清單/E_紙本模板備援/E03_整合匯報空白模板.pdf",
+    "web_path": "resources/03_print/E_paper_backup/E03_整合匯報空白模板.pdf",
+    "bytes": 419357,
+    "sha256": "1818debfd5a511aff96de4d21256da1996d095acae4e10d203e3d8d977c3d331"
+  },
+  {
+    "name": "10_教學成果評估量表_V1.0.pdf",
+    "orig_rel": "04_評估材料_導師管理/10_教學成果評估量表_V1.0.pdf",
+    "web_path": "resources/04_assessment/10_教學成果評估量表_V1.0.pdf",
+    "bytes": 613895,
+    "sha256": "c07c9cb0900362b5bd1001ba2a2d01ce1d0e48ce72c16bc0290ca4e81ff25924"
+  },
+  {
+    "name": "11_個人學習反思表_V1.0.docx",
+    "orig_rel": "04_評估材料_導師管理/11_個人學習反思表_V1.0.docx",
+    "web_path": "resources/04_assessment/11_個人學習反思表_V1.0.docx",
+    "bytes": 49027,
+    "sha256": "411fdd3472de04b26e22d0fa998bea0a410aac2c7497a72c38d7d3455d9c4776"
+  },
+  {
+    "name": "11_個人學習反思表_V1.0.pdf",
+    "orig_rel": "04_評估材料_導師管理/11_個人學習反思表_V1.0.pdf",
+    "web_path": "resources/04_assessment/11_個人學習反思表_V1.0.pdf",
+    "bytes": 474791,
+    "sha256": "baa2523bb68740bb2d426b30a412b8b8ed59c40b53e9ec42abb1b258a4e19071"
+  },
+  {
+    "name": "11_電子表單題目配置_V1.0.docx",
+    "orig_rel": "04_評估材料_導師管理/11_電子表單題目配置_V1.0.docx",
+    "web_path": "resources/04_assessment/11_電子表單題目配置_V1.0.docx",
+    "bytes": 43318,
+    "sha256": "a4a1f08f5081c063bdce439323e8b4b069e354fc49cde5a10299df60ee9747d3"
+  },
+  {
+    "name": "12_離線AI生成案例_學員版_V1.0.pdf",
+    "orig_rel": "05_應急材料/學員版/12_離線AI生成案例_學員版_V1.0.pdf",
+    "web_path": "resources/05_emergency/participant/12_離線AI生成案例_學員版_V1.0.pdf",
+    "bytes": 575374,
+    "sha256": "ef8b242aa0f3f494097a74fa80bcb93ea14b19bde025bac2c682016a3cb11344"
+  },
+  {
+    "name": "12_離線AI生成案例_導師應急指引_V1.0.pdf",
+    "orig_rel": "05_應急材料/導師專用/12_離線AI生成案例_導師應急指引_V1.0.pdf",
+    "web_path": "resources/05_emergency/facilitator/12_離線AI生成案例_導師應急指引_V1.0.pdf",
+    "bytes": 556217,
+    "sha256": "a0156af09a2fd17437afa10a80aea4eaeaeb464953b4b25c87e39c30192fe284"
+  }
+]
