@@ -5,7 +5,7 @@ and operational guidance from 01_AI助教_中學數學教師工作坊_導師授�
 """
 import json
 from pathlib import Path
-from site_common import COMMON_CSS, NAV_ITEMS, res_url
+from site_common import COMMON_CSS, COMMON_JS, SESSION_MODAL_HTML, NAV_ITEMS, res_url
 
 PROJECT_ROOT = Path(r"d:\Antigravity\ai-math-workshop")
 
@@ -967,10 +967,152 @@ DECK_EXTRA_CSS = """
 }
 
 .deck-stage {
+  position: relative;
   padding: 28px 32px;
   min-height: 460px;
   background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFB 100%);
   flex: 1;
+}
+
+.deck-stage.laser-mode {
+  cursor: none;
+}
+
+#annotCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 25;
+  pointer-events: none;
+}
+
+#annotCanvas.drawing-active {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#laserDot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FF2A2A 25%, rgba(255, 0, 0, 0.45) 70%, rgba(255, 0, 0, 0) 100%);
+  box-shadow: 0 0 14px 5px rgba(255, 30, 30, 0.72);
+  pointer-events: none;
+  z-index: 30;
+  display: none;
+}
+
+.deck-btn.active-tool {
+  background: var(--hi);
+  border-color: var(--hi);
+  color: #FFFFFF;
+}
+
+.color-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.65);
+  cursor: pointer;
+  padding: 0;
+}
+
+.color-dot.selected {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 2px var(--hi);
+}
+
+.master-clock-bar {
+  background: #0F2736;
+  color: #E2EEF3;
+  padding: 7px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.86rem;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+}
+
+.master-clock-val {
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: #8FDECF;
+  font-size: 1rem;
+  padding: 2px 8px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 5px;
+}
+
+.pace-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  background: rgba(255,255,255,0.12);
+}
+
+.qr-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(12, 28, 38, 0.82);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.qr-overlay.open {
+  display: flex;
+}
+
+.qr-dialog {
+  background: #FFFFFF;
+  color: var(--text);
+  border-radius: 16px;
+  border: 3px solid var(--key);
+  max-width: 720px;
+  width: 100%;
+  padding: 22px 24px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  max-height: 94vh;
+  overflow-y: auto;
+}
+
+.qr-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.qr-tab {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--brand);
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.qr-tab.active {
+  background: var(--key);
+  color: #FFFFFF;
+  border-color: var(--key);
 }
 
 .slide-meta-bar {
@@ -1270,13 +1412,13 @@ def main():
       {nav_html}
     </div>
   </nav>
-
-  <main style="padding:20px 0 48px;">
+{SESSION_MODAL_HTML}
+  <main style="padding:18px 0 48px;">
     <div class="wrap-wide">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
         <div>
-          <span class="section-kicker">LIVE PROJECTION DECK · 材料 01 完整 41 頁線上版</span>
-          <h1 style="margin:0;font-size:1.55rem;color:var(--brand);">導師線上授課簡報投影台（含分段計時器與講稿抽屜）</h1>
+          <span class="section-kicker" id="deckOrganizerKicker">LIVE PROJECTION DECK · 材料 01 完整 41 頁線上版</span>
+          <h1 style="margin:0;font-size:1.52rem;color:var(--brand);">導師線上授課簡報投影台（全場總時鐘 · 雷射畫筆 · QR 掃碼派發）</h1>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <a class="btn btn-sm btn-secondary" href="{pptx_url}" download>⬇ 下載原版 41 頁 PPTX</a>
@@ -1294,15 +1436,40 @@ def main():
             <button type="button" class="deck-btn deck-btn-primary" onclick="nextSlide()" title="下一頁 (→)">下一頁 ▶</button>
           </div>
           <div class="deck-controls">
-            <button type="button" class="deck-btn" id="promptCopyBtn" style="display:none;" onclick="copySlidePrompt()">📋 複製本頁提示詞</button>
-            <button type="button" class="deck-btn" onclick="toggleNotes()" id="notesToggleBtn" title="開關導師講稿 (N)">🗒 導師講稿與派發 (開)</button>
-            <button type="button" class="deck-btn" onclick="toggleFullScreen()" title="全螢幕投影 (F)">⛶ 全螢幕投影</button>
+            <button type="button" class="deck-btn" onclick="openQrModal()" title="彈出當前環節 QR Code (Q)" style="background:#007F83;border-color:#8FDECF;">📱 投影 QR 派發</button>
+            <button type="button" class="deck-btn" id="laserBtn" onclick="toggleLaser()" title="雷射筆 (L)">🔴 雷射筆</button>
+            <button type="button" class="deck-btn" id="penBtn" onclick="togglePen()" title="畫筆標註 (P)">✏️ 畫筆</button>
+            <span id="penColors" style="display:none;align-items:center;gap:5px;">
+              <button type="button" class="color-dot selected" style="background:#007F83;" onclick="setPenColor('#007F83', this)" title="青綠畫筆" aria-label="青綠畫筆"></button>
+              <button type="button" class="color-dot" style="background:#C26C27;" onclick="setPenColor('#C26C27', this)" title="橘琥珀畫筆" aria-label="橘琥珀畫筆"></button>
+              <button type="button" class="color-dot" style="background:#B42318;" onclick="setPenColor('#B42318', this)" title="紅色畫筆" aria-label="紅色畫筆"></button>
+              <button type="button" class="deck-btn" onclick="clearAnnotations()" title="清除畫筆筆跡 (C)">🧹 清除</button>
+            </span>
+            <button type="button" class="deck-btn" id="promptCopyBtn" style="display:none;" onclick="copySlidePrompt()">📋 複製提示詞</button>
+            <button type="button" class="deck-btn" onclick="toggleNotes()" id="notesToggleBtn" title="開關導師講稿 (N)">🗒 講稿 (開)</button>
+            <button type="button" class="deck-btn" onclick="toggleFullScreen()" title="全螢幕投影 (F)">⛶ 全螢幕</button>
+          </div>
+        </div>
+
+        <div class="master-clock-bar">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            <span>⏱ <strong>240分鐘全場總時鐘：</strong></span>
+            <span class="master-clock-val" id="masterClockDisplay">00:00:00</span>
+            <span style="opacity:0.75;">/ 04:00:00</span>
+            <span class="pace-pill" id="masterPacePill">尚未啟動全場計時</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+            <button type="button" class="deck-btn" style="min-height:30px;padding:3px 10px;font-size:0.8rem;" id="masterStartBtn" onclick="toggleMasterClock()">▶ 啟動全場計時</button>
+            <button type="button" class="deck-btn" style="min-height:30px;padding:3px 10px;font-size:0.8rem;" onclick="calibrateMasterToSlide()" title="將全場總時鐘對齊至本頁標準起始分鐘">🎯 校準至本頁起點</button>
+            <button type="button" class="deck-btn" style="min-height:30px;padding:3px 10px;font-size:0.8rem;" onclick="resetMasterClock()">↺ 歸零</button>
           </div>
         </div>
 
         <div class="progress-track"><div class="progress-bar" id="deckProgress"></div></div>
 
         <div class="deck-stage" id="deckStage">
+          <canvas id="annotCanvas"></canvas>
+          <div id="laserDot"></div>
           <div class="slide-meta-bar">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
               <span class="slide-mod-badge" id="sModule">01 AI協作</span>
@@ -1313,6 +1480,24 @@ def main():
           <h2 class="slide-title" id="sTitle"></h2>
           <p class="slide-subtitle" id="sSubtitle"></p>
           <div class="slide-body" id="sBody"></div>
+        </div>
+
+        <!-- QR Code Dispatch Overlay inside #deckShell so it works seamlessly in Fullscreen mode! -->
+        <div class="qr-overlay" id="qrOverlay" onclick="if(event.target===this)closeQrModal()">
+          <div class="qr-dialog">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+              <span class="role-tag role-participant" style="margin:0;font-size:0.85rem;">📱 課堂掃碼即開・免登入分時派發</span>
+              <button type="button" class="modal-close" onclick="closeQrModal()">✕ 關閉 (Esc)</button>
+            </div>
+            <div class="qr-tabs" id="qrTabs"></div>
+            <h2 id="qrTitle" style="margin:4px 0 6px;font-size:1.45rem;color:var(--brand);"></h2>
+            <p id="qrDesc" class="muted" style="margin:0 0 14px;font-size:0.95rem;"></p>
+            <div id="qrSvgBox" style="margin:0 auto 12px;"></div>
+            <div style="background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;max-width:100%;">
+              <a id="qrLinkText" href="#" target="_blank" rel="noopener" style="font-weight:800;font-size:1rem;word-break:break-all;"></a>
+              <button type="button" class="btn btn-sm btn-primary" onclick="copyQrUrl(this)">複製連結</button>
+            </div>
+          </div>
         </div>
 
         <div class="timer-strip">
@@ -1346,9 +1531,12 @@ def main():
         <h3>快捷鍵與課堂投影小貼士</h3>
         <div class="tools">
           <span class="tool-tag">⬅ / ➡ 左右方向鍵翻頁</span>
+          <span class="tool-tag">Q 鍵：彈出當前環節 QR Code 掃碼派發</span>
+          <span class="tool-tag">L 鍵：開啟／關閉紅點雷射筆</span>
+          <span class="tool-tag">P 鍵：開啟／關閉三色白板畫筆（C 鍵清除筆跡）</span>
           <span class="tool-tag">F 鍵：切換全螢幕投影</span>
-          <span class="tool-tag">N 鍵：隱藏／顯示底部導師講稿（投影給學員看時可按 N 收起講稿）</span>
-          <span class="tool-tag">空白鍵：啟動／暫停倒數計時</span>
+          <span class="tool-tag">N 鍵：隱藏／顯示底部導師講稿</span>
+          <span class="tool-tag">空白鍵：啟動／暫停本頁倒數計時</span>
         </div>
         <p class="muted" style="margin:6px 0 0;font-size:0.9rem;">提示：網址支援錨點跳轉（例如 <code>deck.html#14</code> 可直達實作 02 第 14 頁；<code>deck.html#38</code> 直達六組三分鐘匯報計時頁）。</p>
       </div>
@@ -1362,7 +1550,7 @@ def main():
     </div>
   </footer>
 
-  <script>
+  <script>{COMMON_JS}
   var SLIDES = {slides_json};
   var CORE_PROMPTS = {prompts_json};
   var currentIdx = 0;
@@ -1483,7 +1671,304 @@ def main():
     document.getElementById("pitchTimerBtn").style.display = s.pitch_timer ? "inline-flex" : "none";
 
     history.replaceState(null, "", "#" + s.num);
+    clearAnnotations();
     resetSlideTimer();
+    updateMasterClockUI();
+  }}
+
+  // --- 1. Master 240-Minute Workshop Clock ---
+  var masterElapsedSec = 0;
+  var masterRunning = false;
+  var masterLastTick = 0;
+  var masterTimerId = null;
+
+  function loadMasterClockState() {{
+    try {{
+      var raw = localStorage.getItem("aimath_master_clock_v2");
+      if (raw) {{
+        var st = JSON.parse(raw);
+        masterElapsedSec = Number(st.elapsed || 0);
+        if (st.running && st.lastTs) {{
+          masterElapsedSec += Math.max(0, Math.floor((Date.now() - st.lastTs) / 1000));
+          startMasterInterval();
+        }}
+      }}
+    }} catch (_) {{}}
+    updateMasterClockUI();
+  }}
+
+  function saveMasterClockState() {{
+    try {{
+      localStorage.setItem("aimath_master_clock_v2", JSON.stringify({{
+        elapsed: masterElapsedSec,
+        running: masterRunning,
+        lastTs: Date.now()
+      }}));
+    }} catch (_) {{}}
+  }}
+
+  function formatHMS(sec) {{
+    var h = Math.floor(sec / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var s = sec % 60;
+    return (h < 10 ? "0" + h : h) + ":" + (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+  }}
+
+  function parseSlideWindow(timeStr) {{
+    var parts = timeStr.split("–");
+    function toSec(hm) {{
+      var sp = hm.split(":");
+      return (parseInt(sp[0], 10) * 60 + parseInt(sp[1], 10)) * 60;
+    }}
+    return [toSec(parts[0]), toSec(parts[1])];
+  }}
+
+  function updateMasterClockUI() {{
+    var disp = document.getElementById("masterClockDisplay");
+    var pill = document.getElementById("masterPacePill");
+    var btn = document.getElementById("masterStartBtn");
+    if (!disp) return;
+    disp.innerText = formatHMS(masterElapsedSec);
+    btn.innerText = masterRunning ? "⏸ 暫停全場" : "▶ 啟動全場計時";
+
+    if (!masterRunning && masterElapsedSec === 0) {{
+      pill.innerText = "尚未啟動全場計時";
+      pill.style.background = "rgba(255,255,255,0.12)";
+      return;
+    }}
+    var win = parseSlideWindow(SLIDES[currentIdx].time);
+    var startSec = win[0], endSec = win[1];
+    if (masterElapsedSec >= startSec - 120 && masterElapsedSec <= endSec + 120) {{
+      pill.innerText = "🟢 進度準時（本頁標準 " + SLIDES[currentIdx].time + "）";
+      pill.style.background = "rgba(24, 117, 75, 0.7)";
+    }} else if (masterElapsedSec > endSec + 120) {{
+      var lagMin = Math.round((masterElapsedSec - endSec) / 60);
+      pill.innerText = "🟡 較本頁時標慢約 " + lagMin + " 分鐘";
+      pill.style.background = "rgba(184, 93, 25, 0.78)";
+    }} else {{
+      var aheadMin = Math.round((startSec - masterElapsedSec) / 60);
+      pill.innerText = "🔵 較本頁時標超前約 " + aheadMin + " 分鐘";
+      pill.style.background = "rgba(29, 111, 165, 0.75)";
+    }}
+  }}
+
+  function startMasterInterval() {{
+    if (masterTimerId) clearInterval(masterTimerId);
+    masterRunning = true;
+    masterLastTick = Date.now();
+    masterTimerId = setInterval(function() {{
+      var now = Date.now();
+      var delta = Math.floor((now - masterLastTick) / 1000);
+      if (delta >= 1) {{
+        masterElapsedSec += delta;
+        masterLastTick += delta * 1000;
+        saveMasterClockState();
+        updateMasterClockUI();
+      }}
+    }}, 1000);
+  }}
+
+  function toggleMasterClock() {{
+    if (masterRunning) {{
+      clearInterval(masterTimerId);
+      masterTimerId = null;
+      masterRunning = false;
+      saveMasterClockState();
+      updateMasterClockUI();
+    }} else {{
+      startMasterInterval();
+      saveMasterClockState();
+      updateMasterClockUI();
+    }}
+  }}
+
+  function calibrateMasterToSlide() {{
+    var win = parseSlideWindow(SLIDES[currentIdx].time);
+    masterElapsedSec = win[0];
+    masterLastTick = Date.now();
+    saveMasterClockState();
+    updateMasterClockUI();
+  }}
+
+  function resetMasterClock() {{
+    if (masterTimerId) clearInterval(masterTimerId);
+    masterTimerId = null;
+    masterRunning = false;
+    masterElapsedSec = 0;
+    saveMasterClockState();
+    updateMasterClockUI();
+  }}
+
+  // --- 2. Laser Pointer & Whiteboard Drawing Canvas ---
+  var laserActive = false;
+  var penActive = false;
+  var penColor = "#007F83";
+  var isDrawing = false;
+  var lastPt = null;
+
+  function resizeAnnotCanvas() {{
+    var stage = document.getElementById("deckStage");
+    var cvs = document.getElementById("annotCanvas");
+    if (!stage || !cvs) return;
+    var rect = stage.getBoundingClientRect();
+    var dpr = window.devicePixelRatio || 1;
+    cvs.width = Math.max(1, Math.floor(rect.width * dpr));
+    cvs.height = Math.max(1, Math.floor(stage.scrollHeight * dpr));
+    var ctx = cvs.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }}
+
+  function clearAnnotations() {{
+    var cvs = document.getElementById("annotCanvas");
+    if (!cvs) return;
+    resizeAnnotCanvas();
+    var ctx = cvs.getContext("2d");
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+  }}
+
+  function toggleLaser() {{
+    laserActive = !laserActive;
+    if (laserActive && penActive) togglePen();
+    document.getElementById("laserBtn").classList.toggle("active-tool", laserActive);
+    document.getElementById("deckStage").classList.toggle("laser-mode", laserActive);
+    if (!laserActive) document.getElementById("laserDot").style.display = "none";
+  }}
+
+  function togglePen() {{
+    penActive = !penActive;
+    if (penActive && laserActive) toggleLaser();
+    document.getElementById("penBtn").classList.toggle("active-tool", penActive);
+    document.getElementById("penColors").style.display = penActive ? "inline-flex" : "none";
+    var cvs = document.getElementById("annotCanvas");
+    if (penActive) {{
+      resizeAnnotCanvas();
+      cvs.classList.add("drawing-active");
+    }} else {{
+      cvs.classList.remove("drawing-active");
+    }}
+  }}
+
+  function setPenColor(col, btn) {{
+    penColor = col;
+    document.querySelectorAll(".color-dot").forEach(function(d) {{ d.classList.remove("selected"); }});
+    btn.classList.add("selected");
+  }}
+
+  function initStagePointerEvents() {{
+    var stage = document.getElementById("deckStage");
+    var dot = document.getElementById("laserDot");
+    var cvs = document.getElementById("annotCanvas");
+
+    stage.addEventListener("pointermove", function(e) {{
+      if (!laserActive) return;
+      var r = stage.getBoundingClientRect();
+      dot.style.display = "block";
+      dot.style.left = (e.clientX - r.left) + "px";
+      dot.style.top = (e.clientY - r.top + stage.scrollTop) + "px";
+    }});
+    stage.addEventListener("pointerleave", function() {{
+      if (laserActive) dot.style.display = "none";
+    }});
+
+    cvs.addEventListener("pointerdown", function(e) {{
+      if (!penActive) return;
+      e.preventDefault();
+      cvs.setPointerCapture(e.pointerId);
+      isDrawing = true;
+      var r = cvs.getBoundingClientRect();
+      lastPt = {{ x: e.clientX - r.left, y: e.clientY - r.top }};
+    }});
+    cvs.addEventListener("pointermove", function(e) {{
+      if (!penActive || !isDrawing || !lastPt) return;
+      e.preventDefault();
+      var r = cvs.getBoundingClientRect();
+      var pt = {{ x: e.clientX - r.left, y: e.clientY - r.top }};
+      var ctx = cvs.getContext("2d");
+      ctx.strokeStyle = penColor;
+      ctx.lineWidth = 3.5;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(lastPt.x, lastPt.y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+      lastPt = pt;
+    }});
+    function endDraw() {{ isDrawing = false; lastPt = null; }}
+    cvs.addEventListener("pointerup", endDraw);
+    cvs.addEventListener("pointercancel", endDraw);
+    window.addEventListener("resize", function() {{ if (penActive) resizeAnnotCanvas(); }});
+  }}
+
+  // --- 3. Context-Aware Classroom QR Code Dispatch Modal ---
+  function sitePageUrl(relPath) {{
+    var base = window.AIMATH_API_BASE || window.location.origin;
+    if (window.location.protocol === "file:") base = "https://ai-math-workshop.daydaystudy.workers.dev";
+    else if (window.location.hostname.endsWith("github.io")) base = "https://jtchen1225-a11y.github.io/ai-math-workshop";
+    return base.replace(/\\/$/, "") + "/" + relPath;
+  }}
+
+  var QR_TARGETS = [
+    {{ id: "home", label: "🏠 工作坊主站", title: "AI 助教：中學數學工作坊線上主站", desc: "手機／筆電掃碼直接開啟完整流程、提示詞與教材（短網址：daydaystudy.top/aimath）", getUrl: function() {{ return "https://www.daydaystudy.top/aimath"; }} }},
+    {{ id: "formA", label: "📋 表單A 報到前評", title: "表單 A｜培訓前 3 分鐘 AI 能力基線自評", desc: "請選擇您的學員編號（T01–T30），報到時獨立完成並直接線上提交", getUrl: function() {{ return sitePageUrl("assessment.html?tab=tabA#personal-forms"); }} }},
+    {{ id: "prompts", label: "⚡ P01–P18 提示詞", title: "AI 數學教學提示詞工具包（一鍵複製）", desc: "內建 G01–G06 六組情境一鍵套用器及 P01–P06 雙輪修訂提示詞", getUrl: function() {{ return sitePageUrl("prompts.html"); }} }},
+    {{ id: "cases", label: "📐 六組教材案例", title: "G01–G06 六組專屬數學教材與模擬作答", desc: "00:50 分組實作起點：點選本組代號查閱情境、圖解與五層探究種子", getUrl: function() {{ return sitePageUrl("cases.html#group-cases"); }} }},
+    {{ id: "clinic", label: "🏥 錯誤診所計分", title: "模組 04｜AI 錯誤診所 C01–C03 競賽與計分台", desc: "02:17 全班挑戰：每組線上填寫 1+2+2+1 計分並同步傳送至導師看板", getUrl: function() {{ return sitePageUrl("cases.html#clinic"); }} }},
+    {{ id: "formC", label: "🧮 表單C 數學短題", title: "表單 C｜個人獨立數學錯誤辨識短題（M01）", desc: "1–2 分鐘個人獨立作答線上交卷（答題期間不公開答案）", getUrl: function() {{ return sitePageUrl("assessment.html?tab=tabC#personal-forms"); }} }},
+    {{ id: "rubric", label: "📊 六維自評與互評", title: "模組 06｜100 分六維度小組自評／同儕循環互評", desc: "03:48 評議：完成本組自評與指定觀察組互評並線上提交至六組總表", getUrl: function() {{ return sitePageUrl("assessment.html#rubric-calc"); }} }},
+    {{ id: "formB", label: "✍️ 表單B 個人離堂", title: "表單 B｜最後 5 分鐘個人獨立離堂任務（必交）", desc: "03:55–04:00 每位教師獨立填寫新課題六要素提示詞與兩週課堂計劃", getUrl: function() {{ return sitePageUrl("assessment.html?tab=tabB#personal-forms"); }} }}
+  ];
+  var currentQrUrl = "";
+
+  function recommendedQrIdForSlide(slideNum) {{
+    if (slideNum <= 3) return "formA";
+    if (slideNum >= 5 && slideNum <= 7) return "prompts";
+    if (slideNum === 13 || slideNum === 14) return "cases";
+    if (slideNum === 19 || slideNum === 30 || slideNum === 35 || slideNum === 37) return "prompts";
+    if (slideNum >= 25 && slideNum <= 28) return "clinic";
+    if (slideNum === 29) return "formC";
+    if (slideNum === 38 || slideNum === 39) return "rubric";
+    if (slideNum >= 40) return "formB";
+    return "home";
+  }}
+
+  function selectQrTarget(id) {{
+    var item = QR_TARGETS.find(function(x) {{ return x.id === id; }}) || QR_TARGETS[0];
+    currentQrUrl = item.getUrl();
+    document.getElementById("qrTitle").innerText = item.title;
+    document.getElementById("qrDesc").innerText = item.desc;
+    document.getElementById("qrSvgBox").innerHTML = QRGen.toSVG(currentQrUrl, 260);
+    var lnk = document.getElementById("qrLinkText");
+    lnk.href = currentQrUrl;
+    lnk.innerText = currentQrUrl;
+    document.querySelectorAll(".qr-tab").forEach(function(b) {{
+      b.classList.toggle("active", b.getAttribute("data-qrid") === item.id);
+    }});
+  }}
+
+  function openQrModal() {{
+    var tabsBox = document.getElementById("qrTabs");
+    if (!tabsBox.innerHTML) {{
+      tabsBox.innerHTML = QR_TARGETS.map(function(t) {{
+        return '<button type="button" class="qr-tab" data-qrid="' + t.id + '" onclick="selectQrTarget(\\'' + t.id + '\\')">' + t.label + '</button>';
+      }}).join("");
+    }}
+    var recId = recommendedQrIdForSlide(SLIDES[currentIdx].num);
+    selectQrTarget(recId);
+    document.getElementById("qrOverlay").classList.add("open");
+  }}
+
+  function closeQrModal() {{
+    document.getElementById("qrOverlay").classList.remove("open");
+  }}
+
+  function copyQrUrl(btn) {{
+    if (!currentQrUrl) return;
+    navigator.clipboard.writeText(currentQrUrl).then(function() {{
+      var old = btn.innerText;
+      btn.innerText = "✓ 已複製";
+      setTimeout(function() {{ btn.innerText = old; }}, 1600);
+    }});
   }}
 
   function prevSlide() {{ renderSlide(currentIdx - 1); }}
@@ -1529,15 +2014,30 @@ def main():
   }}
 
   document.addEventListener("keydown", function(e) {{
+    if (e.key === "Escape") {{ closeQrModal(); closeSessionModal(); return; }}
     if (e.target && (e.target.tagName === "SELECT" || e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") {{ e.preventDefault(); nextSlide(); }}
     else if (e.key === "ArrowLeft" || e.key === "PageUp") {{ e.preventDefault(); prevSlide(); }}
     else if (e.key === "n" || e.key === "N") {{ e.preventDefault(); toggleNotes(); }}
     else if (e.key === "f" || e.key === "F") {{ e.preventDefault(); toggleFullScreen(); }}
+    else if (e.key === "q" || e.key === "Q") {{ e.preventDefault(); openQrModal(); }}
+    else if (e.key === "l" || e.key === "L") {{ e.preventDefault(); toggleLaser(); }}
+    else if (e.key === "p" || e.key === "P") {{ e.preventDefault(); togglePen(); }}
+    else if (e.key === "c" || e.key === "C") {{ e.preventDefault(); clearAnnotations(); }}
     else if (e.key === " ") {{ e.preventDefault(); startPauseTimer(); }}
   }});
 
+  window.addEventListener("aimath:session", function(ev) {{
+    var s = ev.detail || {{}};
+    var kicker = document.getElementById("deckOrganizerKicker");
+    if (kicker && s.organizerName) {{
+      kicker.innerText = s.organizerName + (s.workshopDate ? " · " + s.workshopDate : "") + " · 41頁授課簡報";
+    }}
+  }});
+
   window.addEventListener("DOMContentLoaded", function() {{
+    initStagePointerEvents();
+    loadMasterClockState();
     var hash = window.location.hash.replace("#", "");
     var n = parseInt(hash, 10);
     if (!isNaN(n) && n >= 1 && n <= SLIDES.length) {{

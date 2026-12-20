@@ -1,0 +1,16 @@
+{
+  "name": "ai-math-workshop",
+  "main": "index.js",
+  "compatibility_date": "2025-04-01",
+  "assets": {
+    "directory": "../",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ai-math-workshop-db",
+      "database_id": "b9c88e76-b829-4755-b43b-b00db194b894"
+    }
+  ]
+}

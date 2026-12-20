@@ -62,7 +62,7 @@ a:hover {
 }
 
 .nav-container {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
   display: flex;
   flex-wrap: nowrap;
@@ -124,6 +124,109 @@ a:hover {
   color: var(--inverse-text);
 }
 
+/* Live Session Info Bar */
+.session-bar {
+  background: #E6F4F3;
+  border-bottom: 1px solid #B5DAD6;
+  font-size: 0.88rem;
+  color: var(--brand);
+  padding: 6px 0;
+}
+
+.session-bar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.session-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.session-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+
+.session-cfg-btn {
+  background: #FFFFFF;
+  color: var(--brand);
+  border: 1px solid #9DCAC5;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 32px;
+}
+
+.session-cfg-btn:hover {
+  background: var(--key);
+  color: #FFFFFF;
+  border-color: var(--key);
+}
+
+/* Modal Backdrop & Dialog */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(16, 37, 51, 0.62);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 14px;
+  border: 2px solid var(--brand);
+  max-width: 600px;
+  width: 100%;
+  padding: 22px;
+  box-shadow: 0 16px 48px rgba(16, 37, 51, 0.28);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-close {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
 /* Layout Wrappers */
 .wrap {
   max-width: 980px;
@@ -132,7 +235,7 @@ a:hover {
 }
 
 .wrap-wide {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -140,7 +243,7 @@ a:hover {
 header.hero {
   background: linear-gradient(135deg, var(--brand) 0%, #1B4257 100%);
   color: var(--inverse-text);
-  padding: 44px 0 36px;
+  padding: 40px 0 34px;
   border-bottom: 4px solid var(--key);
 }
 
@@ -159,23 +262,23 @@ header.hero {
 
 header.hero h1 {
   margin: 0 0 12px;
-  font-size: 2.1rem;
+  font-size: 2.05rem;
   line-height: 1.3;
   color: var(--inverse-text);
 }
 
 header.hero .lead {
-  margin: 0 0 20px;
-  font-size: 1.08rem;
+  margin: 0 0 18px;
+  font-size: 1.06rem;
   color: #E2EEF3;
-  max-width: 780px;
+  max-width: 800px;
 }
 
 .meta-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .pill {
@@ -195,7 +298,7 @@ header.hero .lead {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 22px;
+  margin-top: 20px;
 }
 
 /* Buttons */
@@ -207,7 +310,7 @@ header.hero .lead {
   min-height: 44px;
   padding: 10px 18px;
   border-radius: 8px;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
@@ -270,7 +373,7 @@ header.hero .lead {
 
 /* Sections & Headings */
 main {
-  padding: 32px 0 56px;
+  padding: 30px 0 56px;
 }
 
 section.block {
@@ -300,7 +403,7 @@ h2 {
 
 h3 {
   margin: 0 0 8px;
-  font-size: 1.16rem;
+  font-size: 1.15rem;
   line-height: 1.4;
   color: var(--brand);
 }
@@ -313,7 +416,7 @@ p {
   color: var(--muted);
 }
 
-/* Reusable Scaffold Components (Section 20) */
+/* Reusable Scaffold Components */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -520,7 +623,6 @@ a.tool-tag:hover {
   color: var(--key);
 }
 
-/* Training Flow Map (Section 9C & 33.4) */
 .flow-map {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -534,7 +636,6 @@ a.tool-tag:hover {
   border-top: 4px solid var(--key);
   border-radius: 10px;
   padding: 14px 12px;
-  position: relative;
 }
 
 .flow-step .step-num {
@@ -558,7 +659,6 @@ a.tool-tag:hover {
   margin: 0;
 }
 
-/* Individually Scannable Checklist (Section 33.5) */
 .checklist {
   display: grid;
   gap: 10px;
@@ -612,7 +712,6 @@ a.tool-tag:hover {
   font-size: 0.9rem;
 }
 
-/* Tables (Section 21) */
 .tw {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -647,7 +746,6 @@ tr:last-child td {
   border-bottom: none;
 }
 
-/* Collapsible Anti-Spoiler / Facilitator Gate Drawers */
 details.gate {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -713,7 +811,30 @@ ul.clean-list li, ol.clean-list li {
   margin-bottom: 6px;
 }
 
-/* Footer (Section 33.7) */
+.cfg-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cfg-field label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--brand);
+  margin-bottom: 3px;
+}
+
+.cfg-field input, .cfg-field select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
 footer.site-footer {
   background: var(--brand);
   color: rgba(255, 255, 255, 0.88);
@@ -732,7 +853,6 @@ footer.site-footer .footer-meta {
   margin-top: 8px;
 }
 
-/* Tablet & Mobile Responsive Rules (Section 33) */
 @media (max-width: 900px) {
   .flow-map {
     grid-template-columns: repeat(2, 1fr);
@@ -743,19 +863,19 @@ footer.site-footer .footer-meta {
 }
 
 @media (max-width: 640px) {
-  .wrap, .wrap-wide {
+  .wrap, .wrap-wide, .session-bar-inner {
     padding-inline: 18px;
   }
   header.hero {
-    padding: 32px 0 26px;
+    padding: 30px 0 24px;
   }
   header.hero h1 {
-    font-size: 1.65rem;
+    font-size: 1.62rem;
   }
   h2 {
     font-size: 1.32rem;
   }
-  .grid, .grid-2, .grid-3, .two-col, .flow-map {
+  .grid, .grid-2, .grid-3, .two-col, .flow-map, .cfg-grid {
     grid-template-columns: 1fr !important;
   }
   .hero-actions .btn {
@@ -781,7 +901,7 @@ footer.site-footer .footer-meta {
 }
 
 @media print {
-  .site-nav, .hero-actions, .no-print {
+  .site-nav, .session-bar, .hero-actions, .no-print, .modal-backdrop {
     display: none !important;
   }
   body {
@@ -833,12 +953,80 @@ footer.site-footer .footer-meta {
       <a class="nav-link" href="workshop-flow.html">240分教學流程</a>
       <a class="nav-link active" href="prompts.html" aria-current="page">提示詞工具包</a>
       <a class="nav-link" href="cases.html">六組案例與診所</a>
-      <a class="nav-link" href="assessment.html">評估與離堂</a>
-      <a class="nav-link" href="facilitator.html">導師主控台</a>
+      <a class="nav-link" href="assessment.html">線上表單與評議</a>
+      <a class="nav-link" href="facilitator.html">導師主控與看板</a>
       <a class="nav-link" href="resources.html">分時教材下載</a>
       <a class="nav-link" href="troubleshooting.html">離線應急與勘誤</a>
     </div>
   </nav>
+
+  <div class="session-bar" id="liveSessionBar">
+    <div class="session-bar-inner">
+      <div class="session-tags">
+        <span class="session-chip" id="sbOrganizer">🏫 教師專業發展工作坊（通用正式版）</span>
+        <span class="muted" id="sbMeta">｜場次代碼：V1.0_正式場次｜實作模式：在線</span>
+      </div>
+      <button type="button" class="session-cfg-btn" onclick="openSessionModal()">⚙️ 場次設定</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="sessionModal" role="dialog" aria-modal="true" aria-labelledby="sessionModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="sessionModalTitle" style="margin:0;">⚙️ 工作坊場次設定面板（雲端即時同步全場）</h3>
+        <button type="button" class="modal-close" onclick="closeSessionModal()">✕ 關閉</button>
+      </div>
+      <p class="muted" style="font-size:0.88rem;">導師輸入通行碼後儲存，全場學員與投影簡報將即時同步顯示您設定的主辦／學校名稱、日期、實作模式與表單開放狀態（切換不同「場次代碼」即可獨立分開不同學校場次的收件統計！）。</p>
+      <div class="cfg-grid">
+        <div class="cfg-field">
+          <label for="cfgOrganizer">主辦單位／學校名稱</label>
+          <input type="text" id="cfgOrganizer" placeholder="例：〇〇中學 · 數學科組教研工作坊">
+        </div>
+        <div class="cfg-field">
+          <label for="cfgSessionCode">場次資料表代碼（區分不同場次收件）</label>
+          <input type="text" id="cfgSessionCode" placeholder="例：V1.0_正式場次 或 2026_12_SchoolA">
+        </div>
+        <div class="cfg-field">
+          <label for="cfgDate">培訓日期</label>
+          <input type="text" id="cfgDate" placeholder="例：2026-12-20">
+        </div>
+        <div class="cfg-field">
+          <label for="cfgVenue">場地名稱</label>
+          <input type="text" id="cfgVenue" placeholder="例：多媒體教研室">
+        </div>
+        <div class="cfg-field">
+          <label for="cfgFacilitator">主講導師</label>
+          <input type="text" id="cfgFacilitator" placeholder="選填">
+        </div>
+        <div class="cfg-field">
+          <label for="cfgMode">實作模式標記（遵循發行包規範）</label>
+          <select id="cfgMode">
+            <option value="在線">在線（免費 AI 平台實作）</option>
+            <option value="混合">混合（部分組別／時段離線預置初稿）</option>
+            <option value="全離線">全離線（使用 12A 預置初稿，待復網補驗）</option>
+          </select>
+        </div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:0.88rem;">
+        <strong style="display:block;margin-bottom:6px;color:var(--brand);">線上表單收件開放控制：</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <label><input type="checkbox" id="cfgOpenA" checked> 表單A 報到前評</label>
+          <label><input type="checkbox" id="cfgOpenB" checked> 表單B 03:55個人離堂</label>
+          <label><input type="checkbox" id="cfgOpenC" checked> 表單C 獨立數學短題(M01)</label>
+          <label><input type="checkbox" id="cfgOpenD" checked> 表單D 兩星期遷移</label>
+        </div>
+      </div>
+      <div class="cfg-field" style="margin-bottom:12px;">
+        <label for="cfgTeacherKey">導師通行碼（預設：cdsj5 或 2026）*</label>
+        <input type="password" id="cfgTeacherKey" placeholder="請輸入導師通行碼以儲存雲端設定">
+      </div>
+      <div id="cfgMsg" style="font-size:0.88rem;margin-bottom:10px;"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;">
+        <button type="button" class="btn btn-sm btn-secondary" onclick="resetDefaultSessionFields()">恢復通用預設值</button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="saveSessionConfig()">💾 儲存並同步全場</button>
+      </div>
+    </div>
+  </div>
 
   <header class="hero">
     <div class="wrap-wide">
@@ -1317,12 +1505,32 @@ footer.site-footer .footer-meta {
   <footer class="site-footer">
     <div class="wrap-wide">
       <div><strong>AI 助教：中學數學課程設計與教學實踐（V1.0 線上工作坊版）</strong></div>
-      <div>配套 41 頁導師授課簡報 · 240 分鐘（225 分鐘教學＋15 分鐘休息） · 30 位教師／6 組協作 · 免費 AI 平台適用</div>
+      <div>配套 41 頁導師授課簡報 · 240 分鐘（225 分鐘教學＋15 分鐘休息） · 30 位教師／6 組協作 · Cloudflare Workers + D1 即時收件</div>
       <div class="footer-meta">權威來源：AI助教_中學數學教師工作坊_V1.0_正式發行包（已整合 04 版本驗收報告及跨文件勘誤 E01–E06 口徑；所有模擬作答與初稿僅供教學演練，不含真實學生個資；未經人工數學核查之內容不得直接投入課堂）。</div>
     </div>
   </footer>
 
   <script>
+window.AIMATH_API_BASE = (window.location.hostname && window.location.hostname.endsWith('.workers.dev'))
+  ? ''
+  : 'https://ai-math-workshop.daydaystudy.workers.dev';
+window.AIMATH_SESSION = {
+  sessionCode: 'V1.0_正式場次',
+  organizerName: '教師專業發展工作坊（通用正式版）',
+  workshopDate: '',
+  venueName: '',
+  facilitatorName: '',
+  implementationMode: '在線',
+  openFormA: true,
+  openFormB: true,
+  openFormC: true,
+  openFormD: true
+};
+
+function aimathApi(path, opts) {
+  return fetch(window.AIMATH_API_BASE + path, opts);
+}
+
 function copyTextFromId(elId, btn) {
   var el = document.getElementById(elId);
   if (!el) return;
@@ -1333,6 +1541,380 @@ function copyTextFromId(elId, btn) {
     setTimeout(function() { btn.innerText = old; }, 1800);
   });
 }
+
+function renderSessionBar(s) {
+  if (!s) return;
+  window.AIMATH_SESSION = s;
+  var orgEl = document.getElementById('sbOrganizer');
+  var metaEl = document.getElementById('sbMeta');
+  if (orgEl) orgEl.innerText = '🏫 ' + (s.organizerName || '教師專業發展工作坊（通用正式版）');
+  if (metaEl) {
+    var parts = ['場次：' + (s.sessionCode || 'V1.0_正式場次')];
+    if (s.workshopDate) parts.push('日期：' + s.workshopDate);
+    if (s.venueName) parts.push('場地：' + s.venueName);
+    if (s.facilitatorName) parts.push('導師：' + s.facilitatorName);
+    parts.push('模式：' + (s.implementationMode || '在線'));
+    metaEl.innerText = '｜' + parts.join(' · ');
+  }
+  window.dispatchEvent(new CustomEvent('aimath:session', { detail: s }));
+}
+
+function loadSessionConfig() {
+  try {
+    var cached = localStorage.getItem('aimath_session_cache');
+    if (cached) renderSessionBar(JSON.parse(cached));
+  } catch (_) {}
+  aimathApi('/api/session').then(function(r) { return r.json(); }).then(function(d) {
+    if (d && d.ok && d.session) {
+      localStorage.setItem('aimath_session_cache', JSON.stringify(d.session));
+      renderSessionBar(d.session);
+    }
+  }).catch(function() {});
+}
+
+function openSessionModal() {
+  var s = window.AIMATH_SESSION || {};
+  document.getElementById('cfgOrganizer').value = s.organizerName || '';
+  document.getElementById('cfgSessionCode').value = s.sessionCode || 'V1.0_正式場次';
+  document.getElementById('cfgDate').value = s.workshopDate || '';
+  document.getElementById('cfgVenue').value = s.venueName || '';
+  document.getElementById('cfgFacilitator').value = s.facilitatorName || '';
+  document.getElementById('cfgMode').value = s.implementationMode || '在線';
+  document.getElementById('cfgOpenA').checked = s.openFormA !== false;
+  document.getElementById('cfgOpenB').checked = s.openFormB !== false;
+  document.getElementById('cfgOpenC').checked = s.openFormC !== false;
+  document.getElementById('cfgOpenD').checked = s.openFormD !== false;
+  var savedKey = localStorage.getItem('aimath_teacher_key') || '';
+  if (savedKey) document.getElementById('cfgTeacherKey').value = savedKey;
+  document.getElementById('cfgMsg').innerHTML = '';
+  document.getElementById('sessionModal').classList.add('open');
+}
+
+function closeSessionModal() {
+  document.getElementById('sessionModal').classList.remove('open');
+}
+
+function resetDefaultSessionFields() {
+  document.getElementById('cfgOrganizer').value = '教師專業發展工作坊（通用正式版）';
+  document.getElementById('cfgSessionCode').value = 'V1.0_正式場次';
+  document.getElementById('cfgDate').value = '';
+  document.getElementById('cfgVenue').value = '';
+  document.getElementById('cfgFacilitator').value = '';
+  document.getElementById('cfgMode').value = '在線';
+  document.getElementById('cfgOpenA').checked = true;
+  document.getElementById('cfgOpenB').checked = true;
+  document.getElementById('cfgOpenC').checked = true;
+  document.getElementById('cfgOpenD').checked = true;
+}
+
+function saveSessionConfig() {
+  var key = document.getElementById('cfgTeacherKey').value.trim();
+  var msg = document.getElementById('cfgMsg');
+  if (!key) {
+    msg.innerHTML = '<span style="color:var(--danger);font-weight:700;">請輸入導師通行碼</span>';
+    return;
+  }
+  var payload = {
+    organizerName: document.getElementById('cfgOrganizer').value.trim(),
+    sessionCode: document.getElementById('cfgSessionCode').value.trim(),
+    workshopDate: document.getElementById('cfgDate').value.trim(),
+    venueName: document.getElementById('cfgVenue').value.trim(),
+    facilitatorName: document.getElementById('cfgFacilitator').value.trim(),
+    implementationMode: document.getElementById('cfgMode').value,
+    openFormA: document.getElementById('cfgOpenA').checked,
+    openFormB: document.getElementById('cfgOpenB').checked,
+    openFormC: document.getElementById('cfgOpenC').checked,
+    openFormD: document.getElementById('cfgOpenD').checked
+  };
+  msg.innerHTML = '<span class="muted">正在同步至雲端資料庫...</span>';
+  aimathApi('/api/session', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Teacher-Key': key },
+    body: JSON.stringify(payload)
+  }).then(function(r) { return r.json(); }).then(function(d) {
+    if (!d.ok) {
+      msg.innerHTML = '<span style="color:var(--danger);font-weight:700;">❌ ' + (d.error || '儲存失敗') + '</span>';
+      return;
+    }
+    localStorage.setItem('aimath_teacher_key', key);
+    localStorage.setItem('aimath_session_cache', JSON.stringify(d.session));
+    renderSessionBar(d.session);
+    msg.innerHTML = '<span style="color:var(--success);font-weight:700;">✅ 已成功儲存並同步至全場！</span>';
+    setTimeout(closeSessionModal, 900);
+  }).catch(function(err) {
+    msg.innerHTML = '<span style="color:var(--danger);font-weight:700;">❌ 連線失敗：' + err.message + '</span>';
+  });
+}
+
+window.addEventListener('DOMContentLoaded', loadSessionConfig);
+
+
+var QRGen = (function() {
+  // Versions 1..6, ECC Level L: [size, totalDataCodewords, ecCodewordsPerBlock, numBlocks, alignCenters]
+  var VERSIONS = [
+    null,
+    [21, 19, 7, 1, []],
+    [25, 34, 10, 1, [6, 18]],
+    [29, 55, 15, 1, [6, 22]],
+    [33, 80, 20, 1, [6, 26]],
+    [37, 108, 26, 1, [6, 30]],
+    [41, 136, 18, 2, [6, 34]]
+  ];
+
+  var EXP = new Array(512);
+  var LOG = new Array(256);
+  (function initGF() {
+    var x = 1;
+    for (var i = 0; i < 255; i++) {
+      EXP[i] = x;
+      LOG[x] = i;
+      x <<= 1;
+      if (x & 256) x ^= 0x11d;
+    }
+    for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+  })();
+
+  function gfMul(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return EXP[LOG[a] + LOG[b]];
+  }
+
+  function rsGeneratorPoly(degree) {
+    var poly = [1];
+    for (var i = 0; i < degree; i++) {
+      var next = new Array(poly.length + 1).fill(0);
+      var root = EXP[i];
+      for (var j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], root);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsEncode(data, ecLen) {
+    var gen = rsGeneratorPoly(ecLen);
+    var rem = new Array(ecLen).fill(0);
+    for (var i = 0; i < data.length; i++) {
+      var factor = data[i] ^ rem[0];
+      rem.shift();
+      rem.push(0);
+      if (factor !== 0) {
+        for (var j = 0; j < ecLen; j++) {
+          rem[j] ^= gfMul(gen[j + 1], factor);
+        }
+      }
+    }
+    return rem;
+  }
+
+  function utf8Bytes(str) {
+    var arr = Array.from(new TextEncoder().encode(str));
+    return arr;
+  }
+
+  function pickVersion(byteLen) {
+    for (var v = 1; v <= 6; v++) {
+      var cap = VERSIONS[v][1] - 2; // 4-bit mode + 8-bit count + 4-bit terminator fits in 2 bytes
+      if (byteLen <= cap) return v;
+    }
+    return 6;
+  }
+
+  function buildCodewords(bytes, v) {
+    var totalData = VERSIONS[v][1];
+    var ecLen = VERSIONS[v][2];
+    var blocks = VERSIONS[v][3];
+    var bits = [];
+    function pushBits(val, len) {
+      for (var i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    }
+    pushBits(4, 4); // Byte mode 0100
+    pushBits(bytes.length, 8);
+    for (var i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+    var maxBits = totalData * 8;
+    var term = Math.min(4, maxBits - bits.length);
+    pushBits(0, term);
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    var dataCw = [];
+    for (var b = 0; b < bits.length; b += 8) {
+      var byte = 0;
+      for (var k = 0; k < 8; k++) byte = (byte << 1) | bits[b + k];
+      dataCw.push(byte);
+    }
+    var pads = [0xEC, 0x11];
+    var pi = 0;
+    while (dataCw.length < totalData) {
+      dataCw.push(pads[pi % 2]);
+      pi++;
+    }
+
+    if (blocks === 1) {
+      return dataCw.concat(rsEncode(dataCw, ecLen));
+    }
+    var bLen = totalData / blocks;
+    var dBlocks = [], eBlocks = [];
+    for (var bi = 0; bi < blocks; bi++) {
+      var slice = dataCw.slice(bi * bLen, (bi + 1) * bLen);
+      dBlocks.push(slice);
+      eBlocks.push(rsEncode(slice, ecLen));
+    }
+    var out = [];
+    for (var c = 0; c < bLen; c++) {
+      for (var bi2 = 0; bi2 < blocks; bi2++) out.push(dBlocks[bi2][c]);
+    }
+    for (var e = 0; e < ecLen; e++) {
+      for (var bi3 = 0; bi3 < blocks; bi3++) out.push(eBlocks[bi3][e]);
+    }
+    return out;
+  }
+
+  function formatBits(eccLevelBits, mask) {
+    var data = (eccLevelBits << 3) | mask;
+    var rem = data << 10;
+    for (var i = 14; i >= 10; i--) {
+      if ((rem >> i) & 1) rem ^= (0x537 << (i - 10));
+    }
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+
+  function makeMatrix(v, codewords) {
+    var size = VERSIONS[v][0];
+    var aligns = VERSIONS[v][4];
+    var mat = Array.from({ length: size }, function() { return new Array(size).fill(null); });
+    var isFunc = Array.from({ length: size }, function() { return new Array(size).fill(false); });
+
+    function setFunc(r, c, val) {
+      if (r < 0 || r >= size || c < 0 || c >= size) return;
+      mat[r][c] = val ? 1 : 0;
+      isFunc[r][c] = true;
+    }
+
+    function placeFinder(r0, c0) {
+      for (var dr = -1; dr <= 7; dr++) {
+        for (var dc = -1; dc <= 7; dc++) {
+          var r = r0 + dr, c = c0 + dc;
+          if (r < 0 || r >= size || c < 0 || c >= size) continue;
+          var onBorder = (dr >= 0 && dr <= 6 && (dc === 0 || dc === 6)) ||
+                         (dc >= 0 && dc <= 6 && (dr === 0 || dr === 6));
+          var onCenter = (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4);
+          setFunc(r, c, onBorder || onCenter);
+        }
+      }
+    }
+
+    placeFinder(0, 0);
+    placeFinder(0, size - 7);
+    placeFinder(size - 7, 0);
+
+    // Timing patterns
+    for (var i = 8; i < size - 8; i++) {
+      setFunc(6, i, i % 2 === 0);
+      setFunc(i, 6, i % 2 === 0);
+    }
+
+    // Alignment patterns
+    for (var ai = 0; ai < aligns.length; ai++) {
+      for (var aj = 0; aj < aligns.length; aj++) {
+        var ar = aligns[ai], ac = aligns[aj];
+        if (isFunc[ar][ac]) continue;
+        for (var dr2 = -2; dr2 <= 2; dr2++) {
+          for (var dc2 = -2; dc2 <= 2; dc2++) {
+            var d = Math.max(Math.abs(dr2), Math.abs(dc2));
+            setFunc(ar + dr2, ac + dc2, d === 2 || d === 0);
+          }
+        }
+      }
+    }
+
+    // Dark module & reserve format info areas
+    setFunc(4 * v + 9, 8, true);
+    for (var f = 0; f < 9; f++) {
+      if (!isFunc[8][f]) setFunc(8, f, false);
+      if (!isFunc[f][8]) setFunc(f, 8, false);
+    }
+    for (var f2 = 0; f2 < 8; f2++) {
+      setFunc(8, size - 1 - f2, false);
+      setFunc(size - 1 - f2, 8, false);
+    }
+
+    // Place data bits (upward/downward 2-col zigzag)
+    var bitIdx = 0;
+    var totalBits = codewords.length * 8;
+    var upward = true;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        var r = upward ? (size - 1 - vert) : vert;
+        for (var j = 0; j < 2; j++) {
+          var c = right - j;
+          if (!isFunc[r][c]) {
+            var dark = 0;
+            if (bitIdx < totalBits) {
+              dark = (codewords[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+              bitIdx++;
+            }
+            // Apply mask 0: (r + c) % 2 === 0
+            if ((r + c) % 2 === 0) dark ^= 1;
+            mat[r][c] = dark;
+          }
+        }
+      }
+      upward = !upward;
+    }
+
+    // Write Format Info for Level L (01) + Mask 0 (000): bit 14 is MSB, bit 0 is LSB (ISO/IEC 18004 Fig 25)
+    var fmt = formatBits(1, 0);
+    var topCols = [0, 1, 2, 3, 4, 5, 7, 8];
+    for (var i1 = 0; i1 < 8; i1++) {
+      setFunc(8, topCols[i1], (fmt >> (14 - i1)) & 1);
+    }
+    var leftRows = [7, 5, 4, 3, 2, 1, 0];
+    for (var i2 = 0; i2 < 7; i2++) {
+      setFunc(leftRows[i2], 8, (fmt >> (6 - i2)) & 1);
+    }
+    // Bottom-left vertical: bit 14 at (size-1, 8) up to bit 8 at (size-7, 8)
+    for (var i3 = 0; i3 < 7; i3++) {
+      setFunc(size - 1 - i3, 8, (fmt >> (14 - i3)) & 1);
+    }
+    setFunc(size - 8, 8, true); // Dark module
+    // Top-right horizontal: bit 7 at (8, size-8) right to bit 0 at (8, size-1)
+    for (var i4 = 0; i4 < 8; i4++) {
+      setFunc(8, size - 8 + i4, (fmt >> (7 - i4)) & 1);
+    }
+
+    return mat;
+  }
+
+  function toSVG(text, pxSize) {
+    var bytes = utf8Bytes(text);
+    if (bytes.length > 134) bytes = bytes.slice(0, 134);
+    var v = pickVersion(bytes.length);
+    var cw = buildCodewords(bytes, v);
+    var mat = makeMatrix(v, cw);
+    var n = mat.length;
+    var quiet = 3;
+    var dim = n + quiet * 2;
+    var w = pxSize || 240;
+    var paths = [];
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (mat[r][c]) {
+          paths.push('M' + (c + quiet) + ',' + (r + quiet) + 'h1v1h-1z');
+        }
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + dim + ' ' + dim + '" width="' + w + '" height="' + w + '" shape-rendering="crispEdges" style="background:#FFFFFF;border-radius:10px;border:1px solid #CBD8DE;display:block;margin:0 auto;">' +
+      '<rect width="100%" height="100%" fill="#FFFFFF"/>' +
+      '<path d="' + paths.join('') + '" fill="#102533"/>' +
+      '</svg>';
+  }
+
+  return { toSVG: toSVG };
+})();
+
 
 
     var GROUP_PRESETS = {"G01": {"label": "G01 第一組｜初一｜一元一次方程（文具套裝的未知價格）", "grade": "初一", "topic": "一元一次方程的實際應用（文具套裝的未知價格）", "prior": "整數與有理數運算、代數式、等式性質；能用字母表示未知量", "diff": "把每套價格與總價混淆；括號展開時漏乘常數項；求得未知數後不代回情境驗算", "goal": "O1 能用未知數表示單套與兩套價格並建立一元一次方程；O2 能運用等式性質或分配律求解並代回原式驗算；O3 能解釋解的實際意義並處理筆價或套數改變的情況", "summary": "學校義賣預備兩套完全相同的文具，每套包含一本筆記簿（設售價 x 元，x ≥ 0）和一支 3 元的筆，兩套合共 14 元，不設折扣。"}, "G02": {"label": "G02 第二組｜初二｜一次函數（哪種單車租借方案更划算？）", "grade": "初二", "topic": "一次函數的實際應用（哪種單車租借方案更划算？）", "prior": "一次函數基本概念、坐標及圖像、代入計算、一元一次方程", "diff": "不理解斜率及截距的實際意義；只看基本費作判斷；把圖像交點誤解成其中一式等於零", "goal": "O1 能由收費規則建立兩個一次函數並解釋固定費與每小時費率；O2 能以代數及圖像比較兩方案並解釋交點與分段選擇；O3 能在基本費改變時重新作出有理據的租借決策", "summary": "方案A：基本費20元、每小時10元（y=20+10x）；方案B：無基本費、每小時15元（y=15x）。定義域 0 ≤ x ≤ 8 小時，按實際時數比例計費，A確認租借後即收基本費。"}, "G03": {"label": "G03 第三組｜初三｜二次函數（20米圍欄能圍出多大的花圃？）", "grade": "初三", "topic": "二次函數的最值應用（20米圍欄能圍出多大的花圃？）", "prior": "長方形周長與面積、代數式乘法、二次函數圖像與頂點；已學配方法", "diff": "把周長當成兩邊之和（誤寫 20−x）；忽略正邊長實際定義域；配方時括號外負號導致常數項符號錯誤", "goal": "O1 能由固定周長建立面積二次函數並寫出實際定義域（0 < x < 10）；O2 能用數值表、圖像或配方法找出頂點及最大面積；O3 能解釋固定周長下正方形面積最大的原因並遷移至新周長", "summary": "使用20米圍欄恰好圍成四邊完整的長方形花圃（不靠牆、無缺口）。設一邊為 x 米，另一邊為 (10−x) 米，兩邊須為正實數。"}, "G04": {"label": "G04 第四組｜初二｜三角形全等（推算不便直接測量的距離）", "grade": "初二", "topic": "三角形全等的應用（利用 SAS 推算不便直接測量的距離）", "prior": "對頂角相等、三角形對應邊角、SSS／SAS／ASA 等全等判定", "diff": "全等式對應頂點順序混亂；把圖形外觀或 AAA 當作全等證據；只寫兩組邊相等而漏寫對頂角夾角", "goal": "O1 能從測量情境及示意圖整理已知邊、角與對應頂點關係；O2 能選用 SAS 判定三角形全等並按邏輯順序書寫證明求距離；O3 能辨別條件改變（如 CO≠AO）時原證明失效並提出反例", "summary": "平坦地面選取點 O，令 A、O、C 共線（O居中）且 B、O、D 共線（O居中），兩直線不重合。已知 AO=CO=4米，BO=DO=3米，AB=5米，欲證明全等並求不便直接丈量的 CD（圖僅示意，勿量圖取值）。"}, "G05": {"label": "G05 第五組｜初二｜統計與概率（攤位轉盤：試驗數據與公平機會）", "grade": "初二", "topic": "統計相對頻率與理論概率（攤位五區轉盤與公平機會）", "prior": "頻數、頻率、分數與百分比；等可能事件的理論概率", "diff": "把頻數當作頻率或概率；認為有限試驗頻率必然等於理論概率；誤以為連續出現某結果會改變下一次獨立試驗機會（賭徒謬誤）", "goal": "O1 能由模擬試驗頻數計算相對頻率並由等面積扇區計算理論概率；O2 能區分理論概率與試驗頻率並解釋有限樣本隨機波動；O3 能比較不同扇區分配下的獎勵規則並說明等可能與獨立假設", "summary": "公平轉盤含5個等面積扇區：藍2區、紅2區、綠1區，每次轉動相互獨立（壓線重轉不計）。40次有效模擬試驗：藍20次、紅12次、綠8次。規則A轉到藍獲獎，規則B轉到紅獲獎。"}, "G06": {"label": "G06 第六組｜初三／高一銜接｜數列（火柴棒拼圖與通項公式）", "grade": "初三／高一銜接", "topic": "數列與圖形規律探索（火柴棒拼圖：從圖形結構走向通項）", "prior": "整數運算、代數式、用字母表示規律；知道項、項數及等差的基本意思", "diff": "忽略相鄰正方形共用一邊（誤寫 4n）；混淆項數 n 與新增次數 n−1（誤寫 4+3n）；在火柴總數上限問題中直接四捨五入違反整數可行性", "goal": "O1 能由單行共邊正方形構造建立數列並指出固定增量 3；O2 能用「首個＋新增」與「水平＋垂直」兩種結構方法推導通項 aₙ=3n+1；O3 能解決火柴數量上限整數限制並遷移至相連正六邊形", "summary": "用等長火柴棒拼成單行相連的單位正方形，第一個需4根，之後每個與前一個恰好共用一條完整邊（無其他重合、不分叉）。n 為正整數，aₙ 為 n 個正方形所需總根數。"}};

@@ -68,13 +68,16 @@ def main():
     broken = []
     for fname, parser in parsed.items():
         for href in parser.hrefs + parser.srcs:
-            if href.startswith(("http://", "https://", "mailto:", "javascript:")):
+            if href.startswith(("http://", "https://", "mailto:", "javascript:")) or href == "#":
                 continue
             total_links += 1
             if "#" in href:
                 page_part, anchor = href.split("#", 1)
             else:
                 page_part, anchor = href, ""
+
+            if "?" in page_part:
+                page_part = page_part.split("?", 1)[0]
 
             target_page = page_part if page_part else fname
             decoded_rel = unquote(target_page)

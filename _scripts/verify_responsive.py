@@ -80,7 +80,9 @@ async function run() {
   ws.addEventListener('message', (ev) => {
     const msg = JSON.parse(ev.data);
     if (msg.method === 'Runtime.exceptionThrown') {
-      exceptions.push(msg.params.exceptionDetails.text || 'JS Exception');
+      const d = msg.params.exceptionDetails;
+      const desc = (d.exception && d.exception.description) ? d.exception.description : d.text;
+      exceptions.push(`${desc} (line ${d.lineNumber})`);
     }
     if (msg.id && pending.has(msg.id)) {
       const { resolve, reject } = pending.get(msg.id);

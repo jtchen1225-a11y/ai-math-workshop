@@ -341,7 +341,21 @@ def main():
         </div>
 
         <div class="card" style="margin-bottom:14px;">
-          <h3>小組競賽線上計分表（對齊 A10 計分卡，自動加總 /18 分）</h3>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+            <h3 style="margin:0;">小組競賽線上計分表（對齊 A10 計分卡，自動加總 /18 分）</h3>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <label for="clinicGroup" style="font-weight:700;font-size:0.9rem;color:var(--brand);">本組組別：</label>
+              <select id="clinicGroup" style="padding:7px 10px;border:1px solid var(--line);border-radius:7px;font-family:inherit;font-weight:700;">
+                <option value="">請選擇 G01–G06</option>
+                <option value="G01">G01 第一組（方程）</option>
+                <option value="G02">G02 第二組（一次函數）</option>
+                <option value="G03">G03 第三組（二次函數）</option>
+                <option value="G04">G04 第四組（全等）</option>
+                <option value="G05">G05 第五組（概率）</option>
+                <option value="G06">G06 第六組（數列）</option>
+              </select>
+            </div>
+          </div>
           <div class="tw">
             <table>
               <thead>
@@ -375,7 +389,11 @@ def main():
               </tbody>
             </table>
           </div>
-          <div style="font-size:1.1rem;font-weight:800;color:var(--brand);margin-top:8px;">三題競賽總分：<span id="cl-total" style="color:var(--key);">0</span> / 18 分 <span class="muted" style="font-size:0.86rem;font-weight:400;">（並列同分，不以速度加分；此分數為遊戲回饋，不代表個人能力測量）</span></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;">
+            <div style="font-size:1.1rem;font-weight:800;color:var(--brand);">三題競賽總分：<span id="cl-total" style="color:var(--key);">0</span> / 18 分 <span class="muted" style="font-size:0.86rem;font-weight:400;">（並列同分，不以速度加分；此分數為遊戲回饋，不代表個人能力測量）</span></div>
+            <button type="button" class="btn btn-sm btn-primary no-print" onclick="submitClinicScore(this)">☁️ 提交本組錯誤診所計分至導師看板</button>
+          </div>
+          <div id="msgClinic" style="display:none;margin-top:10px;padding:10px 14px;border-radius:8px;font-weight:700;font-size:0.9rem;"></div>
         </div>
 
         <details class="gate restricted">
@@ -423,11 +441,16 @@ S05：B沒有基本費，所以B永遠較便宜。</pre>
     """
 
     extra_js = """
+    var clinicState = { c01: 0, c02: 0, c03: 0, total: 0, items: [] };
+
     function calcClinic() {
       var total = 0;
+      var subs = [];
+      var allItems = [];
       for (var r = 1; r <= 3; r++) {
         var inputs = document.querySelectorAll('.cl-sc[data-row="' + r + '"]');
         var sub = 0;
+        var rowArr = [];
         inputs.forEach(function(inp) {
           var mx = parseInt(inp.getAttribute('max'), 10);
           var v = parseInt(inp.value, 10);
@@ -435,12 +458,74 @@ S05：B沒有基本費，所以B永遠較便宜。</pre>
           if (v > mx) v = mx;
           inp.value = v;
           sub += v;
+          rowArr.push(v);
         });
         document.getElementById('cl-sub-' + r).innerText = sub + ' / 6';
+        subs.push(sub);
+        allItems.push(rowArr);
         total += sub;
       }
       document.getElementById('cl-total').innerText = total;
+      clinicState = { c01: subs[0], c02: subs[1], c03: subs[2], total: total, items: allItems };
     }
+
+    function showClinicMsg(ok, html) {
+      var el = document.getElementById('msgClinic');
+      if (!el) return;
+      el.style.display = 'block';
+      el.style.background = ok ? '#EFFAF5' : '#FDF2F2';
+      el.style.border = '1px solid ' + (ok ? '#B7E1CD' : '#F3C3C0');
+      el.style.color = ok ? '#18754B' : '#B42318';
+      el.innerHTML = html;
+    }
+
+    function submitClinicScore(btn) {
+      calcClinic();
+      var grp = document.getElementById('clinicGroup').value;
+      if (!grp) {
+        showClinicMsg(false, '⚠️ 請先於計分表右上角選擇本組組別（G01–G06）！');
+        document.getElementById('clinicGroup').focus();
+        return;
+      }
+      localStorage.setItem('aimath_gid', grp);
+      var oldTxt = btn.innerText;
+      btn.disabled = true;
+      btn.innerText = '⏳ 正在回傳計分...';
+      aimathApi('/api/groups/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          evalType: 'CLINIC',
+          targetGroup: grp,
+          evaluatorGroup: grp,
+          scores: { c01: clinicState.c01, c02: clinicState.c02, c03: clinicState.c03, items: clinicState.items },
+          hasPending: false,
+          totalScore: clinicState.total,
+          mathGate: '待核',
+          notes: {}
+        })
+      }).then(function(r) { return r.json(); }).then(function(d) {
+        btn.disabled = false;
+        btn.innerText = oldTxt;
+        if (!d.ok) {
+          showClinicMsg(false, '❌ 提交失敗：' + (d.error || '請稍後再試'));
+          return;
+        }
+        showClinicMsg(true, '✅ 已成功提交【' + grp + '】錯誤診所競賽計分（' + clinicState.total + ' / 18 分）至導師看板！');
+      }).catch(function(err) {
+        btn.disabled = false;
+        btn.innerText = oldTxt;
+        showClinicMsg(false, '❌ 網路連線失敗：' + err.message);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      calcClinic();
+      var savedGid = localStorage.getItem('aimath_gid') || '';
+      if (/^G0[1-6]$/.test(savedGid)) {
+        document.getElementById('clinicGroup').value = savedGid;
+      }
+    });
     """
 
     html = render_page("cases.html", "六組數學教材案例與AI錯誤診所", hero, main_html, extra_js=extra_js, wide=True)
