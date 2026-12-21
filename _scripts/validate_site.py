@@ -15,6 +15,7 @@ PROJECT_ROOT = Path(r"d:\Antigravity\ai-math-workshop")
 
 EXPECTED_HTML = [
     "index.html",
+    "icebreaker.html",
     "deck.html",
     "facilitator.html",
     "workshop-flow.html",

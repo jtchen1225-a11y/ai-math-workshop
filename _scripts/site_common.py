@@ -13,6 +13,7 @@ WORKER_ORIGIN = "https://ai-math-workshop.daydaystudy.workers.dev"
 
 NAV_ITEMS = [
     ("index.html", "總覽首頁"),
+    ("icebreaker.html", "20分破冰遊戲"),
     ("deck.html", "41頁授課簡報"),
     ("workshop-flow.html", "240分教學流程"),
     ("prompts.html", "提示詞工具包"),

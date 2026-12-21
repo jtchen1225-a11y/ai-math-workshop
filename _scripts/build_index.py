@@ -19,8 +19,8 @@ def main():
       </div>
       <div class="hero-actions">
         <a class="btn btn-primary" href="deck.html">▶ 導師直接開課：41 頁授課簡報台</a>
-        <a class="btn btn-accent" href="assessment.html">📝 學員線上表單與小組評議</a>
-        <a class="btn btn-outline-light" href="prompts.html">⚡ P01–P18 提示詞一鍵複製</a>
+        <a class="btn btn-accent" href="icebreaker.html">🎯 20 分鐘課前破冰遊戲（掃碼互動）</a>
+        <a class="btn btn-outline-light" href="assessment.html">📝 學員線上表單與評議</a>
         <a class="btn btn-outline-light" href="facilitator.html">📊 導師主控台與雲端看板</a>
       </div>
     """

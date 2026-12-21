@@ -10,6 +10,8 @@
 | `qr_svg_lib.py` | 純前端離線向量 SVG QR Code 產生器（ISO/IEC 18004 Byte Mode Level L，Version 1–6 支援最長 134 UTF-8 bytes，零外部 CDN 依賴） | 共用模組，嵌入 `site_common.py` 與 `deck.html` |
 | `site_common.py` | 全站共用 HTML5 骨架、語意化 CSS Design Tokens（`#007F83` / `#153344` / `#C26C27`）、全站即時場次資訊橫幅與「⚙️ 場次設定面板」（同步 `/api/session`）及手機巢狀卡片扁平化規則 | 共用模組，供各頁建置腳本載入 |
 | `build_index.py` | 生成工作坊總覽首頁 | 輸出：`../index.html` |
+| `build_icebreaker.py` | 生成「課前 20 分鐘雲端破冰互動遊戲」與導師大屏即時看板（真心話民調、4 題 AI 數學捉蟲積分賽、即時彈幕牆、幸運抽籤與 CSV 匯出） | 輸出：`../icebreaker.html` |
+| `build_animated_pptx.py` | 以官方 41 頁簡報為基底，插入 4 頁課前 20 分鐘破冰投影片（含真實可掃描二維碼），修復原圖表線段負高度坐標，並由 PowerPoint COM 寫入全套 45 頁原生轉場與分組入場動畫 | 輸出：`../AI助教_中學數學教師工作坊_動畫互動版_含20分鐘破冰遊戲.pptx` |
 | `build_deck.py` | 生成 41 頁線上授課簡報投影台（含 240 分鐘全場總時鐘與進度燈號、雙軌倒數計時器、紅點雷射筆 `L`、三色白板畫筆 `P`、課堂分時掃碼派發視窗 `Q` 與導師講稿抽屜 `N`） | 輸出：`../deck.html` |
 | `build_facilitator.py` | 生成導師操作主控台與 **Cloudflare D1 即時統計看板**（B03 六組總表、B05 三十人達標統計、B04 線上逐題評閱彈窗、UTF-8 BOM CSV 匯出、勘誤 E01–E06 與分時派發時間軸） | 輸出：`../facilitator.html` |
 | `build_flow.py` | 生成 240 分鐘逐模組教學流程頁 | 輸出：`../workshop-flow.html` |

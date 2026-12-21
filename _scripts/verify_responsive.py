@@ -22,6 +22,7 @@ const PROJECT_ROOT = String.raw`d:\Antigravity\ai-math-workshop`;
 const CHROME = String.raw`C:\Program Files\Google\Chrome\Application\chrome.exe`;
 const PAGES = [
   'index.html',
+  'icebreaker.html',
   'deck.html',
   'facilitator.html',
   'workshop-flow.html',
@@ -153,7 +154,7 @@ async function run() {
       if (m.fontSize < 16) {
         issues.push(`${vp.name} ${fname}: body fontSize=${m.fontSize}px < 16px`);
       }
-      if (m.navCount !== 9 || m.minNavHeight < 44) {
+      if (m.navCount !== 10 || m.minNavHeight < 44) {
         issues.push(`${vp.name} ${fname}: navCount=${m.navCount}, minNavHeight=${m.minNavHeight}px`);
       }
       if (exceptions.length > 0) {

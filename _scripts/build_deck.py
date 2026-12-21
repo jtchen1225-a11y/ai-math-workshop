@@ -1909,6 +1909,7 @@ def main():
   }}
 
   var QR_TARGETS = [
+    {{ id: "icebreaker", label: "🎯 20分破冰遊戲", title: "開課前 20 分鐘｜人機對決・捉拿 AI 數學大話精", desc: "手機掃碼零登入參加真心話民調、4 題 AI 捉蟲積分賽與彈幕牆（數據全存雲端）", getUrl: function() {{ return "https://www.daydaystudy.top/aimath-ice"; }} }},
     {{ id: "home", label: "🏠 工作坊主站", title: "AI 助教：中學數學工作坊線上主站", desc: "手機／筆電掃碼直接開啟完整流程、提示詞與教材（短網址：daydaystudy.top/aimath）", getUrl: function() {{ return "https://www.daydaystudy.top/aimath"; }} }},
     {{ id: "formA", label: "📋 表單A 報到前評", title: "表單 A｜培訓前 3 分鐘 AI 能力基線自評", desc: "請選擇您的學員編號（T01–T30），報到時獨立完成並直接線上提交", getUrl: function() {{ return sitePageUrl("assessment.html?tab=tabA#personal-forms"); }} }},
     {{ id: "prompts", label: "⚡ P01–P18 提示詞", title: "AI 數學教學提示詞工具包（一鍵複製）", desc: "內建 G01–G06 六組情境一鍵套用器及 P01–P06 雙輪修訂提示詞", getUrl: function() {{ return sitePageUrl("prompts.html"); }} }},

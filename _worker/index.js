@@ -351,6 +351,180 @@ export default {
       }
     }
 
+    // 6. 20-Minute Cloud Icebreaker Game: Participant Submit (POST /api/icebreaker/submit)
+    if (url.pathname === '/api/icebreaker/submit' && request.method === 'POST') {
+      try {
+        const body = await request.json();
+        const sess = await getActiveSession(env);
+        const sessionCode = String(body.sessionCode || sess.sessionCode).trim().slice(0, 50);
+        const participantId = normalizeParticipantId(body.participantId);
+        if (!participantId) {
+          return jsonResponse({ ok: false, error: '請選擇您的學員編號（T01–T30）' }, 400);
+        }
+        const groupCode = normalizeGroupCode(body.groupCode);
+        const nickname = String(body.nickname || '').trim().slice(0, 24);
+        const moodChoice = String(body.moodChoice || '').trim().slice(0, 24);
+        const painChoice = String(body.painChoice || '').trim().slice(0, 24);
+        const wallMessage = String(body.wallMessage || '').trim().slice(0, 240);
+        const teamSlogan = String(body.teamSlogan || '').trim().slice(0, 80);
+        const qa = body.quizAnswers && typeof body.quizAnswers === 'object' ? body.quizAnswers : {};
+
+        const KEY_MAP = { q1: 'B', q2: 'C', q3: 'A', q4: 'B' };
+        let correctCount = 0;
+        const detail = {};
+        for (const [qk, ans] of Object.entries(KEY_MAP)) {
+          const picked = String(qa[qk] || '').trim().toUpperCase();
+          const ok = picked === ans;
+          if (ok) correctCount++;
+          detail[qk] = { picked, expected: ans, ok };
+        }
+        const quizScore = correctCount * 100;
+        const submittedAt = new Date().toISOString();
+
+        await env.DB.prepare(
+          `UPDATE icebreaker_responses SET is_latest = 0
+           WHERE session_code = ? AND participant_id = ? AND is_latest = 1`
+        )
+          .bind(sessionCode, participantId)
+          .run();
+
+        const res = await env.DB.prepare(
+          `INSERT INTO icebreaker_responses (
+            session_code, participant_id, group_code, nickname,
+            mood_choice, pain_choice, wall_message, quiz_answers_json,
+            quiz_score, correct_count, team_slogan, is_latest, submitted_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`
+        )
+          .bind(
+            sessionCode, participantId, groupCode, nickname,
+            moodChoice, painChoice, wallMessage, JSON.stringify(qa),
+            quizScore, correctCount, teamSlogan, submittedAt
+          )
+          .run();
+
+        return jsonResponse({
+          ok: true,
+          id: res.meta?.last_row_id || null,
+          sessionCode,
+          participantId,
+          groupCode,
+          quizScore,
+          correctCount,
+          detail,
+          submittedAt
+        });
+      } catch (err) {
+        return jsonResponse({ ok: false, error: String(err.message || err) }, 400);
+      }
+    }
+
+    // 7. 20-Minute Cloud Icebreaker Game: Live Big-Screen Aggregates (GET /api/icebreaker/live)
+    if (url.pathname === '/api/icebreaker/live' && request.method === 'GET') {
+      try {
+        const sess = await getActiveSession(env);
+        const sessionCode = (url.searchParams.get('session') || sess.sessionCode).trim();
+
+        const rowsRes = await env.DB.prepare(
+          `SELECT * FROM icebreaker_responses
+           WHERE session_code = ? AND is_latest = 1
+           ORDER BY submitted_at DESC`
+        )
+          .bind(sessionCode)
+          .all();
+
+        const rows = rowsRes.results || [];
+        const moodCounts = { excited: 0, curious: 0, burned: 0, cautious: 0 };
+        const painCounts = { tiered: 0, inquiry: 0, diagnosis: 0, rubric: 0 };
+        const qCorrect = { q1: 0, q2: 0, q3: 0, q4: 0 };
+        const KEY_MAP = { q1: 'B', q2: 'C', q3: 'A', q4: 'B' };
+        const groupMap = {};
+        for (const g of ['G01', 'G02', 'G03', 'G04', 'G05', 'G06']) {
+          groupMap[g] = { groupCode: g, members: 0, totalScore: 0, avgScore: 0, slogans: [] };
+        }
+
+        const wall = [];
+        const participants = [];
+
+        for (const r of rows) {
+          if (r.mood_choice in moodCounts) moodCounts[r.mood_choice]++;
+          if (r.pain_choice in painCounts) painCounts[r.pain_choice]++;
+          const qa = JSON.parse(r.quiz_answers_json || '{}');
+          for (const [qk, ans] of Object.entries(KEY_MAP)) {
+            if (String(qa[qk] || '').toUpperCase() === ans) qCorrect[qk]++;
+          }
+          if (groupMap[r.group_code]) {
+            groupMap[r.group_code].members++;
+            groupMap[r.group_code].totalScore += Number(r.quiz_score || 0);
+            if (r.team_slogan) groupMap[r.group_code].slogans.push(r.team_slogan);
+          }
+          if (r.wall_message) {
+            wall.push({
+              participantId: r.participant_id,
+              groupCode: r.group_code,
+              nickname: r.nickname || r.participant_id,
+              moodChoice: r.mood_choice,
+              message: r.wall_message,
+              submittedAt: r.submitted_at
+            });
+          }
+          participants.push({
+            participantId: r.participant_id,
+            groupCode: r.group_code,
+            nickname: r.nickname || r.participant_id,
+            moodChoice: r.mood_choice,
+            painChoice: r.pain_choice,
+            wallMessage: r.wall_message,
+            teamSlogan: r.team_slogan,
+            quizScore: r.quiz_score,
+            correctCount: r.correct_count,
+            submittedAt: r.submitted_at
+          });
+        }
+
+        const leaderboard = Object.values(groupMap)
+          .map((g) => ({
+            ...g,
+            avgScore: g.members > 0 ? Math.round(g.totalScore / g.members) : 0
+          }))
+          .sort((a, b) => b.totalScore - a.totalScore || b.avgScore - a.avgScore);
+
+        return jsonResponse({
+          ok: true,
+          sessionCode,
+          organizerName: sess.organizerName,
+          totalJoined: rows.length,
+          moodCounts,
+          painCounts,
+          qCorrect,
+          leaderboard,
+          wall,
+          participants
+        });
+      } catch (err) {
+        return jsonResponse({ ok: false, error: String(err.message || err) }, 500);
+      }
+    }
+
+    // 8. 20-Minute Cloud Icebreaker Game: Reset Round (POST /api/icebreaker/reset)
+    if (url.pathname === '/api/icebreaker/reset' && request.method === 'POST') {
+      if (!checkTeacherAuth(request, url)) {
+        return jsonResponse({ ok: false, error: '導師通行碼不正確' }, 401);
+      }
+      try {
+        const sess = await getActiveSession(env);
+        const body = await request.json().catch(() => ({}));
+        const sessionCode = String(body.sessionCode || sess.sessionCode).trim();
+        await env.DB.prepare(
+          `UPDATE icebreaker_responses SET is_latest = 0 WHERE session_code = ? AND is_latest = 1`
+        )
+          .bind(sessionCode)
+          .run();
+        return jsonResponse({ ok: true, sessionCode });
+      } catch (err) {
+        return jsonResponse({ ok: false, error: String(err.message || err) }, 400);
+      }
+    }
+
     // Static Asset Fallback
     if (env.ASSETS) {
       return env.ASSETS.fetch(request);

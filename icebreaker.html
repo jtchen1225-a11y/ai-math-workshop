@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>課前20分鐘破冰互動遊戲｜AI 助教：中學數學教師工作坊 V1.0</title>
+  <style>
+:root {
+  --bg: #F4F7F8;
+  --bg2: #E8EFF2;
+  --surface: #FFFFFF;
+  --surface-strong: #E6F4F3;
+  --line: #C8D6DC;
+  --text: #102533;
+  --muted: #4A606D;
+  --inverse-text: #FFFFFF;
+  --key: #007F83;
+  --hi: #C26C27;
+  --brand: #153344;
+  --tech: #1D6FA5;
+  --success: #18754B;
+  --warning: #B85D19;
+  --danger: #B42318;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--key);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--brand);
+}
+
+/* Sticky Top Single-Row Scrollable Navigation (Section 33.1) */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--brand);
+  border-bottom: 2px solid var(--key);
+  box-shadow: 0 2px 10px rgba(16, 37, 51, 0.12);
+}
+
+.nav-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-inline: 18px;
+  scroll-padding-inline: 18px;
+}
+
+.nav-container::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-brand {
+  flex-shrink: 0;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--inverse-text);
+  text-decoration: none;
+  padding: 10px 12px 10px 0;
+  margin-right: 6px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+}
+
+.nav-brand:hover {
+  color: #8FDECF;
+}
+
+.nav-link {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--inverse-text);
+}
+
+.nav-link.active {
+  background: var(--key);
+  color: var(--inverse-text);
+}
+
+/* Live Session Info Bar */
+.session-bar {
+  background: #E6F4F3;
+  border-bottom: 1px solid #B5DAD6;
+  font-size: 0.88rem;
+  color: var(--brand);
+  padding: 6px 0;
+}
+
+.session-bar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.session-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.session-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+
+.session-cfg-btn {
+  background: #FFFFFF;
+  color: var(--brand);
+  border: 1px solid #9DCAC5;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 32px;
+}
+
+.session-cfg-btn:hover {
+  background: var(--key);
+  color: #FFFFFF;
+  border-color: var(--key);
+}
+
+/* Modal Backdrop & Dialog */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(16, 37, 51, 0.62);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 14px;
+  border: 2px solid var(--brand);
+  max-width: 600px;
+  width: 100%;
+  padding: 22px;
+  box-shadow: 0 16px 48px rgba(16, 37, 51, 0.28);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-close {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Layout Wrappers */
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.wrap-wide {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+header.hero {
+  background: linear-gradient(135deg, var(--brand) 0%, #1B4257 100%);
+  color: var(--inverse-text);
+  padding: 40px 0 34px;
+  border-bottom: 4px solid var(--key);
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  background: rgba(0, 127, 131, 0.35);
+  border: 1px solid rgba(143, 222, 207, 0.5);
+  color: #C7F5EC;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+header.hero h1 {
+  margin: 0 0 12px;
+  font-size: 2.05rem;
+  line-height: 1.3;
+  color: var(--inverse-text);
+}
+
+header.hero .lead {
+  margin: 0 0 18px;
+  font-size: 1.06rem;
+  color: #E2EEF3;
+  max-width: 800px;
+}
+
+.meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--inverse-text);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+  font-family: inherit;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--key);
+  color: var(--inverse-text);
+}
+
+.btn-primary:hover {
+  background: #006669;
+  color: var(--inverse-text);
+}
+
+.btn-accent {
+  background: var(--hi);
+  color: var(--inverse-text);
+}
+
+.btn-accent:hover {
+  background: #A6581B;
+  color: var(--inverse-text);
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--inverse-text);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--inverse-text);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--brand);
+  border-color: var(--line);
+}
+
+.btn-secondary:hover {
+  background: var(--bg2);
+  color: var(--brand);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.86rem;
+}
+
+/* Sections & Headings */
+main {
+  padding: 30px 0 56px;
+}
+
+section.block {
+  margin-bottom: 36px;
+}
+
+.section-head {
+  margin-bottom: 16px;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--key);
+  margin-bottom: 4px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  line-height: 1.35;
+  color: var(--brand);
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  color: var(--brand);
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Reusable Scaffold Components */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(16, 37, 51, 0.04);
+}
+
+.card-strong {
+  background: var(--surface-strong);
+  border: 1px solid #A8D5D1;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--brand);
+  color: var(--inverse-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.role-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  letter-spacing: 0.03em;
+}
+
+.role-facilitator {
+  background: #E3EEF5;
+  color: var(--tech);
+}
+
+.role-participant {
+  background: #E6F4F3;
+  color: var(--key);
+}
+
+.role-restricted {
+  background: #FCE8E6;
+  color: var(--danger);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 14px 0;
+}
+
+.facilitator-box {
+  background: #F3F8FB;
+  border: 1px solid #C5D9E8;
+  border-left: 4px solid var(--tech);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.participant-box {
+  background: #F2FAF9;
+  border: 1px solid #B9DFDC;
+  border-left: 4px solid var(--key);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.out {
+  background: #EFFAF5;
+  border: 1px solid #B7E1CD;
+  border-left: 4px solid var(--success);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.warn {
+  background: #FFF6ED;
+  border: 1px solid #F2D0B0;
+  border-left: 4px solid var(--warning);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.danger-box {
+  background: #FDF2F2;
+  border: 1px solid #F3C3C0;
+  border-left: 4px solid var(--danger);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.check {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--hi);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.prompt {
+  background: #102533;
+  color: #F4F8FB;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 12px 0;
+  position: relative;
+}
+
+.prompt pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: "Noto Sans TC", "Consolas", monospace;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #F4F8FB;
+}
+
+.prompt-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.85rem;
+  color: #A8C5D6;
+}
+
+.copy-btn {
+  background: var(--key);
+  color: var(--inverse-text);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+  font-family: inherit;
+}
+
+.copy-btn:hover {
+  background: #00999E;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.tool-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg2);
+  color: var(--brand);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.tool-tag:hover {
+  background: var(--surface-strong);
+  border-color: var(--key);
+  color: var(--key);
+}
+
+.flow-map {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.flow-step {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--key);
+  border-radius: 10px;
+  padding: 14px 12px;
+}
+
+.flow-step .step-num {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--key);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.flow-step .step-title {
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+
+.flow-step .step-desc {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.checklist {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.check-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  accent-color: var(--key);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.check-mark {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  color: var(--key);
+  font-weight: 800;
+  font-size: 0.82rem;
+  margin-top: 2px;
+}
+
+.check-body strong {
+  display: block;
+  color: var(--brand);
+  font-size: 0.98rem;
+  margin-bottom: 2px;
+}
+
+.check-body span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.tw {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  margin: 12px 0;
+}
+
+table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+th, td {
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--bg2);
+  color: var(--brand);
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+details.gate {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+
+details.gate.restricted {
+  border-color: #E5B9B5;
+}
+
+details.gate summary {
+  padding: 13px 16px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--bg2);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+}
+
+details.gate.restricted summary {
+  background: #FDF2F2;
+  color: #8C1D13;
+}
+
+details.gate summary::-webkit-details-marker {
+  display: none;
+}
+
+details.gate summary::after {
+  content: "展開 ▾";
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--key);
+  flex-shrink: 0;
+}
+
+details.gate.restricted summary::after {
+  color: var(--danger);
+}
+
+details.gate[open] summary::after {
+  content: "收合 ▴";
+}
+
+details.gate .gate-body {
+  padding: 16px;
+  border-top: 1px solid var(--line);
+}
+
+ul.clean-list, ol.clean-list {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+ul.clean-list li, ol.clean-list li {
+  margin-bottom: 6px;
+}
+
+.cfg-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cfg-field label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--brand);
+  margin-bottom: 3px;
+}
+
+.cfg-field input, .cfg-field select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+footer.site-footer {
+  background: var(--brand);
+  color: rgba(255, 255, 255, 0.88);
+  padding: 28px 0;
+  border-top: 3px solid var(--key);
+  font-size: 0.9rem;
+}
+
+footer.site-footer a {
+  color: #8FDECF;
+}
+
+footer.site-footer .footer-meta {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .flow-map {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap, .wrap-wide, .session-bar-inner {
+    padding-inline: 18px;
+  }
+  header.hero {
+    padding: 30px 0 24px;
+  }
+  header.hero h1 {
+    font-size: 1.62rem;
+  }
+  h2 {
+    font-size: 1.32rem;
+  }
+  .grid, .grid-2, .grid-3, .two-col, .flow-map, .cfg-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  /* Mobile Nested Card Flattening Rule (Section 33.10) */
+  .card .facilitator-box,
+  .card .participant-box,
+  .card .out,
+  .card .warn,
+  .card .check,
+  .card .danger-box,
+  .gate-body .card,
+  .gate-body .facilitator-box,
+  .gate-body .participant-box {
+    border-top: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 0;
+    padding: 10px 0 10px 12px;
+    box-shadow: none;
+  }
+}
+
+@media print {
+  .site-nav, .session-bar, .hero-actions, .no-print, .modal-backdrop {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF;
+  }
+  .card, details.gate {
+    break-inside: avoid;
+  }
+}
+
+
+.ice-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.ice-mode-btn {
+  flex: 1 1 240px;
+  min-height: 50px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--brand);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ice-mode-btn.active {
+  background: var(--key);
+  color: #FFFFFF;
+  border-color: var(--key);
+  box-shadow: 0 4px 14px rgba(0, 127, 131, 0.28);
+}
+
+.ice-pane {
+  display: none;
+}
+
+.ice-pane.active {
+  display: block;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+
+.choice-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: #FFFFFF;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--brand);
+  transition: all 0.14s ease;
+}
+
+.choice-card:hover {
+  border-color: var(--key);
+  background: #F2FAF9;
+}
+
+.choice-card.selected {
+  border-color: var(--key);
+  background: #E6F4F3;
+  box-shadow: 0 0 0 2px rgba(0, 127, 131, 0.2);
+}
+
+.choice-card input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--key);
+  flex-shrink: 0;
+}
+
+.quiz-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.quiz-q {
+  font-weight: 800;
+  color: var(--brand);
+  margin-bottom: 8px;
+  font-size: 0.98rem;
+}
+
+.quiz-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.quiz-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.quiz-opt input {
+  margin-top: 3px;
+  accent-color: var(--hi);
+}
+
+.screen-top-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.timer-big {
+  font-size: 2.6rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+  line-height: 1.1;
+  margin: 6px 0;
+}
+
+.bar-row {
+  margin-bottom: 10px;
+}
+
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+
+.bar-track {
+  height: 14px;
+  background: var(--bg2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--key), #00A896);
+  border-radius: 999px;
+  transition: width 0.45s ease;
+}
+
+.bar-fill.warm {
+  background: linear-gradient(90deg, var(--hi), #E08D3C);
+}
+
+.rank-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+
+.rank-row.top1 {
+  background: #FFF6ED;
+  border-color: #E8B37E;
+}
+
+.wall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.wall-bubble {
+  background: #FFFFFF;
+  border: 1px solid #B5DAD6;
+  border-left: 4px solid var(--key);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+}
+
+.wall-meta {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--key);
+  margin-bottom: 4px;
+}
+
+.spinner-box {
+  background: linear-gradient(135deg, var(--brand) 0%, #1F4E66 100%);
+  color: #FFFFFF;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.spinner-name {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: #FFE082;
+  margin: 10px 0 6px;
+  min-height: 44px;
+}
+
+.f-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.f-box label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+
+.f-box input, .f-box select, .f-box textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  background: #FFFFFF;
+}
+
+@media (max-width: 820px) {
+  .screen-top-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .choice-grid, .quiz-opts, .f-row {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="主導覽列">
+    <div class="nav-container">
+      <a class="nav-brand" href="index.html">📐 AI 助教・中學數學工作坊</a>
+      <a class="nav-link" href="index.html">總覽首頁</a>
+      <a class="nav-link active" href="icebreaker.html" aria-current="page">20分破冰遊戲</a>
+      <a class="nav-link" href="deck.html">41頁授課簡報</a>
+      <a class="nav-link" href="workshop-flow.html">240分教學流程</a>
+      <a class="nav-link" href="prompts.html">提示詞工具包</a>
+      <a class="nav-link" href="cases.html">六組案例與診所</a>
+      <a class="nav-link" href="assessment.html">線上表單與評議</a>
+      <a class="nav-link" href="facilitator.html">導師主控與看板</a>
+      <a class="nav-link" href="resources.html">分時教材下載</a>
+      <a class="nav-link" href="troubleshooting.html">離線應急與勘誤</a>
+    </div>
+  </nav>
+
+  <div class="session-bar" id="liveSessionBar">
+    <div class="session-bar-inner">
+      <div class="session-tags">
+        <span class="session-chip" id="sbOrganizer">🏫 教師專業發展工作坊（通用正式版）</span>
+        <span class="muted" id="sbMeta">｜場次代碼：V1.0_正式場次｜實作模式：在線</span>
+      </div>
+      <button type="button" class="session-cfg-btn" onclick="openSessionModal()">⚙️ 場次設定</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="sessionModal" role="dialog" aria-modal="true" aria-labelledby="sessionModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="sessionModalTitle" style="margin:0;">⚙️ 工作坊場次設定面板（雲端即時同步全場）</h3>
+        <button type="button" class="modal-close" onclick="closeSessionModal()">✕ 關閉</button>
+      </div>
+      <p class="muted" style="font-size:0.88rem;">導師輸入通行碼後儲存，全場學員與投影簡報將即時同步顯示您設定的主辦／學校名稱、日期、實作模式與表單開放狀態（切換不同「場次代碼」即可獨立分開不同學校場次的收件統計！）。</p>
+      <div class="cfg-grid">
+        <div class="cfg-field">
+          <label for="cfgOrganizer">主辦單位／學校名稱</label>
+          <input type="text" id="cfgOrganizer" placeholder="例：〇〇中學 · 數學科組教研工作坊">
+        </div>
+        <div class="cfg-field">
+          <label for="cfgSessionCode">場次資料表代碼（區分不同場次收件）</label>
+          <input type="text" id="cfgSessionCode" placeholder="例：V1.0_正式場次 或 2026_12_SchoolA">
+        </div>
+        <div class="cfg-field">
+          <label for="cfgDate">培訓日期</label>
+          <input type="text" id="cfgDate" placeholder="例：2026-12-20">
+        </div>
+        <div class="cfg-field">
+          <label for="cfgVenue">場地名稱</label>
+          <input type="text" id="cfgVenue" placeholder="例：多媒體教研室">
+        </div>
+        <div class="cfg-field">
+          <label for="cfgFacilitator">主講導師</label>
+          <input type="text" id="cfgFacilitator" placeholder="選填">
+        </div>
+        <div class="cfg-field">
+          <label for="cfgMode">實作模式標記（遵循發行包規範）</label>
+          <select id="cfgMode">
+            <option value="在線">在線（免費 AI 平台實作）</option>
+            <option value="混合">混合（部分組別／時段離線預置初稿）</option>
+            <option value="全離線">全離線（使用 12A 預置初稿，待復網補驗）</option>
+          </select>
+        </div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:0.88rem;">
+        <strong style="display:block;margin-bottom:6px;color:var(--brand);">線上表單收件開放控制：</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <label><input type="checkbox" id="cfgOpenA" checked> 表單A 報到前評</label>
+          <label><input type="checkbox" id="cfgOpenB" checked> 表單B 03:55個人離堂</label>
+          <label><input type="checkbox" id="cfgOpenC" checked> 表單C 獨立數學短題(M01)</label>
+          <label><input type="checkbox" id="cfgOpenD" checked> 表單D 兩星期遷移</label>
+        </div>
+      </div>
+      <div class="cfg-field" style="margin-bottom:12px;">
+        <label for="cfgTeacherKey">導師通行碼（預設：cdsj5 或 2026）*</label>
+        <input type="password" id="cfgTeacherKey" placeholder="請輸入導師通行碼以儲存雲端設定">
+      </div>
+      <div id="cfgMsg" style="font-size:0.88rem;margin-bottom:10px;"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;">
+        <button type="button" class="btn btn-sm btn-secondary" onclick="resetDefaultSessionFields()">恢復通用預設值</button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="saveSessionConfig()">💾 儲存並同步全場</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap-wide">
+      
+      <span class="hero-eyebrow">PRE-WORKSHOP ICEBREAKER · 每日開課前 20 分鐘雲端互動破冰</span>
+      <h1>🎯 課前 20 分鐘破冰遊戲：人機對決・捉拿 AI 數學大話精！</h1>
+      <p class="lead">告別死氣沉沉的開場！學員手機掃碼零登入即玩，3 關互動包含「數學老師真心話民調」、「4 題 AI 數學捉蟲積分賽」與「全場彈幕牆＋幸運轉盤抽籤」，所有數據即時同步保存至 Cloudflare D1 雲端資料庫。</p>
+      <div class="meta-pills">
+        <span class="pill">⏱ 20 分鐘三階段（6分民調 ＋ 8分捉蟲 ＋ 6分互動抽籤）</span>
+        <span class="pill">📱 手機掃碼即玩：daydaystudy.top/aimath-ice</span>
+        <span class="pill">☁️ 數據 100% 雲端保存（支援 CSV 匯出）</span>
+      </div>
+    
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap-wide">
+      
+      <div class="ice-mode-bar no-print">
+        <button type="button" class="ice-mode-btn active" id="btnModePlay" onclick="switchIceMode('play')">📱 學員掃碼互動闖關（手機／筆電作答）</button>
+        <button type="button" class="ice-mode-btn" id="btnModeScreen" onclick="switchIceMode('screen')">🖥 導師大屏即時互動看板（教室投影＋隨機抽人）</button>
+      </div>
+
+      <!-- TAB 1: PARTICIPANT PLAY MODE -->
+      <section class="ice-pane active" id="panePlay">
+        <div class="card" style="margin-bottom:16px;">
+          <span class="role-tag role-participant">STEP 1 · 簽到組隊</span>
+          <h3>先報上您的編號與組別（可取一個有趣的課堂暱稱！）</h3>
+          <div class="f-row">
+            <div class="f-box">
+              <label for="icePid">學員編號（T01–T30）*</label>
+              <select id="icePid"><option value="">-- 選擇學員編號 (T01–T30) --</option>
+<option value="T01">T01</option>
+<option value="T02">T02</option>
+<option value="T03">T03</option>
+<option value="T04">T04</option>
+<option value="T05">T05</option>
+<option value="T06">T06</option>
+<option value="T07">T07</option>
+<option value="T08">T08</option>
+<option value="T09">T09</option>
+<option value="T10">T10</option>
+<option value="T11">T11</option>
+<option value="T12">T12</option>
+<option value="T13">T13</option>
+<option value="T14">T14</option>
+<option value="T15">T15</option>
+<option value="T16">T16</option>
+<option value="T17">T17</option>
+<option value="T18">T18</option>
+<option value="T19">T19</option>
+<option value="T20">T20</option>
+<option value="T21">T21</option>
+<option value="T22">T22</option>
+<option value="T23">T23</option>
+<option value="T24">T24</option>
+<option value="T25">T25</option>
+<option value="T26">T26</option>
+<option value="T27">T27</option>
+<option value="T28">T28</option>
+<option value="T29">T29</option>
+<option value="T30">T30</option></select>
+            </div>
+            <div class="f-box">
+              <label for="iceGid">所屬組別（計入六組積分榜）*</label>
+              <select id="iceGid">
+                <option value="G01">G01 第一組｜一元一次方程</option>
+                <option value="G02">G02 第二組｜一次函數</option>
+                <option value="G03">G03 第三組｜二次函數</option>
+                <option value="G04">G04 第四組｜三角形全等</option>
+                <option value="G05">G05 第五組｜統計與概率</option>
+                <option value="G06">G06 第六組｜數列與規律</option>
+              </select>
+            </div>
+            <div class="f-box">
+              <label for="iceNick">大屏彈幕暱稱（選填）</label>
+              <input type="text" id="iceNick" maxlength="24" placeholder="例：函數小飛俠 / 幾何偵探">
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <span class="role-tag role-participant">第一關（00:00–00:06）· 真心話民調與彈幕牆</span>
+          <h3>1. 聽到「用 AI 幫忙備數學課」，此刻你最真實的心情是？*</h3>
+          <div class="choice-grid" id="moodGroup">
+            <label class="choice-card"><input type="radio" name="mood" value="excited" onchange="syncChoiceCards()"> 🔥 超期待！想馬上學幾招省時間</label>
+            <label class="choice-card"><input type="radio" name="mood" value="curious" onchange="syncChoiceCards()"> 🤔 很好奇，但擔心 AI 數學算錯</label>
+            <label class="choice-card"><input type="radio" name="mood" value="burned" onchange="syncChoiceCards()"> 😅 曾經被 AI 一本正經胡說八道氣到</label>
+            <label class="choice-card"><input type="radio" name="mood" value="cautious" onchange="syncChoiceCards()"> 🛡️ 先觀望看看，保持專業審慎</label>
+          </div>
+
+          <h3>2. 平常數學備課，你最想先交給 AI 助教分擔哪件事？*</h3>
+          <div class="choice-grid" id="painGroup">
+            <label class="choice-card"><input type="radio" name="pain" value="tiered" onchange="syncChoiceCards()"> 📝 出 A/B/C 分層練習與變式題</label>
+            <label class="choice-card"><input type="radio" name="pain" value="inquiry" onchange="syncChoiceCards()"> 📐 設計生活情境與五層探究導入</label>
+            <label class="choice-card"><input type="radio" name="pain" value="diagnosis" onchange="syncChoiceCards()"> 🔍 分析學生常見錯題與補救提問</label>
+            <label class="choice-card"><input type="radio" name="pain" value="rubric" onchange="syncChoiceCards()"> 📊 撰寫教案流程與評分規準表</label>
+          </div>
+
+          <div class="f-box">
+            <label for="iceWall">3. 一句話送上大屏彈幕牆（分享你遇過最離譜的 AI／學生數學解法，或對今天最期待的收穫！）*</label>
+            <textarea id="iceWall" rows="2" maxlength="200" placeholder="例：上次叫 AI 出初二方程題，結果它自己解出負 3.5 個蘋果！今天最想學怎麼防它亂算～"></textarea>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <span class="role-tag role-restricted">第二關（00:06–00:14）· 捉拿 AI 數學大話精！（每題 100 分，滿分 400 分）</span>
+          <h3>以下 4 段都是 AI 常見的「一本正經胡說八道」，火眼金睛抓出它的破綻！</h3>
+
+          <div class="quiz-box">
+            <div class="quiz-q">題 1【代數陷阱】AI 自信解題：「2(x + 3) = 14 → 2x + 3 = 14 → 2x = 11 → x = 5.5」，首個錯誤在哪裡？</div>
+            <div class="quiz-opts">
+              <label class="quiz-opt"><input type="radio" name="q1" value="A"> A. 移項時忘記把 +3 變號</label>
+              <label class="quiz-opt"><input type="radio" name="q1" value="B"> B. 括號展開時漏將常數項 3 乘以 2（分配律錯）</label>
+              <label class="quiz-opt"><input type="radio" name="q1" value="C"> C. 11 ÷ 2 算錯成 5.5</label>
+              <label class="quiz-opt"><input type="radio" name="q1" value="D"> D. 題目本身無解</label>
+            </div>
+          </div>
+
+          <div class="quiz-box">
+            <div class="quiz-q">題 2【幾何陷阱】AI 說：「只要兩個三角形三組對應角相等，根據 AAA 判定定理，它們必然全等！」正確判斷是？</div>
+            <div class="quiz-opts">
+              <label class="quiz-opt"><input type="radio" name="q2" value="A"> A. 完全正確，AAA 是經典全等定理</label>
+              <label class="quiz-opt"><input type="radio" name="q2" value="B"> B. 只對等腰三角形成立</label>
+              <label class="quiz-opt"><input type="radio" name="q2" value="C"> C. 錯誤！AAA 只能判定相似，例如 3-4-5 與 6-8-10 就不全等</label>
+              <label class="quiz-opt"><input type="radio" name="q2" value="D"> D. 只要兩圖看起來一樣大就全等</label>
+            </div>
+          </div>
+
+          <div class="quiz-box">
+            <div class="quiz-q">題 3【函數定義域陷阱】AI 用 20 米圍欄圍成四邊完整長方形花圃，寫出「另一邊 20 − x，面積 S = x(20 − x)，最大面積 100 平方米」，哪裡被騙了？</div>
+            <div class="quiz-opts">
+              <label class="quiz-opt"><input type="radio" name="q3" value="A"> A. 把周長 20 當成兩邊之和！四邊周長 20 應為另一邊 10 − x（0 &lt; x &lt; 10）</label>
+              <label class="quiz-opt"><input type="radio" name="q3" value="B"> B. 忘記把面積除以 2</label>
+              <label class="quiz-opt"><input type="radio" name="q3" value="C"> C. 長方形面積不是二次函數</label>
+              <label class="quiz-opt"><input type="radio" name="q3" value="D"> D. 頂點應該在 x = 50</label>
+            </div>
+          </div>
+
+          <div class="quiz-box">
+            <div class="quiz-q">題 4【概率直覺陷阱】AI 說：「公平硬幣已連續出現 5 次正面，為了平衡，第 6 次出現反面的機率大於 50%！」這是？</div>
+            <div class="quiz-opts">
+              <label class="quiz-opt"><input type="radio" name="q4" value="A"> A. 正確運用大數法則</label>
+              <label class="quiz-opt"><input type="radio" name="q4" value="B"> B. 賭徒謬誤！每次投擲相互獨立，第 6 次反面機率仍為 50%</label>
+              <label class="quiz-opt"><input type="radio" name="q4" value="C"> C. 因為樣本空間縮小了</label>
+              <label class="quiz-opt"><input type="radio" name="q4" value="D"> D. 只有擲 10 次以上才會獨立</label>
+            </div>
+          </div>
+
+          <div class="f-box" style="margin-top:12px;">
+            <label for="iceSlogan">第三關（選填）｜寫一句本組今天的「AI 核查守護神口號」送上排行榜！</label>
+            <input type="text" id="iceSlogan" maxlength="60" placeholder="例：AI 出草稿，我們把數學關！">
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+            <button type="button" class="btn btn-primary" onclick="submitIcebreaker(this)">🚀 提交破冰闖關並送上雲端大屏！</button>
+          </div>
+          <div id="iceSubmitMsg" style="display:none;margin-top:12px;padding:14px 16px;border-radius:10px;font-size:0.94rem;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: FACILITATOR BIG-SCREEN LIVE MODE -->
+      <section class="ice-pane" id="paneScreen">
+        <div class="screen-top-grid">
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+              <span class="role-tag role-facilitator">⏱ 破冰 20 分鐘現場控時</span>
+              <span class="muted" id="liveSyncStatus" style="font-size:0.84rem;">等待同步...</span>
+            </div>
+            <div class="timer-big" id="iceTimerDisplay">20:00</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;">
+              <button type="button" class="btn btn-sm btn-primary" id="iceTimerBtn" onclick="toggleIceTimer()">▶ 開始計時</button>
+              <button type="button" class="btn btn-sm btn-secondary" onclick="setIceTimer(1200)">20分全程</button>
+              <button type="button" class="btn btn-sm btn-secondary" onclick="setIceTimer(360)">6分民調</button>
+              <button type="button" class="btn btn-sm btn-secondary" onclick="setIceTimer(480)">8分捉蟲</button>
+              <button type="button" class="btn btn-sm btn-secondary" onclick="setIceTimer(360)">6分抽籤</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px;font-size:0.88rem;">
+              <strong style="color:var(--key);font-size:1.02rem;">目前已簽到參與：<span id="liveJoinedCnt">0</span> / 30 人</strong>
+              <button type="button" class="btn btn-sm btn-secondary" onclick="fetchIceLive()">🔄 立即刷新</button>
+              <label style="cursor:pointer;font-weight:700;"><input type="checkbox" id="iceAutoPoll" checked onchange="toggleIcePoll()"> 每 5 秒自動更新</label>
+            </div>
+          </div>
+
+          <div class="card" style="text-align:center;">
+            <span class="role-tag role-participant">📱 全場學員手機掃碼入場</span>
+            <div id="iceBigQr" style="display:inline-block;padding:8px;background:#FFFFFF;border:2px solid var(--brand);border-radius:10px;margin:4px 0;"></div>
+            <div style="font-size:0.9rem;font-weight:800;color:var(--brand);">https://www.daydaystudy.top/aimath-ice</div>
+            <div class="muted" style="font-size:0.8rem;">免登入 · 數據即時寫入 Cloudflare D1</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <h3>📊 第一關｜全場心情溫度計 ＆ 備課最想外包任務</h3>
+            <div id="livePollBars" class="muted">尚無學員提交，請掃描上方二維碼入場！</div>
+          </div>
+
+          <div class="card">
+            <h3>🏆 第二關｜G01–G06 六組破冰積分排行榜</h3>
+            <div id="liveLeaderboard" class="muted">尚無小組積分紀錄。</div>
+            <div id="liveQAccuracy" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:0.86rem;color:var(--muted);"></div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <h3>💬 全場真心話即時彈幕牆（最新留言置頂）</h3>
+            <div class="wall-grid" id="liveWall">
+              <div class="muted">等待老師們送上第一則彈幕留言...</div>
+            </div>
+          </div>
+
+          <div class="spinner-box">
+            <span class="role-tag" style="background:rgba(255,255,255,0.2);color:#FFFFFF;">🎰 第三關互動｜幸運大抽籤</span>
+            <h3 style="color:#FFFFFF;margin-top:4px;">從已簽到老師中隨機抽 1 位分享彈幕故事！</h3>
+            <div class="spinner-name" id="spinnerName">按下按鈕開始抽籤</div>
+            <div id="spinnerQuote" style="min-height:46px;font-size:0.95rem;color:#D4ECF7;margin-bottom:14px;">（將自動朗讀顯示該老師的彈幕留言）</div>
+            <button type="button" class="btn btn-accent" id="spinBtn" onclick="runLuckySpinner()">🎲 開始幸運大抽籤！</button>
+          </div>
+        </div>
+
+        <div class="card no-print">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn btn-sm btn-secondary" onclick="exportIceCsv()">⬇ 匯出雲端破冰數據 (.csv)</button>
+              <a class="btn btn-sm btn-primary" href="deck.html#1">▶ 破冰結束！直接進入 41 頁正式課程簡報</a>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary" onclick="resetIceRound()">🔄 歸檔並開啟新一回合（需導師通行碼）</button>
+          </div>
+        </div>
+      </section>
+    
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap-wide">
+      <div><strong>AI 助教：中學數學課程設計與教學實踐（V1.0 線上工作坊版）</strong></div>
+      <div>配套 41 頁導師授課簡報 · 240 分鐘（225 分鐘教學＋15 分鐘休息） · 30 位教師／6 組協作 · Cloudflare Workers + D1 即時收件</div>
+      <div class="footer-meta">權威來源：AI助教_中學數學教師工作坊_V1.0_正式發行包（已整合 04 版本驗收報告及跨文件勘誤 E01–E06 口徑；所有模擬作答與初稿僅供教學演練，不含真實學生個資；未經人工數學核查之內容不得直接投入課堂）。</div>
+    </div>
+  </footer>
+
+  <script>
+window.AIMATH_API_BASE = (window.location.hostname && window.location.hostname.endsWith('.workers.dev'))
+  ? ''
+  : 'https://ai-math-workshop.daydaystudy.workers.dev';
+window.AIMATH_SESSION = {
+  sessionCode: 'V1.0_正式場次',
+  organizerName: '教師專業發展工作坊（通用正式版）',
+  workshopDate: '',
+  venueName: '',
+  facilitatorName: '',
+  implementationMode: '在線',
+  openFormA: true,
+  openFormB: true,
+  openFormC: true,
+  openFormD: true
+};
+
+function aimathApi(path, opts) {
+  return fetch(window.AIMATH_API_BASE + path, opts);
+}
+
+function copyTextFromId(elId, btn) {
+  var el = document.getElementById(elId);
+  if (!el) return;
+  var txt = el.innerText || el.textContent;
+  navigator.clipboard.writeText(txt).then(function() {
+    var old = btn.innerText;
+    btn.innerText = "✓ 已複製";
+    setTimeout(function() { btn.innerText = old; }, 1800);
+  });
+}
+
+function renderSessionBar(s) {
+  if (!s) return;
+  window.AIMATH_SESSION = s;
+  var orgEl = document.getElementById('sbOrganizer');
+  var metaEl = document.getElementById('sbMeta');
+  if (orgEl) orgEl.innerText = '🏫 ' + (s.organizerName || '教師專業發展工作坊（通用正式版）');
+  if (metaEl) {
+    var parts = ['場次：' + (s.sessionCode || 'V1.0_正式場次')];
+    if (s.workshopDate) parts.push('日期：' + s.workshopDate);
+    if (s.venueName) parts.push('場地：' + s.venueName);
+    if (s.facilitatorName) parts.push('導師：' + s.facilitatorName);
+    parts.push('模式：' + (s.implementationMode || '在線'));
+    metaEl.innerText = '｜' + parts.join(' · ');
+  }
+  window.dispatchEvent(new CustomEvent('aimath:session', { detail: s }));
+}
+
+function loadSessionConfig() {
+  try {
+    var cached = localStorage.getItem('aimath_session_cache');
+    if (cached) renderSessionBar(JSON.parse(cached));
+  } catch (_) {}
+  aimathApi('/api/session').then(function(r) { return r.json(); }).then(function(d) {
+    if (d && d.ok && d.session) {
+      localStorage.setItem('aimath_session_cache', JSON.stringify(d.session));
+      renderSessionBar(d.session);
+    }
+  }).catch(function() {});
+}
+
+function openSessionModal() {
+  var s = window.AIMATH_SESSION || {};
+  document.getElementById('cfgOrganizer').value = s.organizerName || '';
+  document.getElementById('cfgSessionCode').value = s.sessionCode || 'V1.0_正式場次';
+  document.getElementById('cfgDate').value = s.workshopDate || '';
+  document.getElementById('cfgVenue').value = s.venueName || '';
+  document.getElementById('cfgFacilitator').value = s.facilitatorName || '';
+  document.getElementById('cfgMode').value = s.implementationMode || '在線';
+  document.getElementById('cfgOpenA').checked = s.openFormA !== false;
+  document.getElementById('cfgOpenB').checked = s.openFormB !== false;
+  document.getElementById('cfgOpenC').checked = s.openFormC !== false;
+  document.getElementById('cfgOpenD').checked = s.openFormD !== false;
+  var savedKey = localStorage.getItem('aimath_teacher_key') || '';
+  if (savedKey) document.getElementById('cfgTeacherKey').value = savedKey;
+  document.getElementById('cfgMsg').innerHTML = '';
+  document.getElementById('sessionModal').classList.add('open');
+}
+
+function closeSessionModal() {
+  document.getElementById('sessionModal').classList.remove('open');
+}
+
+function resetDefaultSessionFields() {
+  document.getElementById('cfgOrganizer').value = '教師專業發展工作坊（通用正式版）';
+  document.getElementById('cfgSessionCode').value = 'V1.0_正式場次';
+  document.getElementById('cfgDate').value = '';
+  document.getElementById('cfgVenue').value = '';
+  document.getElementById('cfgFacilitator').value = '';
+  document.getElementById('cfgMode').value = '在線';
+  document.getElementById('cfgOpenA').checked = true;
+  document.getElementById('cfgOpenB').checked = true;
+  document.getElementById('cfgOpenC').checked = true;
+  document.getElementById('cfgOpenD').checked = true;
+}
+
+function saveSessionConfig() {
+  var key = document.getElementById('cfgTeacherKey').value.trim();
+  var msg = document.getElementById('cfgMsg');
+  if (!key) {
+    msg.innerHTML = '<span style="color:var(--danger);font-weight:700;">請輸入導師通行碼</span>';
+    return;
+  }
+  var payload = {
+    organizerName: document.getElementById('cfgOrganizer').value.trim(),
+    sessionCode: document.getElementById('cfgSessionCode').value.trim(),
+    workshopDate: document.getElementById('cfgDate').value.trim(),
+    venueName: document.getElementById('cfgVenue').value.trim(),
+    facilitatorName: document.getElementById('cfgFacilitator').value.trim(),
+    implementationMode: document.getElementById('cfgMode').value,
+    openFormA: document.getElementById('cfgOpenA').checked,
+    openFormB: document.getElementById('cfgOpenB').checked,
+    openFormC: document.getElementById('cfgOpenC').checked,
+    openFormD: document.getElementById('cfgOpenD').checked
+  };
+  msg.innerHTML = '<span class="muted">正在同步至雲端資料庫...</span>';
+  aimathApi('/api/session', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Teacher-Key': key },
+    body: JSON.stringify(payload)
+  }).then(function(r) { return r.json(); }).then(function(d) {
+    if (!d.ok) {
+      msg.innerHTML = '<span style="color:var(--danger);font-weight:700;">❌ ' + (d.error || '儲存失敗') + '</span>';
+      return;
+    }
+    localStorage.setItem('aimath_teacher_key', key);
+    localStorage.setItem('aimath_session_cache', JSON.stringify(d.session));
+    renderSessionBar(d.session);
+    msg.innerHTML = '<span style="color:var(--success);font-weight:700;">✅ 已成功儲存並同步至全場！</span>';
+    setTimeout(closeSessionModal, 900);
+  }).catch(function(err) {
+    msg.innerHTML = '<span style="color:var(--danger);font-weight:700;">❌ 連線失敗：' + err.message + '</span>';
+  });
+}
+
+window.addEventListener('DOMContentLoaded', loadSessionConfig);
+
+
+var QRGen = (function() {
+  // Versions 1..6, ECC Level L: [size, totalDataCodewords, ecCodewordsPerBlock, numBlocks, alignCenters]
+  var VERSIONS = [
+    null,
+    [21, 19, 7, 1, []],
+    [25, 34, 10, 1, [6, 18]],
+    [29, 55, 15, 1, [6, 22]],
+    [33, 80, 20, 1, [6, 26]],
+    [37, 108, 26, 1, [6, 30]],
+    [41, 136, 18, 2, [6, 34]]
+  ];
+
+  var EXP = new Array(512);
+  var LOG = new Array(256);
+  (function initGF() {
+    var x = 1;
+    for (var i = 0; i < 255; i++) {
+      EXP[i] = x;
+      LOG[x] = i;
+      x <<= 1;
+      if (x & 256) x ^= 0x11d;
+    }
+    for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+  })();
+
+  function gfMul(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return EXP[LOG[a] + LOG[b]];
+  }
+
+  function rsGeneratorPoly(degree) {
+    var poly = [1];
+    for (var i = 0; i < degree; i++) {
+      var next = new Array(poly.length + 1).fill(0);
+      var root = EXP[i];
+      for (var j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], root);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsEncode(data, ecLen) {
+    var gen = rsGeneratorPoly(ecLen);
+    var rem = new Array(ecLen).fill(0);
+    for (var i = 0; i < data.length; i++) {
+      var factor = data[i] ^ rem[0];
+      rem.shift();
+      rem.push(0);
+      if (factor !== 0) {
+        for (var j = 0; j < ecLen; j++) {
+          rem[j] ^= gfMul(gen[j + 1], factor);
+        }
+      }
+    }
+    return rem;
+  }
+
+  function utf8Bytes(str) {
+    var arr = Array.from(new TextEncoder().encode(str));
+    return arr;
+  }
+
+  function pickVersion(byteLen) {
+    for (var v = 1; v <= 6; v++) {
+      var cap = VERSIONS[v][1] - 2; // 4-bit mode + 8-bit count + 4-bit terminator fits in 2 bytes
+      if (byteLen <= cap) return v;
+    }
+    return 6;
+  }
+
+  function buildCodewords(bytes, v) {
+    var totalData = VERSIONS[v][1];
+    var ecLen = VERSIONS[v][2];
+    var blocks = VERSIONS[v][3];
+    var bits = [];
+    function pushBits(val, len) {
+      for (var i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    }
+    pushBits(4, 4); // Byte mode 0100
+    pushBits(bytes.length, 8);
+    for (var i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+    var maxBits = totalData * 8;
+    var term = Math.min(4, maxBits - bits.length);
+    pushBits(0, term);
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    var dataCw = [];
+    for (var b = 0; b < bits.length; b += 8) {
+      var byte = 0;
+      for (var k = 0; k < 8; k++) byte = (byte << 1) | bits[b + k];
+      dataCw.push(byte);
+    }
+    var pads = [0xEC, 0x11];
+    var pi = 0;
+    while (dataCw.length < totalData) {
+      dataCw.push(pads[pi % 2]);
+      pi++;
+    }
+
+    if (blocks === 1) {
+      return dataCw.concat(rsEncode(dataCw, ecLen));
+    }
+    var bLen = totalData / blocks;
+    var dBlocks = [], eBlocks = [];
+    for (var bi = 0; bi < blocks; bi++) {
+      var slice = dataCw.slice(bi * bLen, (bi + 1) * bLen);
+      dBlocks.push(slice);
+      eBlocks.push(rsEncode(slice, ecLen));
+    }
+    var out = [];
+    for (var c = 0; c < bLen; c++) {
+      for (var bi2 = 0; bi2 < blocks; bi2++) out.push(dBlocks[bi2][c]);
+    }
+    for (var e = 0; e < ecLen; e++) {
+      for (var bi3 = 0; bi3 < blocks; bi3++) out.push(eBlocks[bi3][e]);
+    }
+    return out;
+  }
+
+  function formatBits(eccLevelBits, mask) {
+    var data = (eccLevelBits << 3) | mask;
+    var rem = data << 10;
+    for (var i = 14; i >= 10; i--) {
+      if ((rem >> i) & 1) rem ^= (0x537 << (i - 10));
+    }
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+
+  function makeMatrix(v, codewords) {
+    var size = VERSIONS[v][0];
+    var aligns = VERSIONS[v][4];
+    var mat = Array.from({ length: size }, function() { return new Array(size).fill(null); });
+    var isFunc = Array.from({ length: size }, function() { return new Array(size).fill(false); });
+
+    function setFunc(r, c, val) {
+      if (r < 0 || r >= size || c < 0 || c >= size) return;
+      mat[r][c] = val ? 1 : 0;
+      isFunc[r][c] = true;
+    }
+
+    function placeFinder(r0, c0) {
+      for (var dr = -1; dr <= 7; dr++) {
+        for (var dc = -1; dc <= 7; dc++) {
+          var r = r0 + dr, c = c0 + dc;
+          if (r < 0 || r >= size || c < 0 || c >= size) continue;
+          var onBorder = (dr >= 0 && dr <= 6 && (dc === 0 || dc === 6)) ||
+                         (dc >= 0 && dc <= 6 && (dr === 0 || dr === 6));
+          var onCenter = (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4);
+          setFunc(r, c, onBorder || onCenter);
+        }
+      }
+    }
+
+    placeFinder(0, 0);
+    placeFinder(0, size - 7);
+    placeFinder(size - 7, 0);
+
+    // Timing patterns
+    for (var i = 8; i < size - 8; i++) {
+      setFunc(6, i, i % 2 === 0);
+      setFunc(i, 6, i % 2 === 0);
+    }
+
+    // Alignment patterns
+    for (var ai = 0; ai < aligns.length; ai++) {
+      for (var aj = 0; aj < aligns.length; aj++) {
+        var ar = aligns[ai], ac = aligns[aj];
+        if (isFunc[ar][ac]) continue;
+        for (var dr2 = -2; dr2 <= 2; dr2++) {
+          for (var dc2 = -2; dc2 <= 2; dc2++) {
+            var d = Math.max(Math.abs(dr2), Math.abs(dc2));
+            setFunc(ar + dr2, ac + dc2, d === 2 || d === 0);
+          }
+        }
+      }
+    }
+
+    // Dark module & reserve format info areas
+    setFunc(4 * v + 9, 8, true);
+    for (var f = 0; f < 9; f++) {
+      if (!isFunc[8][f]) setFunc(8, f, false);
+      if (!isFunc[f][8]) setFunc(f, 8, false);
+    }
+    for (var f2 = 0; f2 < 8; f2++) {
+      setFunc(8, size - 1 - f2, false);
+      setFunc(size - 1 - f2, 8, false);
+    }
+
+    // Place data bits (upward/downward 2-col zigzag)
+    var bitIdx = 0;
+    var totalBits = codewords.length * 8;
+    var upward = true;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        var r = upward ? (size - 1 - vert) : vert;
+        for (var j = 0; j < 2; j++) {
+          var c = right - j;
+          if (!isFunc[r][c]) {
+            var dark = 0;
+            if (bitIdx < totalBits) {
+              dark = (codewords[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+              bitIdx++;
+            }
+            // Apply mask 0: (r + c) % 2 === 0
+            if ((r + c) % 2 === 0) dark ^= 1;
+            mat[r][c] = dark;
+          }
+        }
+      }
+      upward = !upward;
+    }
+
+    // Write Format Info for Level L (01) + Mask 0 (000): bit 14 is MSB, bit 0 is LSB (ISO/IEC 18004 Fig 25)
+    var fmt = formatBits(1, 0);
+    var topCols = [0, 1, 2, 3, 4, 5, 7, 8];
+    for (var i1 = 0; i1 < 8; i1++) {
+      setFunc(8, topCols[i1], (fmt >> (14 - i1)) & 1);
+    }
+    var leftRows = [7, 5, 4, 3, 2, 1, 0];
+    for (var i2 = 0; i2 < 7; i2++) {
+      setFunc(leftRows[i2], 8, (fmt >> (6 - i2)) & 1);
+    }
+    // Bottom-left vertical: bit 14 at (size-1, 8) up to bit 8 at (size-7, 8)
+    for (var i3 = 0; i3 < 7; i3++) {
+      setFunc(size - 1 - i3, 8, (fmt >> (14 - i3)) & 1);
+    }
+    setFunc(size - 8, 8, true); // Dark module
+    // Top-right horizontal: bit 7 at (8, size-8) right to bit 0 at (8, size-1)
+    for (var i4 = 0; i4 < 8; i4++) {
+      setFunc(8, size - 8 + i4, (fmt >> (7 - i4)) & 1);
+    }
+
+    return mat;
+  }
+
+  function toSVG(text, pxSize) {
+    var bytes = utf8Bytes(text);
+    if (bytes.length > 134) bytes = bytes.slice(0, 134);
+    var v = pickVersion(bytes.length);
+    var cw = buildCodewords(bytes, v);
+    var mat = makeMatrix(v, cw);
+    var n = mat.length;
+    var quiet = 3;
+    var dim = n + quiet * 2;
+    var w = pxSize || 240;
+    var paths = [];
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (mat[r][c]) {
+          paths.push('M' + (c + quiet) + ',' + (r + quiet) + 'h1v1h-1z');
+        }
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + dim + ' ' + dim + '" width="' + w + '" height="' + w + '" shape-rendering="crispEdges" style="background:#FFFFFF;border-radius:10px;border:1px solid #CBD8DE;display:block;margin:0 auto;">' +
+      '<rect width="100%" height="100%" fill="#FFFFFF"/>' +
+      '<path d="' + paths.join('') + '" fill="#102533"/>' +
+      '</svg>';
+  }
+
+  return { toSVG: toSVG };
+})();
+
+
+
+    var ICE_LIVE_DATA = null;
+    var iceTimerSec = 1200;
+    var iceTimerId = null;
+    var icePollId = null;
+
+    var MOOD_LABELS = {
+      excited: '🔥 超期待試玩',
+      curious: '🤔 好奇怕出錯',
+      burned: '😅 曾被AI氣到',
+      cautious: '🛡️ 先觀望審慎'
+    };
+    var PAIN_LABELS = {
+      tiered: '📝 分層與變式練習',
+      inquiry: '📐 情境與五層探究',
+      diagnosis: '🔍 錯題診斷與補救',
+      rubric: '📊 教案與評分規準'
+    };
+    var QUIZ_EXPLAIN = {
+      q1: '正解 B：2(x+3)=2x+6，常數項 3 漏乘 2 是最經典的分配律失誤，x 應為 4。',
+      q2: '正解 C：AAA 只能判定相似不能判全等（3-4-5 與 6-8-10 即為經典反例）。',
+      q3: '正解 A：四邊周長 20 米，兩鄰邊之和為 10，故另一邊應為 10−x（0<x<10），最大面積 25 平方米。',
+      q4: '正解 B：公平硬幣每次投擲獨立，不受前 5 次影響，第 6 次反面機率仍為 50%（賭徒謬誤）。'
+    };
+
+    function escIce(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function syncChoiceCards() {
+      document.querySelectorAll('.choice-card').forEach(function(lbl) {
+        var inp = lbl.querySelector('input[type="radio"]');
+        lbl.classList.toggle('selected', Boolean(inp && inp.checked));
+      });
+    }
+
+    function switchIceMode(mode) {
+      var isScreen = (mode === 'screen');
+      document.getElementById('panePlay').classList.toggle('active', !isScreen);
+      document.getElementById('paneScreen').classList.toggle('active', isScreen);
+      document.getElementById('btnModePlay').classList.toggle('active', !isScreen);
+      document.getElementById('btnModeScreen').classList.toggle('active', isScreen);
+      if (isScreen) {
+        renderBigQr();
+        fetchIceLive();
+        toggleIcePoll();
+      } else if (icePollId) {
+        clearInterval(icePollId);
+        icePollId = null;
+      }
+    }
+
+    function renderBigQr() {
+      var box = document.getElementById('iceBigQr');
+      if (box && !box.innerHTML && window.QRGen) {
+        box.innerHTML = window.QRGen.toSVG('https://www.daydaystudy.top/aimath-ice', 176);
+      }
+    }
+
+    function submitIcebreaker(btn) {
+      var pid = document.getElementById('icePid').value;
+      var gid = document.getElementById('iceGid').value;
+      var nick = document.getElementById('iceNick').value.trim();
+      var moodEl = document.querySelector('input[name="mood"]:checked');
+      var painEl = document.querySelector('input[name="pain"]:checked');
+      var wall = document.getElementById('iceWall').value.trim();
+      var slogan = document.getElementById('iceSlogan').value.trim();
+      var q1 = document.querySelector('input[name="q1"]:checked');
+      var q2 = document.querySelector('input[name="q2"]:checked');
+      var q3 = document.querySelector('input[name="q3"]:checked');
+      var q4 = document.querySelector('input[name="q4"]:checked');
+      var msg = document.getElementById('iceSubmitMsg');
+
+      if (!pid) {
+        msg.style.display = 'block';
+        msg.style.background = '#FDF2F2';
+        msg.style.color = '#B42318';
+        msg.innerHTML = '⚠️ 請先選擇您的學員編號（T01–T30）！';
+        return;
+      }
+      if (!moodEl || !painEl || !wall || !q1 || !q2 || !q3 || !q4) {
+        msg.style.display = 'block';
+        msg.style.background = '#FDF2F2';
+        msg.style.color = '#B42318';
+        msg.innerHTML = '⚠️ 請完成第一關民調、彈幕一句話與第二關 4 道 AI 捉蟲題後再提交！';
+        return;
+      }
+
+      localStorage.setItem('aimath_pid', pid);
+      localStorage.setItem('aimath_gid', gid);
+
+      var oldTxt = btn.innerText;
+      btn.disabled = true;
+      btn.innerText = '⏳ 正在送上雲端大屏...';
+
+      aimathApi('/api/icebreaker/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          participantId: pid,
+          groupCode: gid,
+          nickname: nick,
+          moodChoice: moodEl.value,
+          painChoice: painEl.value,
+          wallMessage: wall,
+          teamSlogan: slogan,
+          quizAnswers: { q1: q1.value, q2: q2.value, q3: q3.value, q4: q4.value }
+        })
+      }).then(function(r) { return r.json(); }).then(function(d) {
+        btn.disabled = false;
+        btn.innerText = oldTxt;
+        msg.style.display = 'block';
+        if (!d.ok) {
+          msg.style.background = '#FDF2F2';
+          msg.style.color = '#B42318';
+          msg.innerHTML = '❌ 提交失敗：' + escIce(d.error || '請稍後再試');
+          return;
+        }
+        var title = d.correctCount === 4 ? '🏆 400/400 滿分數學神探！' : (d.correctCount >= 3 ? '⚡ ' + d.quizScore + '/400 敏銳核查官！' : '💡 ' + d.quizScore + '/400 已成功解鎖熱身！');
+        var list = ['q1', 'q2', 'q3', 'q4'].map(function(k, idx) {
+          var ok = d.detail && d.detail[k] && d.detail[k].ok;
+          return '<li>' + (ok ? '✅' : '❌') + ' <strong>題 ' + (idx + 1) + '：</strong>' + QUIZ_EXPLAIN[k] + '</li>';
+        }).join('');
+        msg.style.background = '#EFFAF5';
+        msg.style.border = '1px solid #B7E1CD';
+        msg.style.color = '#102533';
+        msg.innerHTML = '<div style="font-size:1.12rem;font-weight:900;color:#18754B;margin-bottom:6px;">🎉 ' + title + '（已同步至 ' + escIce(d.groupCode) + ' 雲端積分榜）</div>' +
+          '<ul class="clean-list" style="margin:6px 0;">' + list + '</ul>' +
+          '<div class="muted" style="font-size:0.86rem;">請抬頭看教室大屏的即時彈幕牆與六組排行榜，準備幸運抽籤互動！</div>';
+      }).catch(function(err) {
+        btn.disabled = false;
+        btn.innerText = oldTxt;
+        msg.style.display = 'block';
+        msg.style.background = '#FDF2F2';
+        msg.style.color = '#B42318';
+        msg.innerHTML = '❌ 網路連線失敗：' + escIce(err.message);
+      });
+    }
+
+    function updateIceTimerUI() {
+      var m = Math.floor(iceTimerSec / 60);
+      var s = iceTimerSec % 60;
+      document.getElementById('iceTimerDisplay').innerText = (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
+    }
+
+    function setIceTimer(sec) {
+      if (iceTimerId) { clearInterval(iceTimerId); iceTimerId = null; }
+      iceTimerSec = sec;
+      document.getElementById('iceTimerBtn').innerText = '▶ 開始計時';
+      updateIceTimerUI();
+    }
+
+    function toggleIceTimer() {
+      var btn = document.getElementById('iceTimerBtn');
+      if (iceTimerId) {
+        clearInterval(iceTimerId);
+        iceTimerId = null;
+        btn.innerText = '▶ 繼續計時';
+        return;
+      }
+      btn.innerText = '⏸ 暫停計時';
+      iceTimerId = setInterval(function() {
+        if (iceTimerSec > 0) {
+          iceTimerSec--;
+          updateIceTimerUI();
+        } else {
+          clearInterval(iceTimerId);
+          iceTimerId = null;
+          btn.innerText = '⏰ 時間到';
+        }
+      }, 1000);
+    }
+
+    function toggleIcePoll() {
+      if (icePollId) { clearInterval(icePollId); icePollId = null; }
+      if (document.getElementById('iceAutoPoll').checked && document.getElementById('paneScreen').classList.contains('active')) {
+        icePollId = setInterval(fetchIceLive, 5000);
+      }
+    }
+
+    function fetchIceLive() {
+      aimathApi('/api/icebreaker/live').then(function(r) { return r.json(); }).then(function(d) {
+        if (!d.ok) return;
+        ICE_LIVE_DATA = d;
+        document.getElementById('liveJoinedCnt').innerText = d.totalJoined || 0;
+        document.getElementById('liveSyncStatus').innerText = '場次：' + d.sessionCode + ' ｜ 同步：' + new Date().toLocaleTimeString();
+
+        var total = Math.max(1, d.totalJoined || 0);
+        var pollHtml = '<div style="margin-bottom:12px;"><strong>心情溫度計：</strong></div>';
+        Object.keys(MOOD_LABELS).forEach(function(k) {
+          var c = (d.moodCounts && d.moodCounts[k]) || 0;
+          var pct = d.totalJoined ? Math.round((c / total) * 100) : 0;
+          pollHtml += '<div class="bar-row"><div class="bar-label"><span>' + MOOD_LABELS[k] + '</span><span>' + c + ' 人 (' + pct + '%)</span></div>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;"></div></div></div>';
+        });
+        pollHtml += '<div style="margin:14px 0 8px;"><strong>最想交給 AI 助教的備課任務：</strong></div>';
+        Object.keys(PAIN_LABELS).forEach(function(k) {
+          var c = (d.painCounts && d.painCounts[k]) || 0;
+          var pct = d.totalJoined ? Math.round((c / total) * 100) : 0;
+          pollHtml += '<div class="bar-row"><div class="bar-label"><span>' + PAIN_LABELS[k] + '</span><span>' + c + ' 人 (' + pct + '%)</span></div>' +
+            '<div class="bar-track"><div class="bar-fill warm" style="width:' + pct + '%;"></div></div></div>';
+        });
+        document.getElementById('livePollBars').innerHTML = pollHtml;
+
+        var lbHtml = (d.leaderboard || []).map(function(g, idx) {
+          var medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : '#' + (idx + 1)));
+          var sl = g.slogans && g.slogans.length ? ('<div class="muted" style="font-size:0.8rem;">口號：「' + escIce(g.slogans[0]) + '」</div>') : '';
+          return '<div class="rank-row ' + (idx === 0 && g.totalScore > 0 ? 'top1' : '') + '">' +
+            '<div><strong>' + medal + ' ' + escIce(g.groupCode) + '</strong> <span class="muted" style="font-size:0.84rem;">(' + g.members + '人參與 · 均分 ' + g.avgScore + ')</span>' + sl + '</div>' +
+            '<div style="font-size:1.15rem;font-weight:900;color:var(--key);">' + g.totalScore + ' 分</div></div>';
+        }).join('');
+        document.getElementById('liveLeaderboard').innerHTML = lbHtml;
+
+        var qc = d.qCorrect || {};
+        var qPct = function(k) { return d.totalJoined ? Math.round(((qc[k] || 0) / total) * 100) + '%' : '—'; };
+        document.getElementById('liveQAccuracy').innerHTML =
+          '<strong>四題捉蟲全場答對率：</strong> Q1 代數 <strong>' + qPct('q1') + '</strong> ｜ Q2 幾何 <strong>' + qPct('q2') + '</strong> ｜ Q3 函數 <strong>' + qPct('q3') + '</strong> ｜ Q4 概率 <strong>' + qPct('q4') + '</strong>';
+
+        if (!d.wall || d.wall.length === 0) {
+          document.getElementById('liveWall').innerHTML = '<div class="muted">等待老師們送上第一則彈幕留言...</div>';
+        } else {
+          document.getElementById('liveWall').innerHTML = d.wall.map(function(w) {
+            var em = (MOOD_LABELS[w.moodChoice] || '').split(' ')[0] || '💬';
+            return '<div class="wall-bubble"><div class="wall-meta">' + em + ' ' + escIce(w.groupCode) + ' · ' + escIce(w.nickname) + '</div><div>' + escIce(w.message) + '</div></div>';
+          }).join('');
+        }
+      }).catch(function() {});
+    }
+
+    function runLuckySpinner() {
+      if (!ICE_LIVE_DATA || !ICE_LIVE_DATA.participants || ICE_LIVE_DATA.participants.length === 0) {
+        document.getElementById('spinnerName').innerText = '尚無簽到學員';
+        document.getElementById('spinnerQuote').innerText = '請先邀請老師掃碼提交第一關破冰！';
+        return;
+      }
+      var list = ICE_LIVE_DATA.participants;
+      var btn = document.getElementById('spinBtn');
+      btn.disabled = true;
+      var ticks = 0;
+      var iv = setInterval(function() {
+        var pick = list[Math.floor(Math.random() * list.length)];
+        document.getElementById('spinnerName').innerText = pick.groupCode + ' · ' + pick.nickname + ' (' + pick.participantId + ')';
+        ticks++;
+        if (ticks >= 18) {
+          clearInterval(iv);
+          var winner = list[Math.floor(Math.random() * list.length)];
+          document.getElementById('spinnerName').innerText = '🎉 ' + winner.groupCode + ' · ' + winner.nickname + ' (' + winner.participantId + ')';
+          document.getElementById('spinnerQuote').innerText = '彈幕留言：「' + (winner.wallMessage || '（未填留言）') + '」 ｜ 捉蟲得分：' + winner.quizScore + ' / 400';
+          btn.disabled = false;
+        }
+      }, 90);
+    }
+
+    function exportIceCsv() {
+      if (!ICE_LIVE_DATA || !ICE_LIVE_DATA.participants) {
+        alert('尚無雲端破冰數據可匯出。');
+        return;
+      }
+      var csvCell = function(v) {
+        var s = String(v == null ? '' : v);
+        return /[",\r\n]/.test(s) ? ('"' + s.replace(/"/g, '""') + '"') : s;
+      };
+      var rows = [['場次代碼', '學員編號', '組別', '暱稱', '心情溫度計', '最想外包備課任務', '彈幕一句話', '捉蟲答對題數(/4)', '破冰積分(/400)', '小組破冰口號', '提交時間']];
+      ICE_LIVE_DATA.participants.forEach(function(p) {
+        rows.push([
+          ICE_LIVE_DATA.sessionCode, p.participantId, p.groupCode, p.nickname,
+          MOOD_LABELS[p.moodChoice] || p.moodChoice,
+          PAIN_LABELS[p.painChoice] || p.painChoice,
+          p.wallMessage, p.correctCount, p.quizScore, p.teamSlogan, p.submittedAt
+        ]);
+      });
+      var csv = '\uFEFF' + rows.map(function(r) { return r.map(csvCell).join(','); }).join('\r\n');
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '課前20分鐘破冰互動紀錄_' + (ICE_LIVE_DATA.sessionCode || 'session') + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function resetIceRound() {
+      var key = prompt('請輸入導師通行碼（如 cdsj5 或 2026）以歸檔目前破冰大屏並開啟新回合：', localStorage.getItem('aimath_teacher_key') || '');
+      if (!key) return;
+      aimathApi('/api/icebreaker/reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Teacher-Key': key.trim() },
+        body: JSON.stringify({})
+      }).then(function(r) { return r.json(); }).then(function(d) {
+        if (!d.ok) { alert('❌ ' + (d.error || '重設失敗')); return; }
+        localStorage.setItem('aimath_teacher_key', key.trim());
+        alert('✅ 已歸檔舊回合，破冰大屏已重置為全新場次！');
+        fetchIceLive();
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      var savedPid = localStorage.getItem('aimath_pid') || '';
+      var savedGid = localStorage.getItem('aimath_gid') || '';
+      if (savedPid) document.getElementById('icePid').value = savedPid;
+      if (/^G0[1-6]$/.test(savedGid)) document.getElementById('iceGid').value = savedGid;
+      if (window.location.hash === '#screen') {
+        switchIceMode('screen');
+      }
+    });
+    
+  </script>
+</body>
+</html>
